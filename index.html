@@ -142,6 +142,7 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 .vi.pq{min-height:0;padding:10px 14px;border-left-width:5px}.vi.pq .vn{font-size:16px}.vi.pq .vp{font-size:15px}.vi.pq .vd{font-size:14px}
 .vf{grid-column:1/-1;justify-self:start;margin-top:6px;background:#14213D;color:#FFC9A8;font-weight:800;font-size:14px;border-radius:99px;padding:3px 11px}
 .vi.hj .vf{background:#C8102E;color:#fff}.vf:empty{display:none}
+.vi.eg{opacity:.72}
 </style>
 <style>
 .sx text{font-family:Outfit,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:800}
@@ -407,8 +408,10 @@ var CD=(function(){
       var conc=atual?d.conc:(prox&&prox.conc)||(d&&+d.ult+1),tSort=atual?quando(d.data):(prox&&prox.sorteio);
       document.getElementById("mConc").textContent=conc?"Concurso "+conc:"";
       var vm=atual?d.valor:(MANUAL&&+MANUAL.conc===+conc?MANUAL.valor:0);
-      document.getElementById("mValor").textContent=vm?brl(vm):"Aguardando a Caixa";
-      document.getElementById("mValor").style.fontSize=vm?"":"0.6em";
+      var pd="";try{(window.LAD.boloes||[]).forEach(function(b){if(b.lot==="mega"&&+b.concurso===+conc&&b.premio)pd=b.premio;});}catch(e){}
+      window.LAconc=conc;
+      document.getElementById("mValor").textContent=vm?brl(vm):(pd||"Aguardando a Caixa");
+      document.getElementById("mValor").style.fontSize=(vm||pd)?"":"0.6em";
       document.getElementById("mData").textContent=tSort?diaT(tSort):"";
       if(d&&d.dez&&d.dez.length&&(!conc||+d.ult>=+conc-1)){var dz=d.dez.map(function(x){return z(parseInt(x,10));}).join(" · ");
         document.getElementById("mUlt").textContent="Último resultado (concurso "+d.ult+"): "+dz+(d.acum?" · acumulou":"");}
@@ -448,22 +451,23 @@ function vitrine(alvo, opt){
     var agora=Date.now(), g={}, ordem=[];
     (D.boloes||[]).forEach(function(b){ if((opt.excluir||[]).indexOf(b.lot)>=0) return; if(new Date(b.quando).getTime()-9e5<=agora) return;
       var k=b.lot+"|"+b.concurso; if(!g[k]){ g[k]=[]; ordem.push(k); } g[k].push(b); });
-    ordem.sort(function(a,b){ return new Date(g[a][0].quando)-new Date(g[b][0].quando); });
+    function tem(k){ return g[k].some(function(b){return b.restam>0;})?0:1; }
+    ordem.sort(function(a,b){ return (tem(a)-tem(b)) || (new Date(g[a][0].quando)-new Date(g[b][0].quando)); });
     var lista=[];
     ordem.slice(0, opt.max||4).forEach(function(k){ var L=g[k], b0=L[0], ab=L.filter(function(b){return b.restam>0;}), LN=LOTN[b0.lot]||[b0.lot,"#0E7A3E"];
       var menor=ab.slice().sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       var preco = menor ? (ab.length>1?"cota a partir de ":"cota de ")+nb(menor.valor) : "esgotado";
-      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco, new Date(b0.quando).getTime()-(b0.lot==="loteca"?0:9e5))); });
+      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco, menor ? new Date(b0.quando).getTime()-(b0.lot==="loteca"?0:9e5) : 0)); if(!menor) lista[lista.length-1].className+=" pq eg"; });
     var V=D.virada; if(V && V.boloes && V.boloes.length && opt.virada!==false){
       var vm=V.boloes.filter(function(b){return b.restam>0;}).sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
-      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor))); }
+      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor))); if(opt.contador) lista[lista.length-1].className+=" pq"; }
     if(!lista.length) return;
     alvo.textContent=""; if(opt.titulo){ var h=document.createElement("p"); h.className="vt"; h.textContent=opt.titulo; alvo.appendChild(h); }
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;
     if(opt.contador){ roda(); setInterval(roda,30000); }
   }).catch(function(){});
 }
-vitrine(document.getElementById("vit"), {max:6, titulo:"Bolões abertos agora", contador:true});
+vitrine(document.getElementById("vit"), {max:6, titulo:"Bolões abertos agora", contador:true, aoCarregar:function(D){window.LAD=D;var e=document.getElementById("mValor");if(e&&/Aguardando/.test(e.textContent)&&window.LAconc){(D.boloes||[]).forEach(function(b){if(b.lot==="mega"&&+b.concurso===+window.LAconc&&b.premio){e.textContent=b.premio;e.style.fontSize="";}});}}});
 /* sons curtos da interface (só tocam depois de um toque; respeitam o modo silencioso do celular) */
 (function(){
   var C=null;
