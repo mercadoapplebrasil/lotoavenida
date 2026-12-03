@@ -48,17 +48,6 @@
       "cotas": 5,
       "restam": 5,
       "valor": "R$ 14,19"
-    },
-    {
-      "id": "milionaria-412",
-      "lot": "milionaria",
-      "concurso": 412,
-      "quando": "2026-12-02T21:00:00-03:00",
-      "premio": "R$ 120 milhões",
-      "formato": "1 jogo de 7 dezenas + 3 trevos",
-      "cotas": 5,
-      "restam": 0,
-      "valor": "R$ 34,05"
     }
   ],
   "virada": {
@@ -69,7 +58,7 @@
         "nome": "Bolão 7×7",
         "formato": "7 jogos de 7 dezenas",
         "cotas": 14,
-        "restam": 8,
+        "restam": 7,
         "valor": "R$ 28,35",
         "app": "R$ 28,47"
       },
