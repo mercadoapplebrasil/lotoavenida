@@ -526,8 +526,18 @@ if(av&&av.showModal){
 window.addEventListener("hashchange",irHash);
 
 var ini=false;
-function aplicar(j){for(var k in j)D[k]=j[k];ligar();montar();virada();window.L24D=D;if(window.palpiteDados)window.palpiteDados(D);if(!ini){ini=true;irHash();setInterval(tique,30000);}}
+/* bolão da Loteca: vem sozinho do bolaoloteca.com.br (uma fonte só) */
+var LT=null;
+function comLoteca(){if(!LT)return;D.boloes=(D.boloes||[]).filter(function(b){return b.lot!=="loteca";});D.boloes.push(LT);}
+function loteca(j){
+  if(!j||!j.bolao||!j.concurso||!j.fechamento)return;
+  var f=new Date(j.fechamento);if(isNaN(f)||Date.now()>=f.getTime())return;
+  LT={id:"loteca-"+j.concurso,lot:"loteca",nome:j.especial?"Loteca Especial":"Loteca",concurso:j.concurso,quando:new Date(f.getTime()+9e5).toISOString(),premio:j.premio||"",formato:j.bolao.formato,cotas:j.bolao.cotas,restam:j.bolao.restam,valor:j.bolao.valor,selo:"Veja os palpites em bolaoloteca.com.br",link:"https://bolaoloteca.com.br"};
+  if(ini){comLoteca();montar();irHash();}
+}
+function aplicar(j){for(var k in j)D[k]=j[k];comLoteca();ligar();montar();virada();window.L24D=D;if(window.palpiteDados)window.palpiteDados(D);if(!ini){ini=true;irHash();setInterval(tique,30000);}}
 if(window.L24I){try{aplicar(window.L24I);}catch(x){}}
+fetch("https://bolaoloteca.com.br/dados.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(loteca).catch(function(){});
 fetch("/dados.json",{cache:"no-store"})
   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
   .then(aplicar)
