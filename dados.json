@@ -57,6 +57,29 @@
       "cotas": 5,
       "restam": 5,
       "valor": "R$ 14,19"
+    },
+    {
+      "id": "mega-3095-a",
+      "lot": "mega",
+      "concurso": 3095,
+      "quando": "2026-12-06T11:00:00-03:00",
+      "premio": "R$ 130 milhões",
+      "formato": "2 jogos de 8 dezenas",
+      "cotas": 15,
+      "restam": 15,
+      "valor": "R$ 30,24"
+    },
+    {
+      "id": "mega-3095-b",
+      "lot": "mega",
+      "concurso": 3095,
+      "quando": "2026-12-06T11:00:00-03:00",
+      "premio": "R$ 130 milhões",
+      "formato": "4 jogos de 7 dezenas",
+      "cotas": 12,
+      "restam": 12,
+      "valor": "R$ 18,90",
+      "app": "R$ 19,01"
     }
   ],
   "virada": {
