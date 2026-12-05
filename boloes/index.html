@@ -637,5 +637,27 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   if(t.closest&&t.closest("#sx")) return;
   if(t.closest&&t.closest(".ba a,.ba button,.btn,.psh,#prox,.av button.fx,.av a")) SOM.plim(); },true);
 </script>
+<a href="#boloes" class="rolar" id="rolar" aria-label="Rolar até: Veja todos os bolões abertos">
+  <span>Veja todos os bolões abertos</span><i aria-hidden="true"></i>
+</a>
+<style>
+.rolar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border-radius:99px;background:#14213D;border:2px solid #F5C842;color:#fff;font:800 15px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.55);transition:opacity .35s,transform .35s;animation:rolarEntra .5s .9s both}
+.rolar i{width:22px;height:22px;border-radius:50%;background:#163A8F;position:relative;flex:none}
+.rolar i::after{content:"";position:absolute;left:7px;top:5px;width:6px;height:6px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(45deg);animation:rolarSeta 1.4s ease-in-out infinite}
+.rolar.some{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+@keyframes rolarEntra{from{opacity:0;transform:translate(-50%,24px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes rolarSeta{0%,100%{top:4px}50%{top:9px}}
+@media (prefers-reduced-motion:reduce){.rolar,.rolar i::after{animation:none}}
+</style>
+<script>
+(function(){ var b=document.getElementById("rolar"); if(!b) return;
+  function ver(){ var g=document.getElementById("boloes"), y=window.scrollY||0;
+    var perto = g && g.getBoundingClientRect().top < innerHeight*0.85;
+    b.classList.toggle("some", y>160 || perto); }
+  addEventListener("scroll",ver,{passive:true}); addEventListener("resize",ver); setTimeout(ver,1200);
+  b.addEventListener("click",function(e){ var g=document.getElementById("boloes"); if(!g) return; e.preventDefault();
+    g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); b.classList.add("some"); });
+})();
+</script>
 </body>
 </html>
