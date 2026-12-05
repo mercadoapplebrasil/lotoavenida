@@ -241,30 +241,45 @@ dialog.av::backdrop{background:rgba(8,40,22,.55)}
 </header>
 
 
-<section id="avisos" hidden style="max-width:680px;margin:28px auto;padding:0 16px">
+<section id="ntf" hidden aria-label="Notificações">
   <style>
-  #avisos .avs{background:#fff;border:1px solid #C9D6F2;border-left:6px solid #F5C842;border-radius:16px;padding:18px;color:#14213D;font-family:inherit}
-  #avisos h3{margin:0 0 6px;font-size:21px;line-height:1.2;color:#163A8F}
-  #avisos p{margin:0 0 12px;font-size:16px;line-height:1.45;color:#4A5468}
-  #avisos ol{margin:0 0 4px;padding-left:22px;font-size:16px;line-height:1.55}
-  #avisos button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#163A8F;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
-  #avisos button[disabled]{background:#0E7A3E;cursor:default}
-  #avisos .er{color:#B42318;margin:10px 0 0}
-  #avisos [hidden]{display:none!important}
-  #avisos{margin-top:16px!important;margin-bottom:0!important}
-  #avisos button.nao{background:none;color:#4A5468;font-weight:500;font-size:15px;min-height:44px;margin-top:4px}
+  #ntf{max-width:680px;margin:12px auto 0;padding:0 16px;box-sizing:border-box}
+  #ntf [hidden]{display:none!important}
+  #ntf{margin-bottom:4px}
+  #ntf .cx{position:relative;background:#fff;border:1px solid #C9D6F2;border-radius:14px;padding:12px 12px 12px 14px;color:#14213D}
+  #ntf .ln{display:flex;align-items:center;gap:12px;padding-right:40px}
+  #ntf .ic{flex:none;width:40px;height:40px;border-radius:50%;background:#EAF0FB;display:flex;align-items:center;justify-content:center}
+  #ntf .ic svg{width:22px;height:22px}
+  #ntf b.t{display:block;font-size:16px;line-height:1.25;font-weight:700;color:#163A8F}
+  #ntf span.s{display:block;font-size:14px;line-height:1.35;color:#4A5468;margin-top:2px}
+  #ntf .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:none;color:#4A5468;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:50%}
+  #ntf .x svg{width:18px;height:18px}
+  #ntf .cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;border:0;border-radius:10px;background:#163A8F;color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  #ntf .cta.alt{background:none;border:1.5px solid #C9D6F2;color:#163A8F}
+  #ntf .cta.ok{background:#0E7A3E;color:#fff;cursor:default}
+  #ntf .cta .sv{width:18px;height:18px;transition:transform .2s}
+  #ntf .cta[aria-expanded="true"] .sv{transform:rotate(180deg)}
+  #ntf ol{margin:10px 0 2px;padding:0;list-style:none;counter-reset:p;font-size:15px;line-height:1.4}
+  #ntf ol li{counter-increment:p;display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+  #ntf ol li::before{content:counter(p);flex:none;width:24px;height:24px;border-radius:50%;background:#EAF0FB;color:#163A8F;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  #ntf ol svg{width:16px;height:16px;vertical-align:-3px}
+  #ntf .er{margin:8px 0 0;font-size:14px;color:#B42318}
+  @media (prefers-reduced-motion:reduce){#ntf .cta .sv{transition:none}}
   </style>
-  <div class="avs">
-    <h3>🔔 Receba os avisos dos bolões</h3>
-    <p id="avTxt">Bolão novo e última chamada direto no seu celular.</p>
-    <ol id="avPassos" hidden>
-      <li>Toque em <b>Compartilhar</b> no Safari (quadrado com a seta).</li>
-      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
-      <li>Abra a <b>Lotérica Avenida</b> pelo ícone novo e toque em <b>Ativar avisos</b>.</li>
+  <div class="cx">
+    <div class="ln">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#163A8F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span>
+      <span><b class="t">Ative as notificações</b><span class="s" id="ntfSub">Hora do sorteio e bolão novo, no seu celular.</span></span>
+    </div>
+    <button type="button" class="x" id="ntfX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <button type="button" class="cta" id="ntfBtn" hidden>Ativar notificações</button>
+    <button type="button" class="cta alt" id="ntfComo" aria-expanded="false" aria-controls="ntfPassos" hidden>Como ativar no iPhone <svg class="sv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <ol id="ntfPassos" hidden>
+      <li><span>No Safari, toque em <b>Compartilhar</b> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span></li>
+      <li><span>Escolha <b>Adicionar à Tela de Início</b></span></li>
+      <li><span>Abra o app <b>Lotérica Avenida</b> pelo ícone e toque em <b>Ativar notificações</b></span></li>
     </ol>
-    <button type="button" id="avBtn" hidden>Ativar avisos</button>
-    <p class="er" id="avErr" hidden></p>
-    <button type="button" id="avNao" class="nao">Agora não</button>
+    <p class="er" id="ntfErr" role="alert" hidden></p>
   </div>
 </section>
 
@@ -687,32 +702,32 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
 })();
 </script>
 <script>
-/* avisos próprios (web push, sem serviço de terceiros). No iPhone só funciona com o site na Tela de Início. */
+/* notificações próprias (web push, sem serviço de terceiros). No iPhone só funciona com o site na Tela de Início. */
 (function(){
-  var URL_AVISOS="https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec", CHAVE="BP3mwAw_Cx5-83M1JYOlnMAJ0fv8g3hyv7MVThqGEl4BeL98MdwdPLU9Um1q1laZitIfcnqsvvOGoZaqeN5eSPw";
-  var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
+  var URL_AVISOS="https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec", CHAVE="BP3mwAw_Cx5-83M1JYOlnMAJ0fv8g3hyv7MVThqGEl4BeL98MdwdPLU9Um1q1laZitIfcnqsvvOGoZaqeN5eSPw", SITE="avenida";
+  function $(i){ return document.getElementById(i); }
+  var sec=$("ntf"), btn=$("ntfBtn"), como=$("ntfComo"), pas=$("ntfPassos"), sub=$("ntfSub"), err=$("ntfErr"), x=$("ntfX");
   if(!sec||!URL_AVISOS) return;
-  var nao=document.getElementById("avNao");
   try{ if(Date.now()-(+localStorage.getItem("av_nao")||0)<7*864e5) return; }catch(e){}
-  if(nao) nao.addEventListener("click",function(){ sec.hidden=true; try{ localStorage.setItem("av_nao",String(Date.now())); }catch(e){} });
+  x.addEventListener("click",function(){ sec.hidden=true; try{ localStorage.setItem("av_nao",String(Date.now())); }catch(e){} });
   var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
   var pode=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
-  if(ios&&!app){ sec.hidden=false; pas.hidden=false; txt.textContent="No iPhone os avisos funcionam com o site na Tela de Início. É rápido:"; return; }
-  if(!pode) return;
-  function pinta(on){ sec.hidden=false; btn.hidden=false; btn.disabled=!!on; btn.textContent=on?"Avisos ativados ✓":"Ativar avisos"; }
+  if(ios&&!app){ sec.hidden=false; como.hidden=false;
+    como.addEventListener("click",function(){ var a=como.getAttribute("aria-expanded")!=="true"; como.setAttribute("aria-expanded",a?"true":"false"); pas.hidden=!a; }); return; }
+  if(!pode||Notification.permission==="denied") return;
   function falha(m){ err.hidden=false; err.textContent=m; }
   function chave(){ var b=atob(CHAVE.replace(/-/g,"+").replace(/_/g,"/")), o=new Uint8Array(b.length); for(var i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; }
-  function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",site:"avenida",endpoint:sub.endpoint})}).catch(function(){}); }
-  if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
+  function manda(s){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",site:SITE,endpoint:s.endpoint})}).catch(function(){}); }
+  function mostra(){ sec.hidden=false; btn.hidden=false; btn.disabled=false; btn.className="cta"; btn.textContent="Ativar notificações"; }
   var REG=navigator.serviceWorker.register("/sw.js");
   /* quem já ativou não vê o cartão de novo */
-  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s) manda(s); else pinta(false); }).catch(function(){ pinta(false); });
+  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s) manda(s); else mostra(); }).catch(mostra);
   btn.addEventListener("click",function(){ err.hidden=true; btn.disabled=true; btn.textContent="Ativando…";
     Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=="granted") throw "neg";
       return REG.then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); });
-    }).then(function(s){ return manda(s); }).then(function(){ pinta(true); if(nao) nao.hidden=true; })
-    .catch(function(e){ pinta(false); falha(e==="neg"?"Você não permitiu os avisos. Dá para liberar depois nos Ajustes.":"Não deu para ativar agora. Tente de novo em instantes."); });
+    }).then(function(s){ return manda(s); }).then(function(){ btn.className="cta ok"; btn.textContent="Notificações ativadas ✓"; sub.textContent="Pronto! Você recebe a hora do sorteio e os bolões novos."; x.hidden=true; setTimeout(function(){ sec.hidden=true; },4500); })
+    .catch(function(e){ mostra(); falha(e==="neg"?"Você não permitiu as notificações. Dá para liberar depois nos Ajustes do aparelho.":"Não deu para ativar agora. Tente de novo em instantes."); });
   });
 })();
 </script>
