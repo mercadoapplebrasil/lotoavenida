@@ -186,6 +186,34 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
   <div class="ginfo">Seg a sex: 8h às 17h30<br>Sábado: 8h às 12h<br>Av. 6 de Agosto, 14</div>
 </nav>
 
+<section id="avisos" hidden style="max-width:680px;margin:28px auto;padding:0 16px">
+  <style>
+  #avisos .avs{background:#fff;border:1px solid #C9D6F2;border-left:6px solid #F5C842;border-radius:16px;padding:18px;color:#14213D;font-family:inherit}
+  #avisos h3{margin:0 0 6px;font-size:21px;line-height:1.2;color:#163A8F}
+  #avisos p{margin:0 0 12px;font-size:16px;line-height:1.45;color:#4A5468}
+  #avisos ol{margin:0 0 4px;padding-left:22px;font-size:16px;line-height:1.55}
+  #avisos button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#163A8F;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  #avisos button[disabled]{background:#0E7A3E;cursor:default}
+  #avisos .er{color:#B42318;margin:10px 0 0}
+  #avisos [hidden]{display:none!important}
+  #avisos h3{padding-right:54px}
+  #avisos{margin-top:16px!important;margin-bottom:16px!important}
+  #avisos button.nao{background:none;color:#4A5468;font-weight:500;font-size:15px;min-height:44px;margin-top:4px}
+  </style>
+  <div class="avs">
+    <h3>🔔 Receba os avisos dos bolões</h3>
+    <p id="avTxt">Bolão novo e última chamada direto no seu celular.</p>
+    <ol id="avPassos" hidden>
+      <li>Toque em <b>Compartilhar</b> no Safari (quadrado com a seta).</li>
+      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+      <li>Abra a <b>Lotérica Avenida</b> pelo ícone novo e toque em <b>Ativar avisos</b>.</li>
+    </ol>
+    <button type="button" id="avBtn" hidden>Ativar avisos</button>
+    <p class="er" id="avErr" hidden></p>
+    <button type="button" id="avNao" class="nao">Agora não</button>
+  </div>
+</section>
+
 <div class="hero"><div class="w">
   <div>
     <div class="brand"><img src="logo.svg" width="52" height="52" alt="" style="display:block"><div><b>Lotérica da Avenida</b><small>Pirassununga/SP</small></div></div>
@@ -281,29 +309,6 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
     </button>
     <div class="bolas" id="bolas" aria-live="polite"></div>
     <p class="mut tnota">Palpite aleatório, só por diversão: não aumenta a chance de ganhar. Faça o jogo aqui na lotérica.</p>
-  </div>
-</section>
-
-<section id="avisos" hidden style="max-width:680px;margin:28px auto;padding:0 16px">
-  <style>
-  #avisos .avs{background:#fff;border:1px solid #C9D6F2;border-left:6px solid #F5C842;border-radius:16px;padding:18px;color:#14213D;font-family:inherit}
-  #avisos h3{margin:0 0 6px;font-size:21px;line-height:1.2;color:#163A8F}
-  #avisos p{margin:0 0 12px;font-size:16px;line-height:1.45;color:#4A5468}
-  #avisos ol{margin:0 0 4px;padding-left:22px;font-size:16px;line-height:1.55}
-  #avisos button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#163A8F;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
-  #avisos button[disabled]{background:#0E7A3E;cursor:default}
-  #avisos .er{color:#B42318;margin:10px 0 0}
-  </style>
-  <div class="avs">
-    <h3>🔔 Receba os avisos dos bolões</h3>
-    <p id="avTxt">Bolão novo e última chamada direto no seu celular.</p>
-    <ol id="avPassos" hidden>
-      <li>Toque em <b>Compartilhar</b> no Safari (quadrado com a seta).</li>
-      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
-      <li>Abra a <b>Lotérica Avenida</b> pelo ícone novo e toque em <b>Ativar avisos</b>.</li>
-    </ol>
-    <button type="button" id="avBtn" hidden>Ativar avisos</button>
-    <p class="er" id="avErr" hidden></p>
   </div>
 </section>
 
@@ -543,6 +548,9 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   var URL_AVISOS="https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec", CHAVE="BP3mwAw_Cx5-83M1JYOlnMAJ0fv8g3hyv7MVThqGEl4BeL98MdwdPLU9Um1q1laZitIfcnqsvvOGoZaqeN5eSPw";
   var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
   if(!sec||!URL_AVISOS) return;
+  var nao=document.getElementById("avNao");
+  try{ if(Date.now()-(+localStorage.getItem("av_nao")||0)<7*864e5) return; }catch(e){}
+  if(nao) nao.addEventListener("click",function(){ sec.hidden=true; try{ localStorage.setItem("av_nao",String(Date.now())); }catch(e){} });
   var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
   var pode=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
@@ -553,13 +561,13 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   function chave(){ var b=atob(CHAVE.replace(/-/g,"+").replace(/_/g,"/")), o=new Uint8Array(b.length); for(var i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; }
   function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",site:"avenida",endpoint:sub.endpoint})}).catch(function(){}); }
   if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
-  pinta(false);
   var REG=navigator.serviceWorker.register("/sw.js");
-  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s){ pinta(true); manda(s); } }).catch(function(){});
+  /* quem já ativou não vê o cartão de novo */
+  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s) manda(s); else pinta(false); }).catch(function(){ pinta(false); });
   btn.addEventListener("click",function(){ err.hidden=true; btn.disabled=true; btn.textContent="Ativando…";
     Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=="granted") throw "neg";
       return REG.then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); });
-    }).then(function(s){ return manda(s); }).then(function(){ pinta(true); })
+    }).then(function(s){ return manda(s); }).then(function(){ pinta(true); if(nao) nao.hidden=true; })
     .catch(function(e){ pinta(false); falha(e==="neg"?"Você não permitiu os avisos. Dá para liberar depois nos Ajustes.":"Não deu para ativar agora. Tente de novo em instantes."); });
   });
 })();
