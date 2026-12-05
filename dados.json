@@ -4,39 +4,6 @@
   "linkCaixa": "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926",
   "boloes": [
     {
-      "id": "milionaria-413-a",
-      "lot": "milionaria",
-      "concurso": 413,
-      "quando": "2026-12-04T21:00:00-03:00",
-      "premio": "R$ 121 milhões",
-      "formato": "1 jogo de 7 dezenas + 3 trevos",
-      "cotas": 5,
-      "restam": 0,
-      "valor": "R$ 34,05"
-    },
-    {
-      "id": "milionaria-413-b",
-      "lot": "milionaria",
-      "concurso": 413,
-      "quando": "2026-12-04T21:00:00-03:00",
-      "premio": "R$ 121 milhões",
-      "formato": "1 jogo de 7 dezenas + 3 trevos",
-      "cotas": 5,
-      "restam": 0,
-      "valor": "R$ 34,05"
-    },
-    {
-      "id": "lotofacil-3846",
-      "lot": "lotofacil",
-      "concurso": 3846,
-      "quando": "2026-12-04T21:00:00-03:00",
-      "premio": "R$ 5 milhões",
-      "formato": "1 jogo de 16 dezenas",
-      "cotas": 5,
-      "restam": 0,
-      "valor": "R$ 15,15"
-    },
-    {
       "id": "mega-3095-c",
       "lot": "mega",
       "concurso": 3095,
