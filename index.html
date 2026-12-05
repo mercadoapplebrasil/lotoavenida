@@ -284,6 +284,29 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
   </div>
 </section>
 
+<section id="avisos" hidden style="max-width:680px;margin:28px auto;padding:0 16px">
+  <style>
+  #avisos .avs{background:#fff;border:1px solid #C9D6F2;border-left:6px solid #F5C842;border-radius:16px;padding:18px;color:#14213D;font-family:inherit}
+  #avisos h3{margin:0 0 6px;font-size:21px;line-height:1.2;color:#163A8F}
+  #avisos p{margin:0 0 12px;font-size:16px;line-height:1.45;color:#4A5468}
+  #avisos ol{margin:0 0 4px;padding-left:22px;font-size:16px;line-height:1.55}
+  #avisos button{display:block;width:100%;min-height:52px;border:0;border-radius:12px;background:#163A8F;color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+  #avisos button[disabled]{background:#0E7A3E;cursor:default}
+  #avisos .er{color:#B42318;margin:10px 0 0}
+  </style>
+  <div class="avs">
+    <h3>🔔 Receba os avisos dos bolões</h3>
+    <p id="avTxt">Bolão novo e última chamada direto no seu celular.</p>
+    <ol id="avPassos" hidden>
+      <li>Toque em <b>Compartilhar</b> no Safari (quadrado com a seta).</li>
+      <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+      <li>Abra a <b>Lotérica Avenida</b> pelo ícone novo e toque em <b>Ativar avisos</b>.</li>
+    </ol>
+    <button type="button" id="avBtn" hidden>Ativar avisos</button>
+    <p class="er" id="avErr" hidden></p>
+  </div>
+</section>
+
 <section class="w" id="onde">
   <h2>Onde estamos</h2>
   <p class="sub">Av. 6 de Agosto, 14 · Pirassununga/SP</p>
@@ -512,6 +535,33 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   addEventListener("scroll",ver,{passive:true}); addEventListener("resize",ver); setTimeout(ver,1200);
   b.addEventListener("click",function(e){ var g=document.getElementById("loteca"); if(!g) return; e.preventDefault();
     g.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); b.classList.add("some"); });
+})();
+</script>
+<script>
+/* avisos próprios (web push, sem serviço de terceiros). No iPhone só funciona com o site na Tela de Início. */
+(function(){
+  var URL_AVISOS="https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec", CHAVE="BP3mwAw_Cx5-83M1JYOlnMAJ0fv8g3hyv7MVThqGEl4BeL98MdwdPLU9Um1q1laZitIfcnqsvvOGoZaqeN5eSPw";
+  var sec=document.getElementById("avisos"), btn=document.getElementById("avBtn"), pas=document.getElementById("avPassos"), txt=document.getElementById("avTxt"), err=document.getElementById("avErr");
+  if(!sec||!URL_AVISOS) return;
+  var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var app=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  var pode=("serviceWorker" in navigator)&&("PushManager" in window)&&("Notification" in window);
+  if(ios&&!app){ sec.hidden=false; pas.hidden=false; txt.textContent="No iPhone os avisos funcionam com o site na Tela de Início. É rápido:"; return; }
+  if(!pode) return;
+  function pinta(on){ sec.hidden=false; btn.hidden=false; btn.disabled=!!on; btn.textContent=on?"Avisos ativados ✓":"Ativar avisos"; }
+  function falha(m){ err.hidden=false; err.textContent=m; }
+  function chave(){ var b=atob(CHAVE.replace(/-/g,"+").replace(/_/g,"/")), o=new Uint8Array(b.length); for(var i=0;i<b.length;i++) o[i]=b.charCodeAt(i); return o; }
+  function manda(sub){ return fetch(URL_AVISOS,{method:"POST",mode:"no-cors",body:JSON.stringify({acao:"entra",site:"avenida",endpoint:sub.endpoint})}).catch(function(){}); }
+  if(Notification.permission==="denied"){ sec.hidden=false; falha("Os avisos estão bloqueados neste aparelho. Libere nos Ajustes para ativar."); return; }
+  pinta(false);
+  var REG=navigator.serviceWorker.register("/sw.js");
+  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s){ pinta(true); manda(s); } }).catch(function(){});
+  btn.addEventListener("click",function(){ err.hidden=true; btn.disabled=true; btn.textContent="Ativando…";
+    Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=="granted") throw "neg";
+      return REG.then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); });
+    }).then(function(s){ return manda(s); }).then(function(){ pinta(true); })
+    .catch(function(e){ pinta(false); falha(e==="neg"?"Você não permitiu os avisos. Dá para liberar depois nos Ajustes.":"Não deu para ativar agora. Tente de novo em instantes."); });
+  });
 })();
 </script>
 </body>
