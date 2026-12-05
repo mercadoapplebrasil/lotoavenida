@@ -168,6 +168,60 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 .avn-b svg{display:block;width:100%;height:auto}
 @media(min-width:760px){.avn-in{width:min(100%,700px,calc(62vh*1.132))}}
 </style>
+<script>/* tema */(function(){var t;try{t=localStorage.getItem("tema");}catch(e){}if(t!=="claro"&&t!=="escuro")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"claro":"escuro";document.documentElement.setAttribute("data-tema",t);})();</script>
+<style id="temaCss">
+html{color-scheme:light}html[data-tema="escuro"]{color-scheme:dark}
+html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}
+html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}
+html[data-tema="escuro"] .btn.p{color:#E8ECF5}
+html[data-tema="escuro"] .btn.s{border-color:#2B3757}
+html[data-tema="escuro"] .btn.s:hover{background:#17203A;color:#A9C0FF}
+html[data-tema="escuro"] .info{background:#17203A;color:#E8ECF5}
+html[data-tema="escuro"] .info .l{color:#FFB38A}
+html[data-tema="escuro"] .status{background:#12301F;color:#5FD08B}
+html[data-tema="escuro"] .status.off{background:#3A2015;color:#FFB38A}
+html[data-tema="escuro"] .pula{background:#17203A;color:#A9C0FF}
+html[data-tema="escuro"] .mbtn{background:#17203A;color:#A9C0FF}
+html[data-tema="escuro"] .gaveta{background:#17203A}
+html[data-tema="escuro"] .gx{background:#1A2440;color:#E8ECF5}
+html[data-tema="escuro"] .gaveta a{color:#E8ECF5}
+html[data-tema="escuro"] .gaveta a:hover,html[data-tema="escuro"] .gaveta a:focus{background:#1D2A4D;color:#A9C0FF}
+html[data-tema="escuro"] .ginfo{border-top-color:#2B3757;color:#A9B3C7}
+html[data-tema="escuro"] .insta{background:#17203A;color:#A9C0FF}
+html[data-tema="escuro"] .insta:hover{background:#1D2A4D}
+html[data-tema="escuro"] .cdn div{background:#17203A}
+html[data-tema="escuro"] .cdn b{color:#5FD08B}
+html[data-tema="escuro"] .cdn span{color:#E8ECF5}
+html[data-tema="escuro"] .fx div{background:#17203A;color:#E8ECF5}
+html[data-tema="escuro"] .fx b{color:#5FD08B}
+html[data-tema="escuro"] .sub{color:#A9B3C7}
+html[data-tema="escuro"] .trevo{background:#17203A;border-color:#2B3757}
+html[data-tema="escuro"] .tbtn{color:#A9C0FF}
+html[data-tema="escuro"] .tbtn span{color:#E8ECF5}
+html[data-tema="escuro"] .mega{background:#17203A;color:#E8ECF5}
+html[data-tema="escuro"] .mtop{color:#A9B3C7}
+html[data-tema="escuro"] .ml{color:#A9B3C7}
+html[data-tema="escuro"] .mv{color:#5FD08B}
+html[data-tema="escuro"] .mult{color:#A9B3C7;border-top-color:#2B3757}
+html[data-tema="escuro"] .card{background:#17203A;border-color:#2B3757}
+html[data-tema="escuro"] .mut{color:#A9B3C7}
+html[data-tema="escuro"] .vi{background:#17203A;color:#E8ECF5;border-left-color:#5C7BD6}
+html[data-tema="escuro"] .vp{color:var(--c,#A9C0FF)}
+html[data-tema="escuro"] .vd{color:#A9B3C7}
+html[data-tema="escuro"] .ltc-bal{background:#17203A;color:#E8ECF5}
+html[data-tema="escuro"] .avn{background:linear-gradient(#1D2A4D 0 75.47%,#2B3757 75.47% 79.62%,#9AA3AE 79.62% 80.75%,#3A3F47 80.75%)}
+html[data-tema="escuro"] .rolar i::after{border-right-color:#2B3757;border-bottom-color:#2B3757}
+html[data-tema="escuro"] #ntf .cx{background:#17203A;border-color:#2B3757;color:#E8ECF5}
+html[data-tema="escuro"] #ntf b.t{color:#E8ECF5}html[data-tema="escuro"] #ntf span.s,html[data-tema="escuro"] #ntf .x{color:#A9B3C7}
+html[data-tema="escuro"] #ntf .ic,html[data-tema="escuro"] #ntf ol li::before{background:#22315A;color:#E8ECF5}html[data-tema="escuro"] #ntf .ic svg{stroke:#A9C0FF}
+html[data-tema="escuro"] #ntf .cta{background:#3D63D1}html[data-tema="escuro"] #ntf .cta.ok{background:#0E7A3E}
+html[data-tema="escuro"] #ntf .cta.alt{background:none;border-color:#3A4A75;color:#E8ECF5}html[data-tema="escuro"] #ntf .er{color:#FF8A80}
+html[data-tema="escuro"] .vi .vp{color:color-mix(in srgb,var(--c) 45%,#fff)}
+html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
+@media(max-width:430px){.topo .marca small{display:none}}
+
+#tma{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:fixed;top:18px;right:74px;z-index:40;color:#163A8F;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(20,33,61,.18)} #tma:has(+ #rld){right:124px}#tma svg{width:20px;height:20px}
+</style>
 </head>
 <body>
 <a class="pula" href="#boloes">Pular para o conteúdo</a>
@@ -599,6 +653,17 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   /* voltou para o app depois de um tempo fora: atualiza sozinho */
   var saiu=0; document.addEventListener("visibilitychange",function(){ if(document.hidden){ saiu=Date.now(); return; }
     if(saiu && Date.now()-saiu>180000 && !(window.speechSynthesis&&speechSynthesis.speaking)) location.reload(); });
+})();
+</script>
+<script>
+/* botão de tema: sol/lua ao lado do menu */
+(function(){
+  var m=document.getElementById("mbtn"); if(!m) return; var H=document.documentElement, CORES={claro:"#163A8F",escuro:"#0E1528"};
+  var b=document.createElement("button"); b.type="button"; b.id="tma";
+  function pinta(){ var t=H.getAttribute("data-tema"); b.innerHTML=t==="claro"?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'; b.setAttribute("aria-label",t==="claro"?"Mudar para o modo escuro":"Mudar para o modo claro");
+    var mt=document.querySelector('meta[name="theme-color"]'); if(mt) mt.setAttribute("content",CORES[t]); }
+  b.addEventListener("click",function(){ var t=H.getAttribute("data-tema")==="claro"?"escuro":"claro"; H.setAttribute("data-tema",t); try{ localStorage.setItem("tema",t); }catch(e){} pinta(); });
+  pinta(); var r=document.getElementById("rld"); m.parentNode.insertBefore(b, r||m);
 })();
 </script>
 </body>
