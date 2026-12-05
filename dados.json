@@ -70,6 +70,28 @@
       "restam": 3,
       "valor": "R$ 18,90",
       "app": "R$ 19,01"
+    },
+    {
+      "id": "lotofacil-3847",
+      "lot": "lotofacil",
+      "concurso": 3847,
+      "quando": "2026-12-06T11:00:00-03:00",
+      "premio": "R$ 2 milhões",
+      "formato": "1 jogo de 16 dezenas",
+      "cotas": 5,
+      "restam": 5,
+      "valor": "R$ 15,15"
+    },
+    {
+      "id": "duplasena-3041",
+      "lot": "duplasena",
+      "concurso": 3041,
+      "quando": "2026-12-07T20:00:00-03:00",
+      "premio": "R$ 18,3 milhões",
+      "formato": "2 jogos de 7 dezenas",
+      "cotas": 5,
+      "restam": 5,
+      "valor": "R$ 11,34"
     }
   ],
   "virada": {
