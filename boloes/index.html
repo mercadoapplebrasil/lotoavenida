@@ -791,7 +791,10 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   function mostra(){ sec.hidden=false; btn.hidden=false; btn.disabled=false; btn.className="cta"; btn.textContent="Ativar notificações"; }
   var REG=navigator.serviceWorker.register("/sw.js");
   /* quem já ativou não vê o cartão de novo */
-  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s) manda(s); else mostra(); }).catch(mostra);
+  REG.then(function(r){ return r.pushManager.getSubscription(); }).then(function(s){ if(s) return manda(s);
+    /* já permitiu antes e o aparelho perdeu a inscrição: refaz em silêncio, sem mostrar o cartão */
+    if(Notification.permission==="granted") return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); }).then(manda);
+    mostra(); }).catch(function(){ if(Notification.permission!=="granted") mostra(); });
   btn.addEventListener("click",function(){ err.hidden=true; btn.disabled=true; btn.textContent="Ativando…";
     Promise.resolve(Notification.requestPermission()).then(function(p){ if(p!=="granted") throw "neg";
       return REG.then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:chave()}); });
