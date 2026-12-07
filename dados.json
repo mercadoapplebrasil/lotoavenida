@@ -36,6 +36,54 @@
       "cotas": 5,
       "restam": 5,
       "valor": "R$ 11,34"
+    },
+    {
+      "id": "quina-7180",
+      "lot": "quina",
+      "concurso": 7180,
+      "quando": "2026-12-07T20:00:00-03:00",
+      "premio": "R$ 5,2 milhões",
+      "formato": "2 jogos de 6 dezenas",
+      "cotas": 5,
+      "restam": 4,
+      "valor": "R$ 9,72",
+      "julio": true
+    },
+    {
+      "id": "mega-3096",
+      "lot": "mega",
+      "concurso": 3096,
+      "quando": "2026-12-08T20:00:00-03:00",
+      "premio": "R$ 5,5 milhões",
+      "formato": "1 jogo de 7 dezenas",
+      "cotas": 5,
+      "restam": 5,
+      "valor": "R$ 11,34",
+      "julio": true
+    },
+    {
+      "id": "timemania-2478",
+      "lot": "timemania",
+      "concurso": 2478,
+      "quando": "2026-12-08T20:00:00-03:00",
+      "premio": "R$ 35 milhões",
+      "formato": "15 jogos de 10 dezenas",
+      "cotas": 5,
+      "restam": 5,
+      "valor": "R$ 14,19",
+      "julio": true
+    },
+    {
+      "id": "lotofacil-3848",
+      "lot": "lotofacil",
+      "concurso": 3848,
+      "quando": "2026-12-07T20:00:00-03:00",
+      "premio": "R$ 2 milhões",
+      "formato": "1 jogo de 16 dezenas",
+      "cotas": 6,
+      "restam": 6,
+      "valor": "R$ 12,64",
+      "julio": true
     }
   ],
   "virada": {
@@ -46,7 +94,7 @@
         "nome": "Bolão 7×7",
         "formato": "7 jogos de 7 dezenas",
         "cotas": 14,
-        "restam": 5,
+        "restam": 4,
         "valor": "R$ 28,35",
         "app": "R$ 28,47"
       },
