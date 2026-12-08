@@ -11,7 +11,7 @@
    "premio": "R$ 6,3 milhões",
    "formato": "1 jogo de 7 dezenas",
    "cotas": 6,
-   "restam": 3,
+   "restam": 0,
    "valor": "R$ 14,19",
    "julio": true
   },
@@ -23,7 +23,7 @@
    "premio": "R$ 2 milhões",
    "formato": "1 jogo de 16 dezenas",
    "cotas": 6,
-   "restam": 3,
+   "restam": 0,
    "valor": "R$ 12,64",
    "julio": true
   },
@@ -35,7 +35,7 @@
    "premio": "R$ 19,5 milhões",
    "formato": "2 jogos de 7 dezenas",
    "cotas": 6,
-   "restam": 6,
+   "restam": 5,
    "valor": "R$ 9,50",
    "julio": true
   },
@@ -70,7 +70,7 @@
    "premio": "R$ 3,5 milhões",
    "formato": "1 jogo de 7 dezenas",
    "cotas": 5,
-   "restam": 3,
+   "restam": 1,
    "valor": "R$ 11,34",
    "julio": true
   },
@@ -82,7 +82,7 @@
    "premio": "R$ 33,5 milhões",
    "formato": "15 jogos de 10 dezenas",
    "cotas": 5,
-   "restam": 3,
+   "restam": 0,
    "valor": "R$ 14,19",
    "julio": true
   }
