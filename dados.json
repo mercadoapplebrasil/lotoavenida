@@ -4,17 +4,6 @@
  "linkCaixa": "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926",
  "boloes": [
   {
-   "id": "loteca-1288",
-   "lot": "loteca",
-   "concurso": 1288,
-   "quando": "2026-12-08T13:00:00-03:00",
-   "premio": "R$ 1 milhão",
-   "formato": "8 simples + 5 duplos + 1 triplo",
-   "cotas": 7,
-   "restam": 2,
-   "valor": "R$ 37,07"
-  },
-  {
    "id": "quina-7181",
    "lot": "quina",
    "concurso": 7181,
