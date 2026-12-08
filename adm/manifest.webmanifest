@@ -1,0 +1,13 @@
+{
+  "name": "Painel dos Bolões · Lotérica da Avenida",
+  "short_name": "Bolões",
+  "start_url": "/adm/",
+  "scope": "/adm/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#004B8D",
+  "theme_color": "#004B8D",
+  "icons": [
+    { "src": "/adm/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
