@@ -216,7 +216,7 @@ dialog.av::backdrop{background:rgba(8,40,22,.55)}
 .av p.cod{margin:12px 0 0;font-size:14px;text-align:center}
 .av a.avz{display:block;text-align:center;font-size:15px;color:var(--verde2);font-weight:700;margin-top:4px}
 </style>
-<script>/* tema */(function(){var t;try{t=localStorage.getItem("tema");}catch(e){}if(t!=="claro"&&t!=="escuro")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"claro":"escuro";document.documentElement.setAttribute("data-tema",t);})();</script>
+<script>/* tema */(function(){var t;try{t=localStorage.getItem("tema");}catch(e){}if(t!=="claro"&&t!=="escuro")t="claro";document.documentElement.setAttribute("data-tema",t);})();</script>
 <style id="temaCss">
 html{color-scheme:light}html[data-tema="escuro"]{color-scheme:dark}
 html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}

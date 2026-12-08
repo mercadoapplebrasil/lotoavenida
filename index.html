@@ -168,7 +168,7 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 .avn-b svg{display:block;width:100%;height:auto}
 @media(min-width:760px){.avn-in{width:min(100%,700px,calc(62vh*1.132))}}
 </style>
-<script>/* tema */(function(){var t;try{t=localStorage.getItem("tema");}catch(e){}if(t!=="claro"&&t!=="escuro")t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"claro":"escuro";document.documentElement.setAttribute("data-tema",t);})();</script>
+<script>/* tema */(function(){var t;try{t=localStorage.getItem("tema");}catch(e){}if(t!=="claro"&&t!=="escuro")t="claro";document.documentElement.setAttribute("data-tema",t);})();</script>
 <style id="temaCss">
 html{color-scheme:light}html[data-tema="escuro"]{color-scheme:dark}
 html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}
