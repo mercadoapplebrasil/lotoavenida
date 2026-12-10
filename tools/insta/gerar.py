@@ -1,7 +1,7 @@
 """Gera o story e o post de feed do dia da Lotérica da Avenida.
 
 Uso:  python3 gerar.py dia.json pasta_saida
-Saída: story.jpg (1080x1920) e feed.jpg (1080x1440) na pasta_saida.
+Saída: story.jpg (1080x1920) e feed.jpg (1080x1350, 4:5) na pasta_saida.
 
 dia.json (exemplo em exemplo.json):
 {
@@ -97,8 +97,10 @@ def feed(d, data, out):
     h = h[:a] + corpo + h[b:]
     h = h.replace('--ac:#2b56c6', f'--ac:{COR[j]}').replace('Jogue aqui até 17h30!', SITE)
     h = h.replace('<div class="cta">', '<div class="cta" style="background:#ec7a3c">')
+    # 4:5 (1080x1350): formato que o Instagram mostra inteiro no feed, sem cortar
+    h = h.replace('height:1440px', 'height:1350px').replace('font-size:104px', 'font-size:96px')
     p = os.path.join(out, 'feed.html'); open(p, 'w', encoding='utf-8').write(h)
-    png = os.path.join(out, 'feed.png'); foto(p, png, 1080, 1440)
+    png = os.path.join(out, 'feed.png'); foto(p, png, 1080, 1350)
     return png
 
 
