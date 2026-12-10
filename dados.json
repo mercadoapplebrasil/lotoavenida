@@ -91,7 +91,7 @@
    "premio": "R$ 2 milhões",
    "formato": "1 jogo de 16 dezenas",
    "cotas": 6,
-   "restam": 6,
+   "restam": 3,
    "valor": "R$ 12,64",
    "julio": true
   },
@@ -115,7 +115,7 @@
    "premio": "R$ 7 milhões",
    "formato": "2 jogos de 7 dezenas",
    "cotas": 8,
-   "restam": 5,
+   "restam": 3,
    "valor": "R$ 14,21",
    "julio": true
   },
@@ -127,7 +127,7 @@
    "premio": "R$ 34,5 milhões",
    "formato": "15 jogos de 10 dezenas",
    "cotas": 5,
-   "restam": 4,
+   "restam": 0,
    "valor": "R$ 14,19",
    "julio": true
   }
@@ -157,7 +157,7 @@
     "nome": "Bolão 3×8",
     "formato": "3 jogos de 8 dezenas",
     "cotas": 17,
-    "restam": 14,
+    "restam": 13,
     "valor": "R$ 40,01",
     "app": "R$ 40,23"
    },
