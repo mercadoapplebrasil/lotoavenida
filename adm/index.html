@@ -99,7 +99,8 @@ section[role=tabpanel].on{display:block}
   <button class="ico" id="sair" title="Sair">⏻</button>
 </header>
 <nav role="tablist">
-  <button role="tab" data-p="geral" aria-selected="true">Visão geral</button>
+  <button role="tab" data-p="hoje" aria-selected="true">Hoje</button>
+  <button role="tab" data-p="geral" aria-selected="false">Visão geral</button>
   <button role="tab" data-p="boloes">Bolões</button>
   <button role="tab" data-p="premios">Prêmios</button>
   <button role="tab" data-p="abertos">Abertos</button>
@@ -112,6 +113,56 @@ section[role=tabpanel].on{display:block}
   <button role="tab" data-p="protocolo">Protocolo</button>
   <button role="tab" data-p="roadmap">Roadmap</button>
 </nav>
+<!-- ───────────── HOJE (aba padrão) ───────────── -->
+<style>
+.hj-topo{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 12px}
+.hj-dia{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.hj-sub{font-size:13px;color:var(--tx2);margin-top:3px}
+.hj-lista{list-style:none;margin:0;padding:0}
+.hj-lista li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hj-lista li:last-child{border:0}
+.hj-lista input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--vd)}
+.hj-lista label{flex:1;min-width:0;cursor:pointer;line-height:1.4}
+.hj-lista .ds{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
+.hj-lista li.ok label{color:var(--tx2);text-decoration:line-through}
+.hj-tag{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;white-space:nowrap;margin-left:6px;vertical-align:1px}
+.hj-tag.sorteio{background:var(--vd2);color:var(--vd)}.hj-tag.pagar{background:var(--vm2);color:var(--vm)}
+.hj-tag.receber{background:var(--az2);color:var(--az)}.hj-tag.tarefa{background:var(--am2);color:var(--am)}
+.hj-vazio{font-size:13.5px;color:var(--tx2);padding:6px 0}
+.hj-cal-topo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.hj-cal-topo h2{margin:0}
+.hj-nav{display:flex;gap:6px}
+.hj-nav button{min-width:36px;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--tx);font-weight:700;font-size:13px;cursor:pointer}
+.hj-sem,.hj-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.hj-sem span{font-size:11px;font-weight:700;color:var(--tx2);text-align:center;padding:2px 0}
+.hj-cal button{position:relative;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:13px;font-weight:600;padding:4px 2px 14px;cursor:pointer}
+.hj-cal button.fora{opacity:.35}
+.hj-cal button.hoje{border-color:var(--az);box-shadow:inset 0 0 0 1px var(--az)}
+.hj-cal button.sel{background:var(--az2)}
+.hj-cal .pts{position:absolute;left:0;right:0;bottom:5px;display:flex;justify-content:center;gap:3px}
+.hj-cal .pt{width:6px;height:6px;border-radius:50%}
+.pt.sorteio{background:var(--vd)}.pt.pagar{background:var(--vm)}.pt.receber{background:var(--az)}.pt.tarefa{background:var(--am)}.pt.resultado{background:var(--tx2)}
+.hj-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--tx2);margin-top:8px}
+.hj-leg span{display:inline-flex;align-items:center;gap:5px}
+.hj-dsel{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.hj-dsel h3{font-size:13.5px;margin:0 0 4px}
+</style>
+<section role="tabpanel" id="p-hoje" class="on">
+  <div class="hj-topo"><div><div class="hj-dia" id="hj-dia">Hoje</div><div class="hj-sub" id="hj-sub"></div></div></div>
+  <div class="kpis" id="hj-kpis"></div>
+  <div class="card"><h2>Tarefas de hoje</h2><ul class="hj-lista" id="hj-tarefas"></ul>
+    <div class="mini">Marque o que já fez. A marcação fica só neste aparelho e recomeça a cada dia.</div></div>
+  <div class="card">
+    <div class="hj-cal-topo"><h2 id="hj-mes">Calendário</h2>
+      <div class="hj-nav"><button type="button" id="hj-ant" aria-label="Mês anterior">‹</button><button type="button" id="hj-volta">Hoje</button><button type="button" id="hj-seg" aria-label="Próximo mês">›</button></div></div>
+    <div class="hj-sem" aria-hidden="true"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div>
+    <div class="hj-cal" id="hj-cal"></div>
+    <div class="hj-leg"><span><i class="pt sorteio"></i>sorteio de bolão</span><span><i class="pt pagar"></i>pagar</span><span><i class="pt receber"></i>receber</span><span><i class="pt tarefa"></i>tarefa</span><span><i class="pt resultado"></i>resultado do dia</span></div>
+    <div class="hj-dsel" id="hj-dsel"></div>
+  </div>
+  <div class="card"><h2>Próximos 7 dias</h2><ul class="hj-lista" id="hj-semana"></ul></div>
+</section>
+
 <!-- ───────────── VISÃO GERAL ───────────── -->
 <style>
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
@@ -137,7 +188,7 @@ section[role=tabpanel].on{display:block}
 .gro .t2{font-size:11.5px;color:var(--tx2)}
 .vr{font-weight:700;white-space:nowrap;font-size:13.5px}
 </style>
-<section role="tabpanel" id="p-geral" class="on">
+<section role="tabpanel" id="p-geral">
   <div class="kpis" id="kpis"></div>
   <div class="card"><h2>Resultado por mês</h2><div id="gmes"></div>
     <div class="mini">Barra para a direita é lucro, para a esquerda é prejuízo. A escala é a mesma nos três meses.</div></div>
@@ -458,7 +509,7 @@ const COFRE={s:"70eq+5op5nYnc/xgWSJOsA==",i:"X26IWoYRFpdiRFY/",n:600000,c:"bf0pi
    A chave vem da senha por PBKDF2-SHA256, 600 mil iterações.
    A senha não está escrita em lugar nenhum desta página:
    sem ela, COFRE.c é ruído e não há o que ler. */
-let DADOS, VIRADA, CLIENTES, CARTEIRA, PREMIOS, LICOES, ROADMAP, FONTES, COBRANCA, NAOREG, ABERTOS, PROTOCOLO, CASA;
+let DADOS, VIRADA, CLIENTES, CARTEIRA, PREMIOS, LICOES, ROADMAP, FONTES, COBRANCA, NAOREG, ABERTOS, PROTOCOLO, CASA, AGENDA;
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const br=(v,s)=>{const n=Math.abs(v).toFixed(2).split("."),
@@ -475,7 +526,7 @@ async function abrir(senha){
     {name:"PBKDF2",salt:b64d(COFRE.s),iterations:COFRE.n,hash:"SHA-256"},
     base,{name:"AES-GCM",length:256},false,["decrypt"]);
   const claro=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64d(COFRE.i)},key,b64d(COFRE.c));
-  ({DADOS,VIRADA,CLIENTES,CARTEIRA,PREMIOS,LICOES,ROADMAP,FONTES,COBRANCA,NAOREG,ABERTOS,PROTOCOLO,CASA}=JSON.parse(new TextDecoder().decode(claro)));
+  ({DADOS,VIRADA,CLIENTES,CARTEIRA,PREMIOS,LICOES,ROADMAP,FONTES,COBRANCA,NAOREG,ABERTOS,PROTOCOLO,CASA,AGENDA}=JSON.parse(new TextDecoder().decode(claro)));
 }
 $("#fl").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -517,8 +568,155 @@ const lucro=a=>a.reduce((s,x)=>s+x.r,0);
 const custo=a=>a.reduce((s,x)=>s+x.ct,0);
 let TL=0, TC=0, AZUL=0;
 
+/* ───── hoje: tarefas do dia e calendário (aba que abre por padrão) ─────
+   Lê ABERTOS (data do campo "quando"), COBRANCA (datas escritas em "de" ou "q"), VIRADA e DADOS.
+   Para pôr uma tarefa ou data no painel, inclua no cofre a lista opcional AGENDA:
+   [{"d":"AAAA-MM-DD","h":"21h","t":"Texto curto","tipo":"sorteio|pagar|receber|tarefa"}] */
+const HJ_DW=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const HJ_MS=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const hjISO=dt=>dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");
+const hjDia=iso=>new Date(iso+"T12:00:00");
+const hjCurta=iso=>{const [y,m,d]=iso.split("-");return d+"/"+m;};
+function hjData(txt){
+  if(!txt)return null;
+  const s=String(txt), m=s.match(/(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/);
+  if(!m)return null;
+  const agora=new Date(), mesHoje=agora.getMonth()+1, mes=+m[2], dia=+m[1];
+  if(mes<1||mes>12||dia<1||dia>31)return null;
+  let ano=m[3]?+m[3]:agora.getFullYear(); if(ano<100)ano+=2000;
+  if(!m[3]&&mesHoje-mes>6)ano++;
+  if(!m[3]&&mes-mesHoje>6)ano--;
+  const hm=s.match(/(\d{1,2})h(\d{2})?/);
+  return {d:ano+"-"+String(mes).padStart(2,"0")+"-"+String(dia).padStart(2,"0"),h:hm?hm[0]:""};
+}
+function hjMenos15(h){
+  const m=String(h||"").match(/(\d{1,2})h(\d{2})?/); if(!m)return "";
+  let t=(+m[1])*60+(+(m[2]||0))-15; const hh=Math.floor(t/60), mm=t%60;
+  return hh+"h"+(mm?String(mm).padStart(2,"0"):"");
+}
+function hjEventos(){
+  const ev=[], add=(q,tipo,t,ds,extra)=>{if(q&&q.d)ev.push(Object.assign({d:q.d,h:q.h||"",tipo,t,ds:ds||""},extra||{}));};
+  (ABERTOS||[]).forEach(a=>{
+    const q=hjData(a.quando); if(!q)return;
+    const pagas=a.meu?Math.max((a.vend||0)-1,0):(a.vend||0), falta=Math.max((a.be||0)-pagas,0);
+    add(q,"sorteio",(a.n||"Bolão")+(a.meu?"":" (do Júlio)"),
+      (a.vend||0)+" de "+(a.q||"?")+" vendidas"+(a.meu?(falta?" · faltam "+falta+" para empatar":" · já empatou"):""),{a,falta});
+  });
+  if(Array.isArray(VIRADA)&&VIRADA.length){
+    const vend=VIRADA.reduce((s,x)=>s+(x.vend||0),0), tot=VIRADA.reduce((s,x)=>s+(x.q||0),0);
+    add({d:"2027-01-01",h:"11h"},"sorteio","Mega da Virada",VIRADA.length+" bolões · "+vend+" de "+tot+" cotas vendidas");
+  }
+  if(COBRANCA){
+    (COBRANCA.receber||[]).forEach(x=>add(hjData((x.de||"")+" "+(x.q||"")),"receber","Receber de "+x.n,(x.v?br(x.v):"")+(x.q?" · "+x.q:""),{x}));
+    (COBRANCA.pagar||[]).forEach(x=>add(hjData((x.de||"")+" "+(x.q||"")),"pagar","Pagar: "+x.n,(x.v?br(x.v):"")+(x.q?" · "+x.q:""),{x}));
+  }
+  (typeof AGENDA!=="undefined"&&Array.isArray(AGENDA)?AGENDA:[]).forEach(x=>{
+    if(x&&x.d)add({d:x.d,h:x.h||""},x.tipo||"tarefa",x.t||"",x.ds||"");
+  });
+  const por={};(DADOS||[]).forEach(x=>{if(x&&x.d){(por[x.d]=por[x.d]||[]).push(x);}});
+  Object.keys(por).forEach(d=>{const L=lucro(por[d]);
+    ev.push({d,h:"",tipo:"resultado",t:"Resultado do dia: "+br(L,true),ds:por[d].map(x=>x.l+" "+x.c).join(" · ")});});
+  return ev;
+}
+let HJ_MES=null, HJ_SEL=null, HJ_EV=[];
+function hoje(){
+  const agora=new Date(), H=hjISO(agora), amanha=hjISO(new Date(agora.getTime()+864e5));
+  HJ_EV=hjEventos();
+  $("#hj-dia").textContent="Hoje, "+HJ_DW[agora.getDay()];
+  $("#hj-sub").textContent=agora.getDate()+" de "+HJ_MS[agora.getMonth()]+" de "+agora.getFullYear();
+
+  const meus=(ABERTOS||[]).filter(a=>a.meu);
+  const sorteiosHoje=HJ_EV.filter(e=>e.d===H&&e.tipo==="sorteio");
+  const faltaTot=meus.reduce((s,a)=>s+Math.max((a.be||0)-Math.max((a.vend||0)-1,0),0),0);
+  const rec=COBRANCA?(COBRANCA.receber||[]).reduce((s,x)=>s+(x.v||0),0):0;
+  const pagAgora=COBRANCA?(COBRANCA.pagar||[]).filter(x=>x.st==="vence agora"||(hjData((x.de||"")+" "+(x.q||""))||{}).d===H).reduce((s,x)=>s+(x.v||0),0):0;
+  $("#hj-kpis").innerHTML=[
+    ["Sorteios hoje",String(sorteiosHoje.length),"",sorteiosHoje.filter(e=>e.a&&e.a.meu).length+" de bolão meu"],
+    ["Para empatar",String(faltaTot),faltaTot?"neg":"pos","cotas nos "+meus.length+" bolões meus em venda"],
+    ["A receber",br(rec),"pos",COBRANCA?(COBRANCA.receber||[]).length+" clientes":"—"],
+    ["Pagar agora",br(pagAgora),pagAgora?"neg":"","acertos com a lotérica"],
+  ].map(([l,v,c,f])=>`<div class="kpi"><div class="lb">${l}</div><div class="vl ${c}">${v}</div><div class="ft">${f}</div></div>`).join("");
+
+  /* tarefas */
+  const T=[], add=(id,tipo,t,ds)=>T.push({id,tipo,t,ds});
+  HJ_EV.filter(e=>e.d===H&&e.tipo==="sorteio").forEach(e=>{
+    if(e.a&&e.a.meu){
+      if(e.falta) add("vender:"+e.t,"sorteio","Vender o "+e.a.n+": faltam "+e.falta+" para empatar",e.ds);
+      const f=hjMenos15(e.h); if(f) add("fechar:"+e.t,"sorteio","Venda on-line do "+e.a.n+" fecha às "+f,"15 minutos antes do sorteio das "+e.h);
+      add("conferir:"+e.t,"sorteio","Depois do sorteio"+(e.h?" das "+e.h:"")+": conferir o prêmio e fazer o fechamento do "+e.a.n,"Conferência faixa a faixa, bolão aposta por aposta");
+    } else add("sorteio:"+e.t,"sorteio","Sorteio: "+e.t+(e.h?" às "+e.h:""),e.ds);
+  });
+  HJ_EV.filter(e=>e.d===amanha&&e.tipo==="sorteio"&&e.a&&e.a.meu).forEach(e=>
+    add("vespera:"+e.t,"sorteio","Véspera do "+e.a.n+(e.falta?": faltam "+e.falta+" para empatar":": já empatou"),"Sorteio amanhã"+(e.h?" às "+e.h:"")));
+  meus.forEach(a=>{const q=hjData(a.quando); if(!q||q.d<=amanha)return;
+    const falta=Math.max((a.be||0)-Math.max((a.vend||0)-1,0),0);
+    if(falta) add("divulgar:"+a.n,"sorteio","Divulgar o "+a.n+": faltam "+falta+" para empatar","Sorteio "+hjCurta(q.d)+(q.h?" às "+q.h:""));});
+  if(COBRANCA){
+    (COBRANCA.pagar||[]).forEach(x=>{const q=hjData((x.de||"")+" "+(x.q||""));
+      if(x.st==="vence agora"||(q&&q.d<=H)) add("pagar:"+x.n,"pagar","Pagar à lotérica: "+x.n+(x.v?" ("+br(x.v)+")":""),x.q||x.de||"");});
+    (COBRANCA.receber||[]).forEach(x=>{const q=hjData((x.de||"")+" "+(x.q||""));
+      if(!q||q.d<=H) add("receber:"+x.n,"receber","Cobrar "+x.n+(x.v?" ("+br(x.v)+")":""),x.q||x.de||"");});
+  }
+  HJ_EV.filter(e=>e.d===H&&e.tipo==="tarefa").forEach(e=>add("agenda:"+e.t,"tarefa",e.t,e.h?"às "+e.h:e.ds));
+  let feitos={}; const chave="la_hoje:"+H;
+  try{feitos=JSON.parse(localStorage.getItem(chave)||"{}")||{}}catch(e){}
+  $("#hj-tarefas").innerHTML=T.length?T.map((x,i)=>`<li class="${feitos[x.id]?"ok":""}"><input type="checkbox" id="hjt${i}" data-id="${esc(x.id)}" ${feitos[x.id]?"checked":""}>
+    <label for="hjt${i}">${esc(x.t)}<span class="hj-tag ${x.tipo}">${{sorteio:"bolão",pagar:"pagar",receber:"receber",tarefa:"tarefa"}[x.tipo]}</span>${x.ds?`<span class="ds">${esc(x.ds)}</span>`:""}</label></li>`).join("")
+    :`<li class="hj-vazio">Nenhuma tarefa marcada para hoje. Os bolões em venda e as cobranças aparecem aqui sozinhos.</li>`;
+  $$("#hj-tarefas input").forEach(c=>c.addEventListener("change",()=>{
+    if(c.checked)feitos[c.dataset.id]=1; else delete feitos[c.dataset.id];
+    c.closest("li").classList.toggle("ok",c.checked);
+    try{localStorage.setItem(chave,JSON.stringify(feitos))}catch(e){}
+  }));
+
+  /* próximos 7 dias */
+  const fim=hjISO(new Date(agora.getTime()+7*864e5));
+  const prox=HJ_EV.filter(e=>e.tipo!=="resultado"&&e.d>H&&e.d<=fim).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+  $("#hj-semana").innerHTML=prox.length?prox.map(e=>`<li><span class="pt ${e.tipo}" style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;display:inline-block"></span>
+    <div style="flex:1;min-width:0"><b>${HJ_DW[hjDia(e.d).getDay()].split("-")[0]} ${hjCurta(e.d)}${e.h?" · "+esc(e.h):""}</b> — ${esc(e.t)}${e.ds?`<span class="ds" style="display:block;font-size:12px;color:var(--tx2)">${esc(e.ds)}</span>`:""}</div></li>`).join("")
+    :`<li class="hj-vazio">Nada marcado para os próximos 7 dias.</li>`;
+
+  /* calendário */
+  if(!HJ_MES)HJ_MES=new Date(agora.getFullYear(),agora.getMonth(),1);
+  if(!HJ_SEL)HJ_SEL=H;
+  hjCalendario();
+  if(!hoje.ligado){hoje.ligado=true;
+    $("#hj-ant").addEventListener("click",()=>{HJ_MES=new Date(HJ_MES.getFullYear(),HJ_MES.getMonth()-1,1);hjCalendario();});
+    $("#hj-seg").addEventListener("click",()=>{HJ_MES=new Date(HJ_MES.getFullYear(),HJ_MES.getMonth()+1,1);hjCalendario();});
+    $("#hj-volta").addEventListener("click",()=>{const n=new Date();HJ_MES=new Date(n.getFullYear(),n.getMonth(),1);HJ_SEL=hjISO(n);hjCalendario();});
+  }
+}
+function hjCalendario(){
+  const H=hjISO(new Date()), y=HJ_MES.getFullYear(), m=HJ_MES.getMonth();
+  $("#hj-mes").textContent=HJ_MS[m].charAt(0).toUpperCase()+HJ_MS[m].slice(1)+" "+y;
+  const ini=new Date(y,m,1-new Date(y,m,1).getDay()), por={};
+  HJ_EV.forEach(e=>{(por[e.d]=por[e.d]||[]).push(e);});
+  let html="";
+  for(let i=0;i<42;i++){
+    const dt=new Date(ini.getFullYear(),ini.getMonth(),ini.getDate()+i), iso=hjISO(dt), ev=por[iso]||[];
+    if(i===35&&dt.getMonth()!==m)break;
+    const tipos=[...new Set(ev.map(e=>e.tipo))].slice(0,4);
+    html+=`<button type="button" data-d="${iso}" class="${dt.getMonth()!==m?"fora":""} ${iso===H?"hoje":""} ${iso===HJ_SEL?"sel":""}"
+      aria-label="${dt.getDate()} de ${HJ_MS[dt.getMonth()]}${ev.length?": "+ev.length+(ev.length>1?" itens":" item"):""}">${dt.getDate()}
+      <span class="pts">${tipos.map(t=>`<i class="pt ${t}"></i>`).join("")}</span></button>`;
+  }
+  $("#hj-cal").innerHTML=html;
+  $$("#hj-cal button").forEach(b=>b.addEventListener("click",()=>{HJ_SEL=b.dataset.d;hjCalendario();}));
+  const ev=(por[HJ_SEL]||[]).slice().sort((a,b)=>(a.h||"").localeCompare(b.h||""));
+  const dt=hjDia(HJ_SEL);
+  $("#hj-dsel").innerHTML=`<h3>${HJ_DW[dt.getDay()]}, ${dt.getDate()} de ${HJ_MS[dt.getMonth()]}</h3>`+
+    (ev.length?`<ul class="hj-lista">${ev.map(e=>`<li><span class="pt ${e.tipo}" style="width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none;display:inline-block"></span>
+      <div style="flex:1;min-width:0">${e.h?"<b>"+esc(e.h)+"</b> · ":""}${esc(e.t)}${e.ds?`<span class="ds" style="display:block;font-size:12px;color:var(--tx2)">${esc(e.ds)}</span>`:""}</div></li>`).join("")}</ul>`
+    :`<div class="hj-vazio">Nada marcado neste dia.</div>`);
+}
+function vaiPara(p){
+  $$("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.p===p));
+  $$("section[role=tabpanel]").forEach(s=>s.classList.toggle("on",s.id==="p-"+p));
+}
+
 function montar(){
   if(montar.feito)return; montar.feito=true;
+  try{hoje()}catch(e){console.error("aba Hoje",e);vaiPara("geral");}
   TL=lucro(DADOS); TC=custo(DADOS); AZUL=DADOS.filter(x=>x.r>0).length;
   kpis(); grafMes(); grafAcum(); tops(); casa(); premios();
   filtros(); render();

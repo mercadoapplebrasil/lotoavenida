@@ -14,6 +14,7 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md no re
 - [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador: sem violação (09/12)
 - [x] Kit de identidade visual (09/12) no Drive › DESENVOLVEDOR › SITES › Lotérica da Avenida
 - [x] Rodapé menor (09/12) no início e nos bolões
+- [x] Painel /adm (10/12): aba Hoje, que abre por padrão, com as tarefas do dia (vender, fechar a venda 15 min antes, conferir e fechar o sorteio, véspera, divulgar, pagar à lotérica, cobrar) e calendário do mês com sorteios, pagamentos, cobranças e o resultado de cada dia. Lê ABERTOS, COBRANCA, VIRADA e DADOS; datas novas entram pela lista opcional AGENDA no cofre: [{"d":"AAAA-MM-DD","h":"21h","t":"texto","tipo":"sorteio|pagar|receber|tarefa"}]. Ao mexer no painel, manter a aba Hoje como a primeira.
 
 ## Próximos (em ordem)
 - [ ] Perfil da Empresa no Google (depende do Vila)
