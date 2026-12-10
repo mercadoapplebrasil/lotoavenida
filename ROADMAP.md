@@ -7,6 +7,8 @@ Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md no re
 ## Feito
 - [x] Bolões com cotas restantes conferidas na Caixa
 - [x] Notificações: hora do sorteio, resultado (duas fontes) e cotas da véspera (rotina 22h47)
+- [x] Item "Notificações" no menu, com painel para ligar, escolher os tipos e desligar (10/12)
+- [x] Nome da lotérica no topo não passa mais por baixo dos botões de tema, atualizar e menu (10/12)
 - [x] Modo claro (padrão) e escuro; botão de atualizar no modo app
 - [x] SEO: LocalBusiness, sitemap, robots
 - [x] Search Console verificado e sitemap enviado (05/12)
