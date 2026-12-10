@@ -95,6 +95,7 @@ section[role=tabpanel].on{display:block}
   <div class="mark">LA</div>
   <div><h1>Painel dos Bolões</h1><div class="sub">Lotérica da Avenida · Vilela &amp; Granhani</div></div>
   <div class="sp"></div>
+  <button class="ico" id="rld" title="Atualizar" aria-label="Atualizar a página" onclick="location.reload()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   <button class="ico" id="tema" title="Tema">◐</button>
   <button class="ico" id="sair" title="Sair">⏻</button>
 </header>
@@ -815,7 +816,7 @@ function hjEventos(){
   (ABERTOS||[]).forEach(a=>{
     const q=hjData(a.quando); if(!q)return;
     const pagas=a.meu?Math.max((a.vend||0)-1,0):(a.vend||0), falta=Math.max((a.be||0)-pagas,0);
-    add(q,"sorteio",(a.n||"Bolão")+(a.meu?"":" (do Júlio)"),
+    add(q,"sorteio",(a.n||"Bolão")+(a.meu||/j[úu]lio/i.test(a.n||"")?"":" (do Júlio)"),
       (a.vend||0)+" de "+(a.q||"?")+" vendidas"+(a.meu?(falta?" · faltam "+falta+" para empatar":" · já empatou"):""),{a,falta});
   });
   if(Array.isArray(VIRADA)&&VIRADA.length){
@@ -848,7 +849,7 @@ function hoje(){
   const pagAgora=COBRANCA?(COBRANCA.pagar||[]).filter(x=>x.st==="vence agora"||(hjData((x.de||"")+" "+(x.q||""))||{}).d===H).reduce((s,x)=>s+(x.v||0),0):0;
   $("#hj-kpis").innerHTML=[
     ["Sorteios hoje",String(sorteiosHoje.length),"",sorteiosHoje.filter(e=>e.a&&e.a.meu).length+" de bolão meu"],
-    ["Para empatar",String(faltaTot),faltaTot?"neg":"pos","cotas nos "+meus.length+" bolões meus em venda"],
+    ["Para empatar",String(faltaTot),faltaTot?"neg":"pos",(faltaTot===1?"cota":"cotas")+" nos "+meus.length+(meus.length===1?" bolão meu":" bolões meus")+" em venda"],
     ["A receber",br(rec),"pos",COBRANCA?(COBRANCA.receber||[]).length+" clientes":"—"],
     ["Pagar agora",br(pagAgora),pagAgora?"neg":"","acertos com a lotérica"],
   ].map(([l,v,c,f])=>`<div class="kpi"><div class="lb">${l}</div><div class="vl ${c}">${v}</div><div class="ft">${f}</div></div>`).join("");
