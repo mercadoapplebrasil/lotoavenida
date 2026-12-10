@@ -49,7 +49,7 @@
     fecha(); };
   var SVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
   var poe=function(){
-    if(D.querySelector("[data-share]")) return true;
+    if(D.querySelector("[data-share]:not(#xtr-sh)")) return true;
     var a=D.createElement("a"); a.href="#compartilhar"; a.setAttribute("data-share",""); a.setAttribute("role","button");
     a.addEventListener("click",compartilha);
     var gv=D.querySelector("#gaveta .gv-nav");
@@ -63,6 +63,44 @@
     m.insertBefore(a,r||null); return true; };
   if(!poe()){ var mo=new MutationObserver(function(){ if(poe()) mo.disconnect(); }); mo.observe(D.body,{childList:true,subtree:true}); setTimeout(function(){ mo.disconnect(); },15000); }
   if(location.hash==="#compartilhar") try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){}
+
+  /* 2b) botão de compartilhar no topo, à esquerda do ↻, com o mesmo formato dele.
+     As regras de CSS do ↻ (pelo id) são copiadas para o novo botão; assim ele some e aparece junto (no modo app) e segue o tema. */
+  var REF="#bt-atualizar,#rld,#refresh,#atualizar";
+  var copiaCss=function(id){
+    var out=[], re=new RegExp("#"+id+"(?![\\w-])","g");
+    var anda=function(rules){ var t=[]; for(var i=0;i<rules.length;i++){ var r=rules[i];
+        if(r.selectorText&&re.test(r.selectorText)){ re.lastIndex=0; t.push(r.cssText.replace(re,"#xtr-sh")); }
+        else if(r.media&&r.cssRules){ var d=anda(r.cssRules); if(d.length) t.push("@media "+r.media.mediaText+"{"+d.join("")+"}"); }
+        re.lastIndex=0; } return t; };
+    for(var i=0;i<D.styleSheets.length;i++){ try{ out=out.concat(anda(D.styleSheets[i].cssRules)); }catch(e){} }
+    if(out.length){ var st=D.createElement("style"); st.textContent=out.join("\n"); D.head.appendChild(st); }
+  };
+  var poeTopo=function(){
+    if(D.getElementById("xtr-sh")) return true;
+    var ref=D.querySelector(REF); if(!ref) return false;
+    var b=D.createElement("button"); b.type="button"; b.id="xtr-sh"; b.className=ref.className.replace(/\bgira\b/,"").trim();
+    b.title="Compartilhar"; b.setAttribute("aria-label","Compartilhar o site"); b.setAttribute("data-share","");
+    var sv=ref.querySelector("svg"), w=sv&&sv.getAttribute("width"), h=sv&&sv.getAttribute("height"), c=sv&&sv.getAttribute("class");
+    b.innerHTML='<svg viewBox="0 0 24 24"'+(w?' width="'+w+'"':"")+(h?' height="'+h+'"':"")+(c?' class="'+c+'"':"")+' aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12" fill="none"/><path d="M8 7l4-4 4 4" fill="none"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none"/></svg>';
+    if(ref.id==="atualizar"){ b.innerHTML+='<span class="xtr-tx">Compartilhar</span>';
+      var st2=D.createElement("style"); st2.textContent="@media(max-width:460px){#xtr-sh .xtr-tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}"; D.head.appendChild(st2); }
+    b.addEventListener("click",compartilha);
+    if(ref.id) copiaCss(ref.id);
+    /* ajustes de cada site para o botão a mais caber no topo do celular */
+    var AJ={
+      "timenovermelho.com.br":"@media(max-width:420px){.top .wrap{gap:4px}.top .btn.icone,.top #atualizar,.top #xtr-sh{width:34px;min-height:34px}.top .brand b{font-size:15.5px;letter-spacing:-.01em}}",
+      "mercadoapplebrasil.com.br":"@media(max-width:430px){html.app .topo .mio{gap:4px;padding-left:12px;padding-right:12px}html.app .topo .mio .bt.zap{padding-left:12px;padding-right:12px}html.app .topo .mbtn,html.app .topo #mbtn{margin-left:0}html.app .topo .marca b{font-size:15px;letter-spacing:-.01em}}",
+      "mercadoxbrasil.com.br":"@media(max-width:430px){html.app .topo .mio{gap:3px;padding-left:14px;padding-right:14px}html.app .topo .mio .bt.zap{padding-left:10px;padding-right:10px}html.app .topo .mio #rld,html.app .topo .mio #xtr-sh{width:32px}html.app .topo #mbtn{margin-left:0}}",
+      "carnitabbq.com.br":"#xtr-sh+#rld{margin-left:0}@media(max-width:430px){html.app .topo-acoes{gap:2px}html.app .topo-acoes .btn.zap{padding-left:9px;padding-right:9px}html.app .topo-acoes #rld,html.app .topo-acoes #xtr-sh{width:32px}}",
+      "jcledmidia.com.br":"#xtr-sh+#rld{margin-left:0}@media(max-width:430px){html.app header.top{gap:4px}html.app header.top .mini{flex:none}html.app header.top #rld,html.app header.top #xtr-sh{width:34px}}",
+      "roosterfighterbrasil.com.br":"#xtr-sh{width:39px;height:39px;padding:0;justify-content:center;display:inline-flex;align-items:center}#xtr-sh svg{width:18px;height:18px}",
+      "goldopeixe.com.br":"html body #rld,html body #xtr-sh{left:auto;top:6px;width:36px;height:36px;background:rgba(11,12,11,.85);opacity:1;color:#f5f6f4}html body #rld{right:144px}html body #xtr-sh{right:186px}",
+      "lotoavenida.com.br":"html:has(#xtr-sh) #tma,html:has(#xtr-sh) #rld,#xtr-sh{width:38px;height:38px;top:21px}html:has(#xtr-sh) #rld{right:72px}html body #xtr-sh{right:114px}html:has(#xtr-sh) #tma{right:156px}html:has(#xtr-sh) .hero .brand{padding-right:202px}html:has(#xtr-sh) .hero .brand b{font-size:19px}"
+    }[location.hostname.replace(/^www\./,"")];
+    if(AJ){ var st3=D.createElement("style"); st3.textContent=AJ; D.body.appendChild(st3); } /* no fim do body: vence os estilos que os sites põem dentro do body */
+    ref.parentNode.insertBefore(b,ref); return true; };
+  if(!poeTopo()){ var mo2=new MutationObserver(function(){ if(poeTopo()) mo2.disconnect(); }); mo2.observe(D.documentElement,{childList:true,subtree:true}); setTimeout(function(){ mo2.disconnect(); },15000); }
 
   /* 3) página sempre nova (o GitHub deixa o aparelho reaproveitar a página por até 10 minutos) */
   var confere=function(){
