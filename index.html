@@ -126,7 +126,7 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 .vi:hover{box-shadow:0 0 0 3px #FFC9A8}
 .vi:focus-visible{outline:3px solid #EE7B3D;outline-offset:2px}
 .vn{font-weight:700;font-size:19px;line-height:1.25}
-.vp{font-family:Outfit,Inter,sans-serif;font-weight:800;font-size:21px;color:var(--c,#163A8F);text-align:right;white-space:nowrap}
+.vp{font-family:Outfit,Inter,sans-serif;font-weight:800;font-size:21px;color:var(--c,#163A8F);color:color-mix(in srgb,var(--c,#163A8F) 80%,#000);text-align:right;white-space:nowrap}
 .vd{grid-column:1/-1;font-size:16px;color:#4A5468}
 @media(max-width:520px){.vi{grid-template-columns:1fr}.vp{text-align:left}}
 .bol>div:first-child{grid-column:1/-1;max-width:780px}
@@ -173,7 +173,7 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 html{color-scheme:light}html[data-tema="escuro"]{color-scheme:dark}
 html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}
 html[data-tema="escuro"] body{background:#0E1528;color:#E8ECF5}
-html[data-tema="escuro"] .btn.p{color:#E8ECF5}
+html[data-tema="escuro"] .btn.p{color:#0E1528}
 html[data-tema="escuro"] .btn.s{border-color:#2B3757}
 html[data-tema="escuro"] .btn.s:hover{background:#17203A;color:#A9C0FF}
 html[data-tema="escuro"] .info{background:#17203A;color:#E8ECF5}
@@ -197,7 +197,7 @@ html[data-tema="escuro"] .fx b{color:#5FD08B}
 html[data-tema="escuro"] .sub{color:#A9B3C7}
 html[data-tema="escuro"] .trevo{background:#17203A;border-color:#2B3757}
 html[data-tema="escuro"] .tbtn{color:#A9C0FF}
-html[data-tema="escuro"] .tbtn span{color:#E8ECF5}
+html[data-tema="escuro"] .tbtn span{color:#0E1528}
 html[data-tema="escuro"] .mega{background:#17203A;color:#E8ECF5}
 html[data-tema="escuro"] .mtop{color:#A9B3C7}
 html[data-tema="escuro"] .ml{color:#A9B3C7}
@@ -222,8 +222,20 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
 
 #tma{flex:none;width:44px;height:44px;border:0;background:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;position:fixed;top:18px;right:74px;z-index:40;color:#163A8F;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(20,33,61,.18)} #tma:has(+ #rld){right:124px}#tma svg{width:20px;height:20px}
 </style>
+<!--padrao-->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:site_name" content="Lotérica da Avenida">
+<meta property="og:image:alt" content="Lotérica da Avenida, em Pirassununga/SP">
+<meta name="twitter:title" content="Lotérica da Avenida — Pirassununga/SP">
+<meta name="twitter:description" content="Horário, endereço, bolões abertos e todas as loterias da Caixa, em Pirassununga/SP.">
+<meta name="twitter:image" content="https://lotoavenida.com.br/og.png">
+<style id="padrao">.pular{position:absolute;left:12px;top:-80px;z-index:99999;background:#fff;color:#111;padding:10px 16px;border-radius:10px;font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.35)}.pular:focus{top:12px;outline:3px solid #1a73e8}</style>
+<!--/padrao-->
 </head>
 <body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <a class="pula" href="#boloes">Pular para o conteúdo</a>
 <button type="button" class="mbtn" id="mbtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="gaveta">
   <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
@@ -311,7 +323,7 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
 </div></div>
 </div>
 
-<main>
+<main id="conteudo">
 <section class="w" id="loteca">
   <a class="ltc" href="https://bolaoloteca.com.br/" rel="noopener">
     <div class="ltc-t"><p class="ltc-e">Loteca · Bolão da semana</p><h2>Você gosta de futebol? A Loteca é a sua loteria.</h2>
