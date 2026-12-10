@@ -744,6 +744,7 @@ if(psh)psh.addEventListener("click",function(){var x={title:"Palpite do dia",tex
 document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.target;
   var s=t.closest&&t.closest("details.dia>summary"); if(s){ s.parentNode.open?SOM.fecha():SOM.abre(); return; }
   if(t.closest&&t.closest("#sx")) return;
+  var mb=t.closest&&t.closest("#mbtn,.mbtn,#gx,[aria-expanded]"); if(mb){ mb.getAttribute("aria-expanded")==="true"||mb.id==="gx"?SOM.fecha():SOM.abre(); return; }
   if(t.closest&&t.closest(".ba a,.ba button,.btn,.psh,#prox,.av button.fx,.av a")) SOM.plim(); },true);
 </script>
 <nav class="atalho" aria-label="Atalho para o conteúdo"><a href="#boloes" class="rolar" id="rolar" aria-label="Rolar até: Veja todos os bolões abertos">
@@ -971,5 +972,6 @@ if(SYNC&&pode&&!(ios&&!app)&&Notification.permission==="granted"&&!ls(SAI))
  inscreve().then(function(x){marca(true);return post({acao:"entra",site:SITE,endpoint:x.endpoint});}).catch(function(){});
 })();</script>
 <!--/ntfcfg-->
+<!--xtr--><script src="/extras.js?v=1" defer></script>
 </body>
 </html>
