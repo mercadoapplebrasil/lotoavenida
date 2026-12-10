@@ -1,0 +1,10 @@
+{
+  "data": "SEXTA · 11/12",
+  "story": {"titulo1": "Acumulou", "titulo2": "de novo!", "jogo": "milionaria",
+            "rotulo": "+MILIONÁRIA · PRÊMIO ESTIMADO", "valor": "R$ 124", "unidade": "MILHÕES",
+            "linha": "Concurso 415 · hoje às 21h", "selo": "10 faixas de premiação",
+            "cartao": {"jogo": "mega", "rotulo": "DOMINGO · MEGA-SENA", "valor": "R$ 12 milhões", "linha": "Concurso 3098 · 11h"}},
+  "feed": {"chamada": "Acumulada", "titulo1": "Hoje tem", "titulo2": "+Milionária!", "jogo": "milionaria",
+           "valor": "R$ 124", "unidade": "MILHÕES", "linha": "Concurso 415 · hoje às 21h",
+           "outros": [["Quina", "R$ 8 mi"], ["Lotofácil", "R$ 2 mi"], ["Dupla Sena", "R$ 20 mi"]]}
+}
