@@ -2,19 +2,22 @@
 
 Site institucional da lotérica e vitrine dos bolões em /boloes/.
 
-Atualizado em 05/12/2026. Rotina, padrões e notificações: ver PADRAO.md no repositório Bolaoloteca.
+Atualizado em 09/12/2026. Rotina, padrões e notificações: ver PADRAO.md no repositório Bolaoloteca.
 
 ## Feito
 - [x] Bolões com cotas restantes conferidas na Caixa
 - [x] Notificações: hora do sorteio, resultado (duas fontes) e cotas da véspera (rotina 22h47)
-- [x] Modo claro e escuro; botão de atualizar no modo app
+- [x] Modo claro (padrão) e escuro; botão de atualizar no modo app
 - [x] SEO: LocalBusiness, sitemap, robots
+- [x] Search Console verificado e sitemap enviado (05/12)
+- [x] Padrão dos sites (09/12): ícones completos, manifest, link de pular para o conteúdo, cor da barra do navegador por tema, página de Privacidade (link no rodapé) e 404 no visual do site
+- [x] Acessibilidade conferida (axe) nos dois modos de cor, em celular e computador: sem violação (09/12)
 
 ## Próximos (em ordem)
-- [ ] Cadastrar no Google Search Console e no Perfil da Empresa no Google (depende do Vila)
+- [ ] Perfil da Empresa no Google (depende do Vila)
 - [ ] Linha de resultado em cada bolão encerrado (dezenas, acertos, prêmio conferido)
 - [ ] Guardar no dados.json os jogos de cada bolão para a conferência
-- [ ] Medição de acessos
+- [ ] Medição de acessos sem cookies (decisão do Vila)
 
 ## Depois
 - [ ] Página de resultados e histórico de prêmios
@@ -22,6 +25,8 @@ Atualizado em 05/12/2026. Rotina, padrões e notificações: ver PADRAO.md no re
 
 ## Checklist de toda mudança
 - git pull --rebase antes de editar e antes de publicar (mais de uma sessão mexe nos sites).
-- Conferir em tela de celular, nos dois modos de cor quando o site tiver, e sem erro no console.
+- Conferir em tela de celular, nos dois modos de cor, e sem erro no console.
+- Página nova: link no rodapé quando fizer sentido e entrada no sitemap.xml. Se ela coletar ou mandar algo para fora, atualizar a Privacidade (fonte/sites/paginas_apoio.py no repositório Bolaoloteca).
 - Atualizar o lastmod do sitemap.xml quando mudar conteúdo.
 - Marcar aqui o que foi feito.
+- O mapa do Google Maps e as consultas aos resultados da Caixa estão descritos na Privacidade: se mudar, mudar lá também.

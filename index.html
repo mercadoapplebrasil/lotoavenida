@@ -295,6 +295,7 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
   </div>
 </section>
 
+<main id="conteudo">
 <div class="hero"><div class="w">
   <div>
     <div class="brand"><img src="logo.svg" width="52" height="52" alt="" style="display:block"><div><b>Lotérica da Avenida</b><small>Pirassununga/SP</small></div></div>
@@ -323,7 +324,6 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
 </div></div>
 </div>
 
-<main id="conteudo">
 <section class="w" id="loteca">
   <a class="ltc" href="https://bolaoloteca.com.br/" rel="noopener">
     <div class="ltc-t"><p class="ltc-e">Loteca · Bolão da semana</p><h2>Você gosta de futebol? A Loteca é a sua loteria.</h2>
@@ -493,7 +493,7 @@ if("IntersectionObserver" in window){
 </script>
 <footer><div class="w">
   <div><div class="n">Lotérica da Avenida</div><div>Vilela &amp; Granhani Ltda Me · código 21.001926-3</div><div>Av. 6 de Agosto, 14 · Pirassununga/SP</div><div>Seg a sex 8h–17h30 · Sáb 8h–12h</div>
-  <div><a href="/boloes/">Bolões abertos</a> · <a href="https://www.instagram.com/lotoavenidapirassununga/">@lotoavenidapirassununga</a></div></div>
+  <div><a href="/boloes/">Bolões abertos</a> · <a href="https://www.instagram.com/lotoavenidapirassununga/">@lotoavenidapirassununga</a> · <a href="/privacidade/">Privacidade</a></div></div>
   <div style="max-width:520px"><div><b>Proibido para menores de 18 anos. Jogue com responsabilidade.</b></div><div>Este site é da Lotérica da Avenida e não é um site da Caixa. Loteria é jogo de sorte: não há garantia de prêmio.</div></div>
 </div></footer>
 
@@ -645,9 +645,9 @@ document.addEventListener("click",function(e){ if(!window.SOM) return; var t=e.t
   if(t.closest&&t.closest("#mbtn,.mbtn,[aria-expanded]")){ var b=t.closest("#mbtn,.mbtn,[aria-expanded]"); b.getAttribute("aria-expanded")==="true"?SOM.fecha():SOM.abre(); return; }
   if(t.closest&&t.closest(".btn,.vi,.pill,a.ig")) SOM.plim(); },true);
 </script>
-<a href="#loteca" class="rolar" id="rolar" aria-label="Rolar até: Veja os bolões da semana">
+<nav class="atalho" aria-label="Atalho para o conteúdo"><a href="#loteca" class="rolar" id="rolar" aria-label="Rolar até: Veja os bolões da semana">
   <span>Veja os bolões da semana</span><i aria-hidden="true"></i>
-</a>
+</a></nav>
 <style>
 .rolar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 20px;border-radius:99px;background:#14213D;border:2px solid #F5C842;color:#fff;font:800 15px/1.2 Inter,system-ui,-apple-system,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.55);transition:opacity .35s,transform .35s;animation:rolarEntra .5s .9s both}
 .rolar i{width:22px;height:22px;border-radius:50%;background:#163A8F;position:relative;flex:none}
