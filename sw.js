@@ -4,7 +4,8 @@ self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim())
 self.addEventListener("push", function(e){
   var local=function(){ return fetch("/aviso.json?t="+Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }); };
   /* o texto vem do nosso script (gols e sorteios saem de lá); se falhar, vale o aviso.json do site */
-  e.waitUntil(fetch("https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec?site=avenida&t="+Date.now()).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
+  /* dois canais neste endereço (site e painel /adm): o servidor devolve o aviso mais novo entre os canais em que ESTE aparelho está inscrito */
+  e.waitUntil(self.registration.pushManager.getSubscription().then(function(s){ return fetch("https://script.google.com/macros/s/AKfycbwTXmlf5700IKkkn9KEol27qTDa4AaQzSnj7fDVmZSCJBTBgXOPOsgkc29HC7PqpWewgQ/exec?site=avenida,avenida-adm&ep="+encodeURIComponent(s?s.endpoint:"")+"&t="+Date.now()); }).then(function(r){ return r.json(); }).then(function(a){ if(!a||!a.texto) throw 0; return a; }).catch(local).catch(function(){ return {}; }).then(function(a){
     return self.registration.showNotification(a.titulo || "Lotérica da Avenida", { body: a.texto || "Tem novidade no site.", icon: "/icon-192.png", badge: "/icon-192.png", tag: "la-"+(a.id||""), data: { url: a.url || "/" } });
   }));
 });
