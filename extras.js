@@ -58,7 +58,7 @@
       var n=gv.querySelector("[data-ntf]"); gv.insertBefore(a,n?n.nextSibling:null); return true; }
     var m=D.querySelector("nav#gaveta")||D.getElementById("menu"); if(!m) return true;
     var ref=m.querySelector("a[href]:not([data-ntf])"); if(ref&&ref.className) a.className=ref.className;
-    a.textContent="Compartilhar o site";
+    a.textContent=m.id==="menu"?"Compartilhar":"Compartilhar o site"; /* na barra de cima da Loteca o espaço é curto */
     var n2=m.querySelector("[data-ntf]"), r=n2?n2.nextSibling:(m.querySelector('a[target="_blank"]')||m.querySelector(".ginfo"));
     m.insertBefore(a,r||null); return true; };
   if(!poe()){ var mo=new MutationObserver(function(){ if(poe()) mo.disconnect(); }); mo.observe(D.body,{childList:true,subtree:true}); setTimeout(function(){ mo.disconnect(); },15000); }

@@ -206,7 +206,7 @@ shared = scripts_com('notificações próprias', 'botão atualizar', 'botão de 
 ntfcfg = corta('<!--ntfcfg-->', '<!--/ntfcfg-->') + '\n'
 
 page = (head + '</head>\n<body>\n<a class="pular" href="#conteudo">Ir para o conteúdo</a>\n' + topo + '\n\n' + ntf + '\n\n' + MAIN + cena + rodape + '\n'
-        + JS + '\n'.join(shared) + '\n' + ntfcfg + '<!--xtr--><script src="/extras.js?v=1" defer></script>\n</body>\n</html>\n')
+        + JS + '\n'.join(shared) + '\n' + ntfcfg + '<!--xtr--><script src="/extras.js?v=2" defer></script>\n</body>\n</html>\n')
 os.makedirs(os.path.join(RAIZ, 'acumulou'), exist_ok=True)
 open(os.path.join(RAIZ, 'acumulou', 'index.html'), 'w', encoding='utf-8').write(page)
 print('acumulou/index.html', len(page), 'bytes; scripts da casca:', len(shared))
