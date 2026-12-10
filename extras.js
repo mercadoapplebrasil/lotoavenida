@@ -40,7 +40,7 @@
       D.body.appendChild(a); }
     a.textContent=txt; a.style.opacity="1"; clearTimeout(a._t); a._t=setTimeout(function(){ a.style.opacity="0"; },2600); };
   var compartilha=function(e){ if(e) e.preventDefault(); if(window.SOM&&SOM.plim) SOM.plim();
-    var m=D.querySelector('meta[name="description"]'), dados={title:D.title, text:m?m.content:"", url:endereco()};
+    var dados={url:endereco()}; /* só o link: com título ou texto junto, o WhatsApp repete o link e às vezes não monta a prévia com a imagem */
     var fecha=function(){ var x=D.getElementById("gx")||D.querySelector("#gaveta [data-fecha]"); if(x&&!(D.getElementById("gaveta")||{}).hidden) x.click(); };
     if(navigator.share){ navigator.share(dados).catch(function(){}); fecha(); return; }
     var copia=function(){ aviso("Link copiado: "+dados.url); };
