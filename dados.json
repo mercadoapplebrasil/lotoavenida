@@ -11,7 +11,7 @@
    "premio": "R$ 2 milhões",
    "formato": "7 duplos",
    "cotas": 10,
-   "restam": 10,
+   "restam": 9,
    "valor": "R$ 34,56",
    "app": "R$ 34,65"
   },
@@ -57,7 +57,7 @@
    "premio": "R$ 124 milhões",
    "formato": "1 jogo de 8 dezenas + 2 trevos (surpresinha)",
    "cotas": 9,
-   "restam": 9,
+   "restam": 8,
    "valor": "R$ 25,28"
   },
   {
@@ -103,7 +103,7 @@
    "premio": "R$ 124 milhões",
    "formato": "1 jogo de 7 dezenas + 3 trevos",
    "cotas": 5,
-   "restam": 5,
+   "restam": 3,
    "valor": "R$ 34,05",
    "julio": true
   },
