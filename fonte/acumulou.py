@@ -113,7 +113,7 @@ MAIN = '''<main id="conteudo">
   <div class="ac-lista" id="acLista" aria-busy="true">
     <div class="ac-esq"></div><div class="ac-esq"></div><div class="ac-esq"></div>
   </div>
-  <p class="ac-nota">Os valores são as estimativas que a Caixa divulga para o próximo concurso e podem mudar até o sorteio. Os sorteios são às 21h (horário de Brasília). Resultado oficial no site e no app das Loterias Caixa.</p>
+  <p class="ac-nota">Os valores são as estimativas que a Caixa divulga para o próximo concurso e podem mudar até o sorteio. Os sorteios são às 21h (horário de Brasília); aos domingos e na Mega da Virada, às 11h. Resultado oficial no site e no app das Loterias Caixa.</p>
   <div class="ac-casa">
     <a class="btn cx" href="/boloes/">Ver os bolões da Avenida</a>
   </div>
@@ -135,7 +135,7 @@ document.addEventListener("click",function(e){if(!e.target.closest(".topo"))menu
 var L=[
  ["megasena","mega","Mega-Sena","#209869"],["maismilionaria","milionaria","+Milionária","#2B2D7C"],["lotofacil","lotofacil","Lotofácil","#930089"],
  ["quina","quina","Quina","#260085"],["lotomania","lotomania","Lotomania","#E07000"],["timemania","timemania","Timemania","#00A04A"],
- ["duplasena","duplasena","Dupla Sena","#A61324"],["diadesorte","diadesorte","Dia de Sorte","#B9852B"],["supersete","supersete","Super Sete","#6E9B1E"]];
+ ["duplasena","dupla","Dupla Sena","#A61324"],["diadesorte","diadesorte","Dia de Sorte","#B9852B"],["supersete","supersete","Super Sete","#6E9B1E"]];
 var CX="https://servicebus2.caixa.gov.br/portaldeloterias/api/",ES="https://loteriascaixa-api.herokuapp.com/api/";
 var BOL=[],FILTRO="todas",DADOS=[];
 var lista=document.getElementById("acLista"),atz=document.getElementById("acAtz");
@@ -145,14 +145,14 @@ function pega(u,f){return new Promise(function(ok){var c=window.AbortController?
  .then(function(j){clearTimeout(t);var d=null;try{d=f(j);}catch(e){}ok(d&&d.ult?d:null);}).catch(function(){clearTimeout(t);ok(null);});});}
 var fCX=function(j){return {conc:j.numeroConcursoProximo,data:j.dataProximoConcurso,valor:j.valorEstimadoProximoConcurso,ult:j.numero,dez:j.listaDezenas,dez2:j.listaDezenasSegundoSorteio,acum:j.acumulado};};
 var fES=function(j){return {conc:j.proximoConcurso,data:j.dataProximoConcurso,valor:j.valorEstimadoProximoConcurso,ult:j.concurso,dez:j.dezenas,acum:j.acumulou};};
-/* sorteio às 21h de Brasília (UTC-3) */
-function quando(s){var p=String(s||"").split("/");if(p.length<3)return 0;return Date.UTC(+p[2],+p[1]-1,+p[0],24);}
+/* sorteio às 21h de Brasília (UTC-3); domingo e 1º de janeiro (Mega da Virada), às 11h */
+function quando(s){var p=String(s||"").split("/");if(p.length<3)return 0;var dw=new Date(Date.UTC(+p[2],+p[1]-1,+p[0])).getUTCDay(),cedo=dw===0||(+p[0]===1&&+p[1]===1);return Date.UTC(+p[2],+p[1]-1,+p[0],cedo?14:24);}
 function diaBR(t){return new Date(t-3*3600000);}
 function hojeBR(){var d=diaBR(Date.now());return d.getUTCFullYear()+"-"+d.getUTCMonth()+"-"+d.getUTCDate();}
 function chave(t){var d=diaBR(t);return d.getUTCFullYear()+"-"+d.getUTCMonth()+"-"+d.getUTCDate();}
 var DW=["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
-function diaT(t){var d=diaBR(t),h=chave(t)===hojeBR()?"hoje":(chave(t)===chave(Date.now()+864e5)?"amanhã":DW[d.getUTCDay()]);return h+", "+z(d.getUTCDate())+"/"+z(d.getUTCMonth()+1)+", às 21h";}
-function brl(v){v=Number(v);if(!v)return "";if(v>=1e6){var m=Math.round(v/1e5)/10;return "R$ "+String(m).replace(".",",")+(m>=2?" milhões":" milhão");}
+function diaT(t){var d=diaBR(t),h=chave(t)===hojeBR()?"hoje":(chave(t)===chave(Date.now()+864e5)?"amanhã":DW[d.getUTCDay()]);return h+", "+z(d.getUTCDate())+"/"+z(d.getUTCMonth()+1)+", às "+d.getUTCHours()+"h";}
+function brl(v){v=Number(v);if(!v)return "";if(v>=1e9){var b=Math.round(v/1e8)/10;return "R$ "+String(b).replace(".",",")+(b>=2?" bilhões":" bilhão");}if(v>=1e6){var m=Math.round(v/1e5)/10;return "R$ "+String(m).replace(".",",")+(m>=2?" milhões":" milhão");}
  return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function compartilhar(o){if(navigator.share){navigator.share(o).catch(function(){});return;}window.open("https://wa.me/?text="+encodeURIComponent(o.text+"\n"+o.url),"_blank","noopener");}

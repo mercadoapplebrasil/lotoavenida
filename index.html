@@ -551,8 +551,8 @@ var CD=(function(){
   function um(f){return new Promise(function(ok){var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){ctl&&ctl.abort();},8000);
     fetch(f[0]+(f[0].indexOf("?")<0?"?":"&")+"t="+Date.now(),{signal:ctl?ctl.signal:undefined,cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json();})
       .then(function(j){clearTimeout(t);var d=f[1](j);ok(d&&d.ult?d:null);}).catch(function(){clearTimeout(t);ok(null);});});}
-  function quando(s){var p=String(s||"").split("/");if(p.length<3)return 0;var dw=new Date(Date.UTC(+p[2],+p[1]-1,+p[0])).getUTCDay();return Date.UTC(+p[2],+p[1]-1,+p[0],(dw===0?11:21)+3);}
-  function brl(v){v=Number(v);if(v>=1e6){var m=v/1e6;return "R$ "+(m>=10?Math.round(m):m.toFixed(1).replace(".",","))+(m>=2?" milhões":" milhão");}return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+  function quando(s){var p=String(s||"").split("/");if(p.length<3)return 0;var dw=new Date(Date.UTC(+p[2],+p[1]-1,+p[0])).getUTCDay(),cedo=dw===0||(+p[0]===1&&+p[1]===1);/* domingo e Mega da Virada: 11h */return Date.UTC(+p[2],+p[1]-1,+p[0],(cedo?11:21)+3);}
+  function brl(v){v=Number(v);if(v>=1e9){var b=Math.round(v/1e8)/10;return "R$ "+String(b).replace(".",",")+(b>=2?" bilhões":" bilhão");}if(v>=1e6){var m=v/1e6;return "R$ "+(m>=10?Math.round(m):m.toFixed(1).replace(".",","))+(m>=2?" milhões":" milhão");}return v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
   function z(n){return (n<10?"0":"")+n;}
   function diaT(t){var l=new Date(t-3*3600000),dw=l.getUTCDay();return ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"][dw]+", "+z(l.getUTCDate())+"/"+z(l.getUTCMonth()+1)+" às "+l.getUTCHours()+"h";}
   function busca(){
