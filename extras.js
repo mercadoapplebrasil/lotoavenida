@@ -1,3 +1,9 @@
+/* Contagem de visitas (12/12/2026, pedido do Vila): Cloudflare Web Analytics, sem cookie. Um código por site; não roda nos painéis /adm nem fora do domínio. */
+(function(){try{
+  var T={"lotoavenida.com.br":"b91af41efcb74b1ba71bc77577ff7de1","mercadoapplebrasil.com.br":"b8fd9af4d46b4dffbefa8a04f47faa71","timenovermelho.com.br":"768da4169cd2486981bd0bcfa9048ca6","folhinhadobrasil.com.br":"c0a64f8b88d644c69c2b3dd3c0cb7ef9","betrack.com.br":"7dbe9ac1e63f4dc48a97fd3f76b2ddb3","goldopeixe.com.br":"e47920691205475abde2d47f687f1e82","bolaoloteca.com.br":"d8ba289dde54429892042cd5f0e13921","roosterfighterbrasil.com.br":"12246f9a5d1848b39e623bd20a809fd9","mercadoxbrasil.com.br":"6547f20226274c3a87a1b63f246eaf8a","carnitabbq.com.br":"d8407d7ab8844137896d5cf8fe0a578b","jcledmidia.com.br":"022d3d8a70574515a536fda6448b0538"}[location.hostname.replace(/^www\./,"")];
+  if(!T||/^\/adm(\/|$)/.test(location.pathname)||document.querySelector("script[data-cf-beacon]"))return;
+  var s=document.createElement("script");s.defer=true;s.src="https://static.cloudflareinsights.com/beacon.min.js";s.setAttribute("data-cf-beacon",JSON.stringify({token:T}));document.head.appendChild(s);
+}catch(e){}})();
 /* extras.js · padrão de todos os sites do Vila (10/12/2026)
    1) sons curtos da interface (os mesmos da Lotérica; só tocam depois de um toque e respeitam o modo silencioso)
    2) item "Compartilhar o site" no menu ☰ (no web app não tem a barra do Safari)
