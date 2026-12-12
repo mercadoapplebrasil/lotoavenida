@@ -35,7 +35,7 @@
    "premio": "R$ 125 milhões",
    "formato": "1 jogo de 8 dezenas + 2 trevos",
    "cotas": 9,
-   "restam": 9,
+   "restam": 8,
    "valor": "R$ 25,28"
   },
   {
@@ -221,6 +221,15 @@
     "restam": 9,
     "valor": "R$ 220,12",
     "app": "R$ 220,27"
+   },
+   {
+    "id": "virada-master12",
+    "nome": "Master 12",
+    "formato": "1 jogo de 12 dezenas",
+    "cotas": 22,
+    "restam": 12,
+    "valor": "R$ 340,19",
+    "app": "R$ 340,40"
    },
    {
     "id": "virada-9",
