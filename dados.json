@@ -4,18 +4,6 @@
  "linkCaixa": "https://www.loteriasonline.caixa.gov.br/silce-web/#/bolao-caixa/001926",
  "boloes": [
   {
-   "id": "mega-3098-b",
-   "lot": "mega",
-   "concurso": 3098,
-   "quando": "2026-12-13T11:00:00-03:00",
-   "premio": "R$ 12 milhões",
-   "formato": "3 jogos de 7 dezenas (surpresinha)",
-   "cotas": 10,
-   "restam": 6,
-   "valor": "R$ 17,01",
-   "app": "R$ 17,09"
-  },
-  {
    "id": "loteca-1289",
    "lot": "loteca",
    "concurso": 1289,
