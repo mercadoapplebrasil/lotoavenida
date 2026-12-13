@@ -11,7 +11,7 @@
    "premio": "R$ 12 milhões",
    "formato": "3 jogos de 7 dezenas",
    "cotas": 10,
-   "restam": 3,
+   "restam": 2,
    "valor": "R$ 17,00",
    "app": "R$ 17,09"
   },
@@ -23,7 +23,7 @@
    "premio": "R$ 12 milhões",
    "formato": "3 jogos de 7 dezenas (surpresinha)",
    "cotas": 10,
-   "restam": 3,
+   "restam": 1,
    "valor": "R$ 17,00",
    "app": "R$ 17,09"
   },
@@ -218,7 +218,7 @@
     "nome": "Elite 11",
     "formato": "1 jogo de 11 dezenas",
     "cotas": 17,
-    "restam": 9,
+    "restam": 8,
     "valor": "R$ 220,12",
     "app": "R$ 220,27"
    },
