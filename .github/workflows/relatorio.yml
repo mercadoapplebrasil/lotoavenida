@@ -1,0 +1,20 @@
+# Coleta do relatório semanal dos sites (toda sexta, 1h31 de Brasília).
+# Quem dispara é a tarefa agendada do Claude "Relatório semanal dos sites": ela roda este workflow,
+# lê o resultado no log, monta o PDF com .github/relatorio/pdf.py e salva no Google Drive
+# (DESENVOLVEDOR › Relatórios semanais dos sites). Aqui só se coleta; nada é publicado nem alterado.
+name: Relatório dos sites (coleta)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: testa os sites, lê os repositórios e o Registro.br
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/relatorio/coleta.py

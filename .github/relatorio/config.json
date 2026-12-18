@@ -1,0 +1,37 @@
+{
+  "dono": "mercadoapplebrasil",
+  "sites": [
+    {"nome": "Mercado Apple Brasil", "dominio": "mercadoapplebrasil.com.br", "url": "https://mercadoapplebrasil.com.br/", "texto": "Mercado Apple Brasil", "repo": "site-mercadoapple", "tipo": "Loja"},
+    {"nome": "Lotérica da Avenida", "dominio": "lotoavenida.com.br", "url": "https://lotoavenida.com.br/", "texto": "Lotérica da Avenida", "repo": "lotoavenida", "tipo": "Lotérica"},
+    {"nome": "Bolão Loteca", "dominio": "bolaoloteca.com.br", "url": "https://bolaoloteca.com.br/", "texto": "Bolão Loteca", "repo": "Bolaoloteca", "tipo": "Lotérica"},
+    {"nome": "Gol do Peixe", "dominio": "goldopeixe.com.br", "url": "https://goldopeixe.com.br/", "texto": "Gol do Peixe", "repo": "goldopeixe", "tipo": "Notícias do Santos",
+     "atualiza": {"padrao": "AUTO:DATA:INICIO -->Atualizado em (\\d{2})/(\\d{2})/(\\d{4})", "ordem": "dmy", "limite": 3}},
+    {"nome": "Folhinha do Brasil", "dominio": "folhinhadobrasil.com.br", "url": "https://folhinhadobrasil.com.br/", "texto": "Folhinha do Brasil", "repo": "FolhinhadoBrasil", "tipo": "Governo e economia",
+     "atualiza": {"padrao": "Datas conferidas em (\\d{1,2}) de ([a-zç]+) de (\\d{4})", "ordem": "dMy", "limite": 3}},
+    {"nome": "BetTrack", "dominio": "betrack.com.br", "url": "https://betrack.com.br/", "texto": "BetTrack", "repo": "betrack", "tipo": "Proibição das bets",
+     "atualiza": {"padrao": "CONFERIDO=\\{d:\"(\\d{4})-(\\d{2})-(\\d{2})\"", "ordem": "ymd", "limite": 3}},
+    {"nome": "Time no Vermelho", "dominio": "timenovermelho.com.br", "url": "https://timenovermelho.com.br/", "texto": "Time no Vermelho", "repo": "timenovermelho", "tipo": "Transfer bans"},
+    {"nome": "JC LED", "dominio": "jcledmidia.com.br", "url": "https://jcledmidia.com.br/", "texto": "JC LED", "repo": "jcledmidia", "tipo": "Painel de LED"},
+    {"nome": "Carnitas BBQ", "dominio": "carnitabbq.com.br", "url": "https://carnitabbq.com.br/", "texto": "Carnitas BBQ", "repo": "Carnitabbq1", "tipo": "Site do Artur"},
+    {"nome": "Rooster Fighter Brasil", "dominio": "roosterfighterbrasil.com.br", "url": "https://roosterfighterbrasil.com.br/", "texto": "Rooster Fighter Brasil", "repo": "roosterfighterbrasil", "tipo": "Fã-site"},
+    {"nome": "Mercado X Brasil", "dominio": "mercadoxbrasil.com.br", "url": "https://mercadoxbrasil.com.br/", "texto": "Mercado X Brasil", "repo": "mercadoxbrasil", "tipo": "Loja"},
+    {"nome": "Loterias 24 Horas", "dominio": "loterias24horas.com.br", "url": "https://loterias24horas.com.br/", "texto": "Este site está em pausa", "repo": "loterias24horas1", "tipo": "Em pausa até 2027", "pausa": true}
+  ],
+  "dominios": {
+    "renovar": ["mercadoapplebrasil", "lotoavenida", "bolaoloteca", "goldopeixe", "folhinhadobrasil", "betrack", "timenovermelho",
+                "jcledmidia", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "loterias24horas"],
+    "pagar": ["mercadoapple", "lotecaesportiva"],
+    "decidir": ["clubedoiphone", "portalsantistafc", "agendadogoverno", "anuncioemled"],
+    "deixar": ["clubeamigobetcerto", "obol3digital", "hexa2026", "transferbans"]
+  },
+  "notas": {
+    "carnitabbq": "combinado passar a titularidade pro Artur",
+    "loterias24horas": "guardado pro marketplace de 2027",
+    "mercadoapple": "liberação de 16/12, quer manter",
+    "lotecaesportiva": "liberação de 16/12, quer manter",
+    "transferbans": "decidido não pagar"
+  },
+  "preco_dominio": 40,
+  "tarefas": ["Gol do Peixe", "Fichas", "Folhinha", "BetTrack", "Time no Vermelho", "Relatório semanal dos sites"],
+  "robos_ignorar": ["Relatório dos sites (coleta)"]
+}
