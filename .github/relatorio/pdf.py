@@ -255,6 +255,9 @@ ul{list-style:none}
 .chip.vermelho{background:var(--vermelhoF);color:var(--vermelho)}.chip.cinza{background:var(--cinzaF);color:var(--cinza)}
 .lista li{display:flex;justify-content:space-between;gap:calc(3mm*var(--s));align-items:center;padding:calc(1.25mm*var(--s)) 0;border-bottom:.2mm solid var(--linha)}
 .lista li:last-child{border-bottom:0}
+.lista.duas{column-count:2;column-gap:calc(6mm*var(--s))}
+.lista.duas li{break-inside:avoid;-webkit-column-break-inside:avoid}
+.lista.duas li:last-child{border-bottom:.2mm solid var(--linha)}
 .lista .t{flex:1;min-width:0}
 .lista small{display:block;color:var(--ap);font-size:calc(8.5pt*var(--s))}
 .muda{display:grid;grid-template-columns:1fr 1fr;gap:calc(2.4mm*var(--s))}
@@ -374,7 +377,7 @@ def monta_html(dados, a):
         linhas.append(f'<li><span class="t"><b>{e(d["dominio"])}</b><small>{e(sub)}</small></span>{c}</li>')
     total_pagar = len(a["pendentes"]) * preco
     dom_titulo = f'Domínios<small>{len(dados["dominios"])} no Registro.br' + (f' · R$ {total_pagar} em pedidos a pagar' if total_pagar else '') + '</small>'
-    dominios = f'<div><h2>{dom_titulo}</h2><ul class="lista">{"".join(linhas)}</ul></div>'
+    dominios = f'<div><h2>{dom_titulo}</h2><ul class="lista duas">{"".join(linhas)}</ul></div>'
 
     robos = []
     pub_total = pub_falhas = 0
@@ -402,7 +405,7 @@ def monta_html(dados, a):
         else:
             c, sub = chip("cinza", "Ainda não rodou"), "primeira execução pendente"
         robos.append(f'<li><span class="t"><b>{e(t["nome"])}</b><small>Tarefa do Claude · {e(cron_txt(t.get("cron")))} · {e(sub)}</small></span>{c}</li>')
-    robos_html = f'<div><h2>Robôs e tarefas automáticas<small>últimos 7 dias</small></h2><ul class="lista">{"".join(robos)}</ul></div>'
+    robos_html = f'<div><h2>Robôs e tarefas automáticas<small>últimos 7 dias</small></h2><ul class="lista duas">{"".join(robos)}</ul></div>'
     mini = f'<div class="mini"><b>Relatório semanal dos sites</b><span>{e(dmy(agora))} · {e(semana)}</span></div>'
     p2 = mini + dominios + robos_html
 
