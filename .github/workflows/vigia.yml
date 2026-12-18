@@ -1,6 +1,8 @@
-# Vigia dos sites da Lotérica da Avenida.
+# Vigia de todos os sites do Vila (mora no repositório do lotoavenida).
 # - A cada mudança: confere se o dados.json está íntegro (é ele que alimenta o lotoavenida e a vitrine do bolaoloteca).
-# - De 6 em 6 horas: confere se os sites estão no ar e servindo o conteúdo certo.
+# - De 6 em 6 horas: confere se TODOS os sites estão no ar, servindo o conteúdo certo, e se os que se
+#   atualizam sozinhos (Gol do Peixe, BetTrack, Folhinha) não pararam de atualizar.
+# - Uma vez por dia (8h41 de Brasília): confere no Registro.br quantos dias faltam para vencer cada domínio que fica.
 # Se algo falhar, o GitHub manda e-mail para o dono do repositório.
 name: Vigia dos sites
 on:
@@ -8,6 +10,7 @@ on:
     branches: [main]
   schedule:
     - cron: "17 */6 * * *"
+    - cron: "41 11 * * *"   # 8h41 de Brasília: vencimento dos domínios
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,4 +67,85 @@ jobs:
           confere https://bolaoloteca.com.br/dados.json "bolao"
           confere https://loterias24horas.com.br/ "Este site está em pausa"
           confere http://lotoavenida.com.br/ "Lotérica da Avenida"
+          confere https://mercadoapplebrasil.com.br/ "Mercado Apple Brasil"
+          confere https://goldopeixe.com.br/ "Gol do Peixe"
+          confere https://timenovermelho.com.br/ "Time no Vermelho"
+          confere https://betrack.com.br/ "BetTrack"
+          confere https://folhinhadobrasil.com.br/ "Folhinha do Brasil"
+          confere https://jcledmidia.com.br/ "JC LED"
+          confere https://carnitabbq.com.br/ "Carnitas BBQ"
+          confere https://roosterfighterbrasil.com.br/ "Rooster Fighter Brasil"
+          confere https://mercadoxbrasil.com.br/ "Mercado X Brasil"
           exit $falhou
+      - name: os sites automáticos estão em dia
+        run: |
+          python3 - <<'PY'
+          import re, sys, datetime, urllib.request
+          hoje = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3))).date()
+          MESES = {m: i + 1 for i, m in enumerate("janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split())}
+          CASOS = [  # site, endereço, padrão da data da última atualização, ordem dos campos
+              ("Gol do Peixe", "https://goldopeixe.com.br/", r"AUTO:DATA:INICIO -->Atualizado em (\d{2})/(\d{2})/(\d{4})", "dmy"),
+              ("BetTrack", "https://betrack.com.br/", r'CONFERIDO=\{d:"(\d{4})-(\d{2})-(\d{2})"', "ymd"),
+              ("Folhinha do Brasil", "https://folhinhadobrasil.com.br/", r"Datas conferidas em (\d{1,2}) de ([a-zç]+) de (\d{4})", "dMy"),
+          ]
+          falhou = False
+          for nome, url, padrao, ordem in CASOS:
+              try:
+                  html = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "vigia-dos-sites"}), timeout=30).read().decode("utf-8", "replace")
+                  m = re.search(padrao, html)
+                  if not m: raise ValueError("data da atualização não encontrada")
+                  a, b, c = m.groups()
+                  if ordem == "dmy": data = datetime.date(int(c), int(b), int(a))
+                  elif ordem == "ymd": data = datetime.date(int(a), int(b), int(c))
+                  else: data = datetime.date(int(c), MESES[b], int(a))
+                  dias = (hoje - data).days
+                  if dias > 3:
+                      print(f"ERRO: {nome} sem atualizar há {dias} dias (última: {data:%d/%m}). Confira a tarefa agendada dele."); falhou = True
+                  else: print(f"ok: {nome} atualizado em {data:%d/%m}")
+              except Exception as e:
+                  print(f"ERRO: {nome}: {e}"); falhou = True
+          sys.exit(1 if falhou else 0)
+          PY
+  dominios:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '41 11 * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - name: vencimento dos domínios (Registro.br)
+        run: |
+          python3 - <<'PY'
+          import json, sys, datetime, urllib.request
+          hoje = datetime.date.today()
+          # Domínios que ficam (renovar). Os que o Vila decidiu deixar vencer não entram:
+          # clubeamigobetcerto, obol3digital, hexa2026 e transferbans.
+          FICAM = ["betrack", "loterias24horas", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "mercadoapplebrasil",
+                   "lotoavenida", "bolaoloteca", "jcledmidia", "goldopeixe", "timenovermelho", "folhinhadobrasil"]
+          # Pedidos novos que ele quer manter: avisa enquanto o pagamento não cair.
+          PEDIDOS = ["mercadoapple", "lotecaesportiva"]
+          def rdap(d):
+              r = urllib.request.Request(f"https://rdap.registro.br/domain/{d}.com.br", headers={"Accept": "application/rdap+json", "User-Agent": "vigia-dos-sites"})
+              j = json.load(urllib.request.urlopen(r, timeout=30))
+              ev = {e.get("eventAction"): e.get("eventDate", "")[:10] for e in j.get("events", [])}
+              return ev.get("registration"), ev.get("expiration")
+          falhou = False
+          linhas = []
+          for d in FICAM:
+              try:
+                  reg, exp = rdap(d)
+                  dias = (datetime.date.fromisoformat(exp) - hoje).days
+                  linhas.append((dias, f"{d}.com.br vence em {exp[8:10]}/{exp[5:7]}/{exp[:4]} ({dias} dias)"))
+                  if dias <= 15:
+                      print(f"ERRO: {d}.com.br vence em {dias} dias. Renove no Registro.br."); falhou = True
+                  elif dias <= 45:
+                      print(f"::warning::{d}.com.br vence em {dias} dias ({exp[8:10]}/{exp[5:7]}). Renove no Registro.br.")
+              except Exception as e:
+                  print(f"ERRO: não consegui consultar {d}.com.br: {e}"); falhou = True
+          for d in PEDIDOS:
+              try:
+                  reg, exp = rdap(d)
+                  if reg and exp and exp <= reg: print(f"::warning::{d}.com.br pedido em {reg[8:10]}/{reg[5:7]} e ainda sem pagamento no Registro.br.")
+                  else: linhas.append((999, f"{d}.com.br pago, vence em {exp[8:10]}/{exp[5:7]}/{exp[:4]}"))
+              except Exception as e:
+                  print(f"::warning::{d}.com.br: sem resposta do Registro.br ({e})")
+          for _, l in sorted(linhas): print(l)
+          sys.exit(1 if falhou else 0)
+          PY
