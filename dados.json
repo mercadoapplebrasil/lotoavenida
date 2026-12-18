@@ -61,6 +61,18 @@
    "restam": 9,
    "valor": "R$ 34,56",
    "app": "R$ 34,65"
+  },
+  {
+   "id": "loteca-1290",
+   "lot": "loteca",
+   "concurso": 1290,
+   "quando": "2026-12-19T16:00:00-03:00",
+   "premio": "R$ 3,5 milhões",
+   "formato": "7 duplos",
+   "cotas": 12,
+   "restam": 10,
+   "valor": "R$ 28,80",
+   "app": "R$ 28,83"
   }
  ],
  "virada": {
