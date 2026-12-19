@@ -72,6 +72,9 @@ jobs:
           confere https://timenovermelho.com.br/ "Time no Vermelho"
           confere https://betrack.com.br/ "BetTrack"
           confere https://folhinhadobrasil.com.br/ "Folhinha do Brasil"
+          confere https://portalsantistafc.com.br/ "Portal Santista"
+          confere https://agendadogoverno.com.br/ "Agenda do Governo"
+          confere https://clubedoiphone.com.br/ "Clube do iPhone"
           confere https://jcledmidia.com.br/ "JC LED"
           confere https://carnitabbq.com.br/ "Carnitas BBQ"
           confere https://roosterfighterbrasil.com.br/ "Rooster Fighter Brasil"
@@ -120,7 +123,7 @@ jobs:
           # Os 6 da liberação de 16/12 foram pagos em 18/12 (pedido 48587144): enquanto o Registro.br
           # não mostrar o pagamento, saem como aviso, não como erro.
           FICAM = ["betrack", "loterias24horas", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "mercadoapplebrasil",
-                   "lotoavenida", "bolaoloteca", "jcledmidia", "goldopeixe", "timenovermelho", "folhinhadobrasil",
+                   "lotoavenida", "bolaoloteca", "jcledmidia", "goldopeixe", "timenovermelho", "folhinhadobrasil", "portalsantistafc", "agendadogoverno", "clubedoiphone",
                    "mercadoapple", "lotecaesportiva", "clubedoiphone", "portalsantistafc", "anuncioemled", "agendadogoverno"]
           def rdap(d):
               r = urllib.request.Request(f"https://rdap.registro.br/domain/{d}.com.br", headers={"Accept": "application/rdap+json", "User-Agent": "vigia-dos-sites"})
