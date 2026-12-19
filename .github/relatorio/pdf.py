@@ -158,6 +158,9 @@ def analisa(dados, tarefas):
             atencao.append((2, "amarelo", f"{d['dominio']}: {d['situacao']}."))
             continue
         dias = d.get("dias")
+        if d.get("pagamento_pendente") and d["grupo"] == "renovar":
+            atencao.append((2, "amarelo", f"O pagamento de {d['dominio']} ainda não aparece no Registro.br (pedido de {dm(dt.date.fromisoformat(d['registro']))}) · R$ {preco}."))
+            continue
         if d["grupo"] == "renovar" and dias is not None and dias <= 60:
             nivel = "vermelho" if dias <= 15 else "amarelo"
             atencao.append((1 if dias <= 15 else 2, nivel,
@@ -196,7 +199,7 @@ def analisa(dados, tarefas):
     atencao.sort(key=lambda x: x[0])
     commits = sum(len(r["commits"]) for r in dados["repos"].values())
     com_mudanca = sum(1 for r in dados["repos"].values() if r["commits"])
-    pendentes = [d for d in doms if d.get("pagamento_pendente") and d["grupo"] in ("pagar", "decidir")]
+    pendentes = [d for d in doms if d.get("pagamento_pendente") and d["grupo"] != "deixar"]
     futuros = sorted((d for d in doms if d["grupo"] == "renovar" and d.get("dias") is not None), key=lambda d: d["dias"])
     return {
         "agora": agora, "desde": quando(dados["desde"]), "atencao": atencao, "ativos": ativos, "no_ar": no_ar,
@@ -351,7 +354,7 @@ def monta_html(dados, a):
     preco = CFG.get("preco_dominio", 40)
     ordem_grupo = {"pagar": 0, "decidir": 1, "renovar": 2, "deixar": 3}
     def chave(d):
-        acao = 0 if (d.get("pagamento_pendente") and d["grupo"] in ("pagar", "decidir")) or (d["grupo"] == "renovar" and (d.get("dias") or 999) <= 60) else 1
+        acao = 0 if (d.get("pagamento_pendente") and d["grupo"] != "deixar") or (d["grupo"] == "renovar" and (d.get("dias") or 999) <= 60) else 1
         return (acao, d.get("dias") if d.get("dias") is not None else 9999, ordem_grupo[d["grupo"]])
     linhas = []
     for d in sorted(dados["dominios"], key=chave):

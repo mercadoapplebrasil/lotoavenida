@@ -19,16 +19,15 @@
   ],
   "dominios": {
     "renovar": ["mercadoapplebrasil", "lotoavenida", "bolaoloteca", "goldopeixe", "folhinhadobrasil", "betrack", "timenovermelho",
-                "jcledmidia", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "loterias24horas"],
-    "pagar": ["mercadoapple", "lotecaesportiva"],
-    "decidir": ["clubedoiphone", "portalsantistafc", "agendadogoverno", "anuncioemled"],
+                "jcledmidia", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "loterias24horas",
+                "mercadoapple", "lotecaesportiva", "clubedoiphone", "portalsantistafc", "anuncioemled", "agendadogoverno"],
+    "pagar": [],
+    "decidir": [],
     "deixar": ["clubeamigobetcerto", "obol3digital", "hexa2026", "transferbans"]
   },
   "notas": {
     "carnitabbq": "combinado passar a titularidade pro Artur",
     "loterias24horas": "guardado pro marketplace de 2027",
-    "mercadoapple": "quer manter",
-    "lotecaesportiva": "quer manter",
     "transferbans": "decidido não pagar"
   },
   "preco_dominio": 40,

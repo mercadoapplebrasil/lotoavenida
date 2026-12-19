@@ -117,10 +117,11 @@ jobs:
           hoje = datetime.date.today()
           # Domínios que ficam (renovar). Os que o Vila decidiu deixar vencer não entram:
           # clubeamigobetcerto, obol3digital, hexa2026 e transferbans.
+          # Os 6 da liberação de 16/12 foram pagos em 18/12 (pedido 48587144): enquanto o Registro.br
+          # não mostrar o pagamento, saem como aviso, não como erro.
           FICAM = ["betrack", "loterias24horas", "carnitabbq", "roosterfighterbrasil", "mercadoxbrasil", "mercadoapplebrasil",
-                   "lotoavenida", "bolaoloteca", "jcledmidia", "goldopeixe", "timenovermelho", "folhinhadobrasil"]
-          # Pedidos novos que ele quer manter: avisa enquanto o pagamento não cair.
-          PEDIDOS = ["mercadoapple", "lotecaesportiva"]
+                   "lotoavenida", "bolaoloteca", "jcledmidia", "goldopeixe", "timenovermelho", "folhinhadobrasil",
+                   "mercadoapple", "lotecaesportiva", "clubedoiphone", "portalsantistafc", "anuncioemled", "agendadogoverno"]
           def rdap(d):
               r = urllib.request.Request(f"https://rdap.registro.br/domain/{d}.com.br", headers={"Accept": "application/rdap+json", "User-Agent": "vigia-dos-sites"})
               j = json.load(urllib.request.urlopen(r, timeout=30))
@@ -131,6 +132,8 @@ jobs:
           for d in FICAM:
               try:
                   reg, exp = rdap(d)
+                  if reg and exp and exp <= reg:
+                      print(f"::warning::{d}.com.br pedido em {reg[8:10]}/{reg[5:7]} e o pagamento ainda não aparece no Registro.br."); continue
                   dias = (datetime.date.fromisoformat(exp) - hoje).days
                   linhas.append((dias, f"{d}.com.br vence em {exp[8:10]}/{exp[5:7]}/{exp[:4]} ({dias} dias)"))
                   if dias <= 15:
@@ -139,13 +142,6 @@ jobs:
                       print(f"::warning::{d}.com.br vence em {dias} dias ({exp[8:10]}/{exp[5:7]}). Renove no Registro.br.")
               except Exception as e:
                   print(f"ERRO: não consegui consultar {d}.com.br: {e}"); falhou = True
-          for d in PEDIDOS:
-              try:
-                  reg, exp = rdap(d)
-                  if reg and exp and exp <= reg: print(f"::warning::{d}.com.br pedido em {reg[8:10]}/{reg[5:7]} e ainda sem pagamento no Registro.br.")
-                  else: linhas.append((999, f"{d}.com.br pago, vence em {exp[8:10]}/{exp[5:7]}/{exp[:4]}"))
-              except Exception as e:
-                  print(f"::warning::{d}.com.br: sem resposta do Registro.br ({e})")
           for _, l in sorted(linhas): print(l)
           sys.exit(1 if falhou else 0)
           PY
