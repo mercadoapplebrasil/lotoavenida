@@ -41,7 +41,7 @@
         "nome": "Bolão 3×8",
         "formato": "3 jogos de 8 dezenas",
         "cotas": 17,
-        "restam": 8,
+        "restam": 7,
         "valor": "R$ 40,01",
         "app": "R$ 40,23"
       },
@@ -50,7 +50,7 @@
         "nome": "Bolão 10 dezenas",
         "formato": "1 jogo de 10 dezenas",
         "cotas": 17,
-        "restam": 10,
+        "restam": 9,
         "valor": "R$ 100,05",
         "app": "R$ 100,20"
       },
