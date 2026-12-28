@@ -593,7 +593,9 @@ function vitrine(alvo, opt){
   function num(v){ return parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."))||0; }
   function dd(n){ return (n<10?"0":"")+n; }
   function nb(v){ return String(v).replace("R$ ","R$\u00a0"); }
-  function rot(q, loteca){ var l=new Date(new Date(q).getTime()-108e5); return DIAS[l.getUTCDay()]+" "+dd(l.getUTCDate())+"/"+dd(l.getUTCMonth()+1)+(loteca?" · apostas até ":" · sorteio ")+l.getUTCHours()+"h"+(l.getUTCMinutes()?dd(l.getUTCMinutes()):""); }
+  /* compra de bolão fecha 15 min antes de "quando" (sorteio ou, na Loteca, limite de apostas da Caixa) */
+  function fechaEm(b){ return new Date(b.quando).getTime()-9e5; }
+  function rot(b){ var loteca=b.lot==="loteca", l=new Date((loteca?fechaEm(b):new Date(b.quando).getTime())-108e5); return DIAS[l.getUTCDay()]+" "+dd(l.getUTCDate())+"/"+dd(l.getUTCMonth()+1)+(loteca?" · apostas até ":" · sorteio ")+l.getUTCHours()+"h"+(l.getUTCMinutes()?dd(l.getUTCMinutes()):""); }
   function dia(t){ return new Date(t-108e5).toISOString().slice(0,10); }
   function falta(ms){ var m=Math.ceil(ms/6e4), d=Math.floor(m/1440), h=Math.floor(m%1440/60), mi=m%60;
     if(d>0) return "fecha em "+d+(d>1?" dias":" dia")+(h?" e "+h+"h":""); if(h>0) return "fecha em "+h+"h"+(mi?" "+mi+"min":""); return "fecha em "+mi+" min"; }
@@ -605,7 +607,7 @@ function vitrine(alvo, opt){
   fetch("/dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(D){
     if(opt.aoCarregar){ try{ opt.aoCarregar(D); }catch(e){} }
     var agora=Date.now(), g={}, ordem=[];
-    (D.boloes||[]).forEach(function(b){ if((opt.excluir||[]).indexOf(b.lot)>=0) return; if(new Date(b.quando).getTime()-9e5<=agora) return;
+    (D.boloes||[]).forEach(function(b){ if((opt.excluir||[]).indexOf(b.lot)>=0) return; if(fechaEm(b)<=agora) return;
       var k=b.lot+"|"+b.concurso; if(!g[k]){ g[k]=[]; ordem.push(k); } g[k].push(b); });
     function tem(k){ return g[k].some(function(b){return b.restam>0;})?0:1; }
     ordem.sort(function(a,b){ return (tem(a)-tem(b)) || (new Date(g[a][0].quando)-new Date(g[b][0].quando)); });
@@ -613,7 +615,7 @@ function vitrine(alvo, opt){
     ordem.slice(0, opt.max||4).forEach(function(k){ var L=g[k], b0=L[0], ab=L.filter(function(b){return b.restam>0;}), LN=LOTN[b0.lot]||[b0.lot,"#0E7A3E"];
       var menor=ab.slice().sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       var preco = menor ? (ab.length>1?"cota a partir de ":"cota de ")+nb(menor.valor) : "esgotado";
-      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0.quando, b0.lot==="loteca")+" · "+preco, menor ? new Date(b0.quando).getTime()-(b0.lot==="loteca"?0:9e5) : 0)); if(!menor) lista[lista.length-1].className+=" pq eg"; });
+      lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0)+" · "+preco, menor ? fechaEm(b0) : 0)); if(!menor) lista[lista.length-1].className+=" pq eg"; });
     var V=D.virada; if(V && V.boloes && V.boloes.length && opt.virada!==false){
       var vm=V.boloes.filter(function(b){return b.restam>0;}).sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor))); if(opt.contador) lista[lista.length-1].className+=" pq"; }
