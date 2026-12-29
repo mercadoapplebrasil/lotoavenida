@@ -1,0 +1,28 @@
+# Mantém em dia o calendário da Loteca (loteca.ics), que os clientes assinam no celular.
+# Uma vez por dia lê o bolaoloteca.com.br e traz o prazo do concurso novo. Sem mudança, não publica nada.
+# Detalhes em calendario/LEIA.md.
+name: Calendário da Loteca
+on:
+  schedule:
+    - cron: "23 10 * * *"   # 7h23 de Brasília
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: calendario-loteca
+jobs:
+  gera:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 calendario/gera.py --busca
+      - name: publica se mudou
+        run: |
+          git add loteca.ics calendario/loteca.json
+          git diff --cached --quiet && { echo "Nada mudou"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Calendário da Loteca: prazo atualizado"
+          git pull --rebase
+          git push

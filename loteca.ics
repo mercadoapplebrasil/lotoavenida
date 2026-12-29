@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loterica da Avenida//Loteca//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Loteca
+X-WR-CALNAME:Loteca
+X-WR-TIMEZONE:America/Sao_Paulo
+X-WR-CALDESC:Prazos da Loteca\, por Lotérica da Avenida\, Pirassununga/SP
+ . Proibido para menores de 18 anos.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:loteca-1292@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART:20270109T174500Z
+DTEND:20270109T180000Z
+SUMMARY:Loteca 1292: bolão até 14h45\, apostas até 15h
+DESCRIPTION:A compra do bolão da Lotérica da Avenida vai até 14h45. A C
+ aixa encerra as apostas às 15h. Horários de Brasília\, sujeitos a muda
+ nça pela Caixa.\nNo balcão\, a lotérica atende no sábado das 8h às 1
+ 2h.\nVeja o bolão: https://bolaoloteca.com.br/\nProibido para menores de
+  18 anos.
+URL:https://bolaoloteca.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-11@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-18@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-25@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
