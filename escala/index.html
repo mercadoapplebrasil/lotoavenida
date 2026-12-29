@@ -165,7 +165,7 @@ dialog::backdrop{background:#0a1228b0}
 
 <section id="equipe"><div class="w">
 <h2>Escala da equipe para lotérica e comércio</h2>
-<p style="margin-top:8px">Para o dono ou gerente. Informe o horário da loja e veja um rodízio em que todo mundo tem 2 folgas por semana.</p>
+<p style="margin-top:8px">Para o dono ou gerente. Informe o horário da loja e veja um rodízio em que todo mundo tem 2 folgas por semana e trabalha o máximo de horas que a regra permite.</p>
 <div class="f">
 <label for="qa">Abre, de segunda a sexta<input type="time" id="qa"></label>
 <label for="qf">Fecha, de segunda a sexta<input type="time" id="qf"></label>
@@ -390,8 +390,8 @@ const cat=()=>CAT.find(c=>c.id===S.cfg.cat)||CAT[0];
 function catTela(){const c=cat();$('catnota').className='nota '+(c.t==='f'?'f':'');$('catnota').innerHTML=`<b>${c.t==='f'?'A regra nova não vale para este caso':c.t==='e'?'Este trabalho tem regra própria':'Regra geral'}</b>${c.nota} <small>Fonte: <a href="${c.url}">${c.fonte}</a>.</small>`}
 const QI=['a','f','sa','sf','n','k','i','d','m','x','nomes'],hc2=t=>H(MIN(t));
 function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.trim()).filter(Boolean),nome=p=>nm[p]||'Pessoa '+(p+1),L=FASES[fv];
- let maxH=0,ext=0,minF=9,desc=null,cob={n:99},maiorD=0,minS=1e9,dl=480;
- r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:true});maxH=Math.max(maxH,x.total);if(x.maior>x.dl&&x.maior>maiorD){maiorD=x.maior;dl=x.dl}if(ds[5].t==='trab')minS=Math.min(minS,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
+ let maxH=0,ext=0,minF=9,desc=null,cob={n:99},maiorD=0,minS=1e9,minO=1e9,dl=480;
+ r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:true});maxH=Math.max(maxH,x.total);if(x.maior>x.dl&&x.maior>maiorD){maiorD=x.maior;dl=x.dl}if(ds[5].t==='trab')minS=Math.min(minS,x.total);else minO=Math.min(minO,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
   for(let d=0;d<5;d++){const c=pes.filter(ds=>ds[d].t==='trab').length;if(c<cob.n)cob={n:c,d,w}}});
  const c=[];
  c.push(minF>=2?['ok','Todo mundo com 2 folgas por semana','']:['bad','Tem gente com menos de 2 folgas','']);
@@ -400,6 +400,8 @@ function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.tri
  if(desc)c.push(['bad','Pouco descanso entre um turno e outro','O mínimo é 11 horas.']);
  if(r.k)c.push(['ok',r.W>1?'Cada pessoa trabalha '+(r.k*r.W/r.n)+' sábado a cada '+r.W+' semanas':'Todos trabalham todo sábado','Quem trabalha no sábado folga num dia útil e no domingo, e faz dias mais longos para chegar perto do máximo de horas.']);
  if(r.k&&minS<r.lim){const fd=Math.ceil((r.lim-minS)/4);c.push(['warn','Quem trabalha no sábado fica com '+H(minS),'É o máximo dentro do horário da loja. Para chegar a '+H(r.lim)+', falta '+H(fd)+' por dia, em 4 dias'+(fd+(q.x||0)<=120&&minS/1+0>=0?': coloque '+(fd+(q.x||0))+' minutos no campo de trabalho com a loja fechada.':'.')])}
+ if(minO<r.lim&&minO<1e9)c.push(['warn','Quem não trabalha no sábado fica com '+H(minO),'Com esse almoço, o horário da loja não chega a '+H(r.lim)+'. Diminua o almoço ou use o campo de trabalho com a loja fechada.']);
+ if(q.i<60)c.push(['warn','Almoço menor que 1 hora','Em dia com mais de 6 horas de trabalho, o mínimo é 1 hora. Menos que isso, só 30 minutos e com convenção coletiva.']);
  if(maiorD)c.push(['warn','Tem dia de '+H(maiorD)+' de trabalho','Acima de '+H(dl)+' por dia precisa de acordo de compensação por escrito, e o máximo é 10 horas por dia. Confirme com o contador.']);
  if(r.modo==='almoco')c.push(['warn','Almoço de '+H(r.almoco)+' em alguns turnos','Foi o jeito de cobrir do abrir ao fechar sem hora extra. Combine o revezamento do almoço.']);
  if(r.modo==='escalonado')c.push(['warn','Entradas e saídas em horários diferentes','A loja fica aberta mais tempo que um turno. Confira se sempre tem alguém para abrir e para fechar.']);
