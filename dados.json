@@ -99,6 +99,14 @@
         "app": "R$ 28,47"
       },
       {
+        "id": "virada-2x8-2",
+        "nome": "Bolão 2×8 · 2",
+        "formato": "2 jogos de 8 dezenas",
+        "cotas": 15,
+        "restam": 15,
+        "valor": "R$ 30,24"
+      },
+      {
         "id": "virada-15",
         "nome": "15 dezenas",
         "formato": "1 jogo de 15 dezenas",
