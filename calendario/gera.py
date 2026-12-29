@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Gera loteca.ics (calendário da Loteca para assinar) a partir de calendario/loteca.json.
-Com --busca, antes traz do bolaoloteca.com.br o limite de apostas do concurso novo.
+"""Gera os calendários para assinar: loteca.ics (só Loteca, de loteca.json) e loterias.ics
+(todas as loterias, de loterias.json e loteca.json). Com --busca, antes traz do bolaoloteca.com.br o limite de apostas do concurso novo.
 Confere tudo antes de gravar; se algo não fechar, para com erro e não muda nada. Ver LEIA.md."""
 import json, re, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -77,36 +77,81 @@ def utc(dt):
     return dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def ics(d):
-    selo = utc(datetime.fromisoformat(d["atualizado"]).replace(tzinfo=BRT))
-    L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Loterica da Avenida//Loteca//PT-BR", "CALSCALE:GREGORIAN",
-         "METHOD:PUBLISH", "NAME:Loteca", "X-WR-CALNAME:Loteca", "X-WR-TIMEZONE:America/Sao_Paulo",
-         "X-WR-CALDESC:" + esc("Prazos da Loteca, por Lotérica da Avenida, Pirassununga/SP. Proibido para menores de 18 anos."),
+def ics(nome, descricao, eventos):
+    L = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//Loterica da Avenida//{nome}//PT-BR", "CALSCALE:GREGORIAN",
+         "METHOD:PUBLISH", "NAME:" + esc(nome), "X-WR-CALNAME:" + esc(nome), "X-WR-TIMEZONE:America/Sao_Paulo",
+         "X-WR-CALDESC:" + esc(descricao + " Proibido para menores de 18 anos."),
          "REFRESH-INTERVAL;VALUE=DURATION:PT12H", "X-PUBLISHED-TTL:PT12H"]
+    for e in eventos:
+        L += e
+    return "\r\n".join(map(dobra, L + ["END:VCALENDAR"])) + "\r\n"
 
-    def evento(uid, datas, nome, texto, url):
-        L.extend(["BEGIN:VEVENT", f"UID:{uid}@lotoavenida.com.br", f"DTSTAMP:{selo}", f"LAST-MODIFIED:{selo}", *datas,
-                  "SUMMARY:" + esc(nome), "DESCRIPTION:" + esc(texto), "URL:" + url, "TRANSP:TRANSPARENT", "END:VEVENT"])
 
+def evento(selo, uid, datas, nome, texto, url):
+    return ["BEGIN:VEVENT", f"UID:{uid}@lotoavenida.com.br", f"DTSTAMP:{selo}", f"LAST-MODIFIED:{selo}", *datas,
+            "SUMMARY:" + esc(nome), "DESCRIPTION:" + esc(texto + "\nProibido para menores de 18 anos."), "URL:" + url,
+            "TRANSP:TRANSPARENT", "END:VEVENT"]
+
+
+def selo(d):
+    return utc(datetime.fromisoformat(d["atualizado"]).replace(tzinfo=BRT))
+
+
+def da_loteca(d):
+    L, sl = [], selo(d)
     for c in d["concursos"]:
         lim = datetime.fromisoformat(c["limite"]).replace(tzinfo=BRT)
         fim = lim - ANTES
         texto = (f"A compra do bolão da Lotérica da Avenida vai até {hora(fim)}. A Caixa encerra as apostas às {hora(lim)}. "
                  "Horários de Brasília, sujeitos a mudança pela Caixa.\n"
                  + ("No balcão, a lotérica atende no sábado das 8h às 12h.\n" if lim.weekday() == 5 else "")
-                 + "Veja o bolão: https://bolaoloteca.com.br/\nProibido para menores de 18 anos.")
-        evento(f"loteca-{c['concurso']}", [f"DTSTART:{utc(fim)}", f"DTEND:{utc(lim)}"],
-               f"Loteca {c['concurso']}: bolão até {hora(fim)}, apostas até {hora(lim)}", texto, "https://bolaoloteca.com.br/")
+                 + "Veja o bolão: https://bolaoloteca.com.br/")
+        L.append(evento(sl, f"loteca-{c['concurso']}", [f"DTSTART:{utc(fim)}", f"DTEND:{utc(lim)}"],
+                        f"Loteca {c['concurso']}: bolão até {hora(fim)}, apostas até {hora(lim)}", texto, "https://bolaoloteca.com.br/"))
     for x in d["apuracoes"]:
         dia = date.fromisoformat(x)
-        evento(f"loteca-apuracao-{x}", [f"DTSTART;VALUE=DATE:{dia:%Y%m%d}", f"DTEND;VALUE=DATE:{dia + timedelta(days=1):%Y%m%d}"],
-               "Loteca: apuração prevista",
-               "Dia previsto no cronograma da Caixa, sujeito a alterações. O número do concurso e o prazo para apostar entram aqui quando forem confirmados.\n"
-               "Proibido para menores de 18 anos.", "https://lotoavenida.com.br/")
-    return "\r\n".join(map(dobra, L + ["END:VCALENDAR"])) + "\r\n"
+        L.append(evento(sl, f"loteca-apuracao-{x}", [f"DTSTART;VALUE=DATE:{dia:%Y%m%d}", f"DTEND;VALUE=DATE:{dia + timedelta(days=1):%Y%m%d}"],
+                        "Loteca: apuração prevista",
+                        "Dia previsto no cronograma da Caixa, sujeito a alterações. O número do concurso e o prazo para apostar entram aqui quando forem confirmados.",
+                        "https://bolaoloteca.com.br/"))
+    return L
+
+
+ORDEM = ["Mega-Sena", "+Milionária", "Quina", "Lotofácil", "Timemania", "Dupla Sena", "Dia de Sorte", "Lotomania", "Super Sete", "Federal"]
+
+
+def dos_sorteios(d):
+    L, vistos = [], set()
+    for s in d["sorteios"]:
+        q = datetime.fromisoformat(s["quando"]).replace(tzinfo=BRT)
+        jogos = sorted(s["jogos"].items(), key=lambda j: ORDEM.index(j[0]))  # loteria desconhecida dá erro
+        if s["quando"] in vistos or not jogos or q.hour not in (11, 20, 21):
+            raise ValueError(f"sorteio estranho: {s}")
+        vistos.add(s["quando"])
+        nomes = ["Loteria Federal" if n == "Federal" else n for n, _ in jogos]
+        nome = nomes[0] if len(nomes) == 1 else ", ".join(nomes[:-1]) + " e " + nomes[-1]
+        lista = "\n".join(f"{n}: {'extração' if n == 'Loteria Federal' else 'concurso'} {c}" for n, (_, c) in zip(nomes, jogos))
+        prazo = f"A Caixa encerra as apostas às {hora(q - timedelta(hours=1))}, uma hora antes do sorteio."
+        if (q.month, q.day) == (1, 1):
+            nome = "Mega da Virada"
+            prazo = "Apostas até 22h de 31/12. Bolão pela internet até 9h de 1º de janeiro."
+        L.append(evento(selo(d), "sorteio-" + q.strftime("%Y-%m-%d-%H"), [f"DTSTART:{utc(q)}", f"DTEND:{utc(q + timedelta(minutes=30))}"], nome,
+                        f"Sorteio às {hora(q)}.\n{lista}\n{prazo} Horários de Brasília, sujeitos a alterações pela Caixa.\n"
+                        "Bolões abertos: https://lotoavenida.com.br/boloes/", "https://lotoavenida.com.br/boloes/"))
+    return L
+
+
+def acabando(agora):
+    """Erro quando faltam menos de 4 dias de sorteios: o GitHub manda e-mail e alguém importa o cronograma novo."""
+    fim = json.loads((AQUI / "loterias.json").read_text("utf-8"))["sorteios"][-1]["quando"]
+    if datetime.fromisoformat(fim).replace(tzinfo=BRT) - agora < timedelta(days=4):
+        sys.exit(f"ERRO: os sorteios do calendário acabam em {fim[8:10]}/{fim[5:7]}. Falta importar o cronograma novo da Caixa (ver calendario/LEIA.md).")
+    print("Cronograma em dia")
 
 
 def main():
+    if "--acabando" in sys.argv:
+        return acabando(datetime.now(BRT))
     arq = AQUI / "loteca.json"
     d = json.loads(arq.read_text("utf-8"))
     mudou = False
@@ -115,13 +160,19 @@ def main():
         with urllib.request.urlopen(pedido, timeout=30) as r:
             mudou = junta(d, do_site(json.load(r)), datetime.now(BRT))
     confere(d)
-    cal = ics(d)
+    todas = json.loads((AQUI / "loterias.json").read_text("utf-8"))
+    so_loteca, sorteios = da_loteca(d), dos_sorteios(todas)
+    arquivos = {
+        "loteca.ics": ics("Bolão Loteca", "Prazos da Loteca, por Lotérica da Avenida, Pirassununga/SP.", so_loteca),
+        "loterias.ics": ics("Lotérica da Avenida", "Sorteios de todas as loterias da Caixa, com a Loteca, por Lotérica da Avenida, Pirassununga/SP.", sorteios + so_loteca),
+    }
     if mudou:
         linhas = ",\n".join("    " + json.dumps(c) for c in d["concursos"])
         arq.write_text('{\n  "atualizado": %s,\n  "concursos": [\n%s\n  ],\n  "apuracoes": %s\n}\n'
                        % (json.dumps(d["atualizado"]), linhas, json.dumps(d["apuracoes"])), "utf-8")
-    (AQUI.parent / "loteca.ics").write_bytes(cal.encode())
-    print(f"OK: {len(d['concursos'])} concursos e {len(d['apuracoes'])} apurações no loteca.ics" + (" (mudou)" if mudou else ""))
+    for nome, cal in arquivos.items():
+        (AQUI.parent / nome).write_bytes(cal.encode())
+    print(f"OK: {len(so_loteca)} eventos no loteca.ics e {len(sorteios) + len(so_loteca)} no loterias.ics" + (" (mudou)" if mudou else ""))
 
 
 if __name__ == "__main__":

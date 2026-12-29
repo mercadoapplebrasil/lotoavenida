@@ -247,7 +247,7 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
   <div class="gtop"><img src="logo.svg" width="44" height="44" alt=""><b>Lotérica da Avenida</b>
     <button type="button" class="gx" id="gx" aria-label="Fechar menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <a href="#boloes">Bolões</a>
-  <a href="#calendario">Calendário da Loteca</a>
+  <a href="#calendario">Calendário dos sorteios</a>
   <a href="#premiada">Casa premiada</a>
   <a href="#trevo">Trevo da sorte</a>
   <a href="#onde">Onde estamos</a>
@@ -368,7 +368,7 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
     </svg></div>
   </a>
 </section>
-<!--calendario (29/12/2026, pedido do Vila): assina o loteca.ics, gerado por calendario/gera.py-->
+<!--calendario (29/12/2026, pedido do Vila): assina o loterias.ics (todas as loterias, com a Loteca), gerado por calendario/gera.py-->
 <style>
 #calendario .cal{background:#fff;color:#14213D;border:1px solid #C9D6F2;border-top:8px solid #C8102E;border-radius:20px;padding:24px}
 #calendario h2{margin:0 0 10px}#calendario p{margin:0 0 16px}
@@ -376,6 +376,7 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
 #calendario .cal-b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:12px;border:2px solid #163A8F;color:#163A8F;font-weight:700;font-size:17px;text-decoration:none;text-align:center;box-sizing:border-box}
 #calendario .cal-b.p{background:#C8102E;border-color:#C8102E;color:#fff}
 #calendario .cal-b:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
+#calendario .cal-n a{color:inherit;font-weight:700}
 #calendario .cal-n{font-size:15px;margin:16px 0 0}
 @media(max-width:560px){#calendario .cal-b{flex:1 1 40%;padding:0 6px;font-size:16px}#calendario .cal-b.p{flex-basis:100%}}
 html[data-tema="escuro"] #calendario .cal{background:#17203A;color:#E8ECF5;border-color:#2B3757;border-top-color:#C8102E}
@@ -383,14 +384,14 @@ html[data-tema="escuro"] #calendario .cal-b:not(.p){border-color:#A9C0FF;color:#
 </style>
 <section class="w" id="calendario">
   <div class="cal">
-    <h2>Loteca no seu calendário</h2>
-    <p>Assine uma vez e veja até quando dá para apostar. Quando o prazo de um novo concurso é confirmado, ele entra sozinho.</p>
+    <h2>Sorteios no seu calendário</h2>
+    <p>Todas as loterias da Caixa num calendário só: dia e hora dos sorteios, o número do concurso e até quando dá para apostar. Assine uma vez e as datas novas chegam nele.</p>
     <div class="cal-bs">
-      <a class="cal-b p" href="webcal://lotoavenida.com.br/loteca.ics">Assinar no iPhone</a>
-      <a class="cal-b" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Flotoavenida.com.br%2Floteca.ics" target="_blank" rel="noopener">Google Agenda</a>
-      <a class="cal-b" href="/loteca.ics" download="loteca.ics">Baixar arquivo</a>
+      <a class="cal-b p" href="webcal://lotoavenida.com.br/loterias.ics">Assinar no iPhone</a>
+      <a class="cal-b" href="https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Flotoavenida.com.br%2Floterias.ics" target="_blank" rel="noopener">Google Agenda</a>
+      <a class="cal-b" href="/loterias.ics" download="loterias.ics">Baixar arquivo</a>
     </div>
-    <p class="cal-n">No Android, se o Google Agenda não abrir a assinatura, faça pelo computador. O arquivo baixado não se atualiza. Datas sujeitas a mudança pela Caixa. Proibido para menores de 18 anos.</p>
+    <p class="cal-n">No Android, se o Google Agenda não abrir a assinatura, faça pelo computador. O arquivo baixado não se atualiza. Datas sujeitas a mudança pela Caixa. Quer só a Loteca? <a href="https://bolaoloteca.com.br/#calendario">Assine o do Bolão Loteca</a>. Proibido para menores de 18 anos.</p>
   </div>
 </section>
 <!--/calendario-->

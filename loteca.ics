@@ -1,10 +1,10 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Loterica da Avenida//Loteca//PT-BR
+PRODID:-//Loterica da Avenida//Bolão Loteca//PT-BR
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-NAME:Loteca
-X-WR-CALNAME:Loteca
+NAME:Bolão Loteca
+X-WR-CALNAME:Bolão Loteca
 X-WR-TIMEZONE:America/Sao_Paulo
 X-WR-CALDESC:Prazos da Loteca\, por Lotérica da Avenida\, Pirassununga/SP
  . Proibido para menores de 18 anos.
@@ -35,7 +35,7 @@ SUMMARY:Loteca: apuração prevista
 DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
  O número do concurso e o prazo para apostar entram aqui quando forem con
  firmados.\nProibido para menores de 18 anos.
-URL:https://lotoavenida.com.br/
+URL:https://bolaoloteca.com.br/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -48,7 +48,7 @@ SUMMARY:Loteca: apuração prevista
 DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
  O número do concurso e o prazo para apostar entram aqui quando forem con
  firmados.\nProibido para menores de 18 anos.
-URL:https://lotoavenida.com.br/
+URL:https://bolaoloteca.com.br/
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -61,7 +61,7 @@ SUMMARY:Loteca: apuração prevista
 DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
  O número do concurso e o prazo para apostar entram aqui quando forem con
  firmados.\nProibido para menores de 18 anos.
-URL:https://lotoavenida.com.br/
+URL:https://bolaoloteca.com.br/
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

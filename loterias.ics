@@ -1,0 +1,537 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Loterica da Avenida//Lotérica da Avenida//PT-BR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Lotérica da Avenida
+X-WR-CALNAME:Lotérica da Avenida
+X-WR-TIMEZONE:America/Sao_Paulo
+X-WR-CALDESC:Sorteios de todas as loterias da Caixa\, com a Loteca\, por L
+ otérica da Avenida\, Pirassununga/SP. Proibido para menores de 18 anos.
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:sorteio-2027-01-01-11@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270101T140000Z
+DTEND:20270101T143000Z
+SUMMARY:Mega da Virada
+DESCRIPTION:Sorteio às 11h.\nMega-Sena: concurso 3100\nApostas até 22h d
+ e 31/12. Bolão pela internet até 9h de 1º de janeiro. Horários de Bra
+ sília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://lo
+ toavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-04-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270105T000000Z
+DTEND:20270105T003000Z
+SUMMARY:Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lotomania e Super
+  Sete
+DESCRIPTION:Sorteio às 21h.\nQuina: concurso 7200\nLotofácil: concurso 3
+ 868\nDupla Sena: concurso 3051\nDia de Sorte: concurso 1386\nLotomania: c
+ oncurso 3018\nSuper Sete: concurso 941\nA Caixa encerra as apostas às 20
+ h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a altera
+ ções pela Caixa.\nBolões abertos: https://lotoavenida.com.br/boloes/\n
+ Proibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-05-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270106T000000Z
+DTEND:20270106T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3101\nQuina: concurso 72
+ 01\nLotofácil: concurso 3869\nTimemania: concurso 2488\nDia de Sorte: co
+ ncurso 1387\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-06-20@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270106T230000Z
+DTEND:20270106T233000Z
+SUMMARY:Loteria Federal
+DESCRIPTION:Sorteio às 20h.\nLoteria Federal: extração 6129\nA Caixa en
+ cerra as apostas às 19h\, uma hora antes do sorteio. Horários de Brasí
+ lia\, sujeitos a alterações pela Caixa.\nBolões abertos: https://lotoa
+ venida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-06-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270107T000000Z
+DTEND:20270107T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 421\nQuina: concurso 
+ 7202\nLotofácil: concurso 3870\nDupla Sena: concurso 3052\nDia de Sorte:
+  concurso 1388\nLotomania: concurso 3019\nSuper Sete: concurso 942\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-07-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270108T000000Z
+DTEND:20270108T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3102\nQuina: concurso 72
+ 03\nLotofácil: concurso 3871\nTimemania: concurso 2489\nDia de Sorte: co
+ ncurso 1389\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-08-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270109T000000Z
+DTEND:20270109T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 422\nQuina: concurso 
+ 7204\nLotofácil: concurso 3872\nDupla Sena: concurso 3053\nDia de Sorte:
+  concurso 1390\nLotomania: concurso 3020\nSuper Sete: concurso 943\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-10-11@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270110T140000Z
+DTEND:20270110T143000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania\, Dia de Sorte e Loteri
+ a Federal
+DESCRIPTION:Sorteio às 11h.\nMega-Sena: concurso 3103\nQuina: concurso 72
+ 05\nLotofácil: concurso 3873\nTimemania: concurso 2490\nDia de Sorte: co
+ ncurso 1391\nLoteria Federal: extração 6130\nA Caixa encerra as apostas
+  às 10h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a
+  alterações pela Caixa.\nBolões abertos: https://lotoavenida.com.br/bo
+ loes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-11-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270112T000000Z
+DTEND:20270112T003000Z
+SUMMARY:Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lotomania e Super
+  Sete
+DESCRIPTION:Sorteio às 21h.\nQuina: concurso 7206\nLotofácil: concurso 3
+ 874\nDupla Sena: concurso 3054\nDia de Sorte: concurso 1392\nLotomania: c
+ oncurso 3021\nSuper Sete: concurso 944\nA Caixa encerra as apostas às 20
+ h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a altera
+ ções pela Caixa.\nBolões abertos: https://lotoavenida.com.br/boloes/\n
+ Proibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-12-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270113T000000Z
+DTEND:20270113T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3104\nQuina: concurso 72
+ 07\nLotofácil: concurso 3875\nTimemania: concurso 2491\nDia de Sorte: co
+ ncurso 1393\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-13-20@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270113T230000Z
+DTEND:20270113T233000Z
+SUMMARY:Loteria Federal
+DESCRIPTION:Sorteio às 20h.\nLoteria Federal: extração 6131\nA Caixa en
+ cerra as apostas às 19h\, uma hora antes do sorteio. Horários de Brasí
+ lia\, sujeitos a alterações pela Caixa.\nBolões abertos: https://lotoa
+ venida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-13-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270114T000000Z
+DTEND:20270114T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 423\nQuina: concurso 
+ 7208\nLotofácil: concurso 3876\nDupla Sena: concurso 3055\nDia de Sorte:
+  concurso 1394\nLotomania: concurso 3022\nSuper Sete: concurso 945\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-14-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270115T000000Z
+DTEND:20270115T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3105\nQuina: concurso 72
+ 09\nLotofácil: concurso 3877\nTimemania: concurso 2492\nDia de Sorte: co
+ ncurso 1395\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-15-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270116T000000Z
+DTEND:20270116T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 424\nQuina: concurso 
+ 7210\nLotofácil: concurso 3878\nDupla Sena: concurso 3056\nDia de Sorte:
+  concurso 1396\nLotomania: concurso 3023\nSuper Sete: concurso 946\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-17-11@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270117T140000Z
+DTEND:20270117T143000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania\, Dia de Sorte e Loteri
+ a Federal
+DESCRIPTION:Sorteio às 11h.\nMega-Sena: concurso 3106\nQuina: concurso 72
+ 11\nLotofácil: concurso 3879\nTimemania: concurso 2493\nDia de Sorte: co
+ ncurso 1397\nLoteria Federal: extração 6132\nA Caixa encerra as apostas
+  às 10h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a
+  alterações pela Caixa.\nBolões abertos: https://lotoavenida.com.br/bo
+ loes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-18-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270119T000000Z
+DTEND:20270119T003000Z
+SUMMARY:Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lotomania e Super
+  Sete
+DESCRIPTION:Sorteio às 21h.\nQuina: concurso 7212\nLotofácil: concurso 3
+ 880\nDupla Sena: concurso 3057\nDia de Sorte: concurso 1398\nLotomania: c
+ oncurso 3024\nSuper Sete: concurso 947\nA Caixa encerra as apostas às 20
+ h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a altera
+ ções pela Caixa.\nBolões abertos: https://lotoavenida.com.br/boloes/\n
+ Proibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-19-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270120T000000Z
+DTEND:20270120T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3107\nQuina: concurso 72
+ 13\nLotofácil: concurso 3881\nTimemania: concurso 2494\nDia de Sorte: co
+ ncurso 1399\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-20-20@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270120T230000Z
+DTEND:20270120T233000Z
+SUMMARY:Loteria Federal
+DESCRIPTION:Sorteio às 20h.\nLoteria Federal: extração 6133\nA Caixa en
+ cerra as apostas às 19h\, uma hora antes do sorteio. Horários de Brasí
+ lia\, sujeitos a alterações pela Caixa.\nBolões abertos: https://lotoa
+ venida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-20-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270121T000000Z
+DTEND:20270121T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 425\nQuina: concurso 
+ 7214\nLotofácil: concurso 3882\nDupla Sena: concurso 3058\nDia de Sorte:
+  concurso 1400\nLotomania: concurso 3025\nSuper Sete: concurso 948\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-21-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270122T000000Z
+DTEND:20270122T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3108\nQuina: concurso 72
+ 15\nLotofácil: concurso 3883\nTimemania: concurso 2495\nDia de Sorte: co
+ ncurso 1401\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-22-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270123T000000Z
+DTEND:20270123T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 426\nQuina: concurso 
+ 7216\nLotofácil: concurso 3884\nDupla Sena: concurso 3059\nDia de Sorte:
+  concurso 1402\nLotomania: concurso 3026\nSuper Sete: concurso 949\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-24-11@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270124T140000Z
+DTEND:20270124T143000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania\, Dia de Sorte e Loteri
+ a Federal
+DESCRIPTION:Sorteio às 11h.\nMega-Sena: concurso 3109\nQuina: concurso 72
+ 17\nLotofácil: concurso 3885\nTimemania: concurso 2496\nDia de Sorte: co
+ ncurso 1403\nLoteria Federal: extração 6134\nA Caixa encerra as apostas
+  às 10h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a
+  alterações pela Caixa.\nBolões abertos: https://lotoavenida.com.br/bo
+ loes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-25-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270126T000000Z
+DTEND:20270126T003000Z
+SUMMARY:Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lotomania e Super
+  Sete
+DESCRIPTION:Sorteio às 21h.\nQuina: concurso 7218\nLotofácil: concurso 3
+ 886\nDupla Sena: concurso 3060\nDia de Sorte: concurso 1404\nLotomania: c
+ oncurso 3027\nSuper Sete: concurso 950\nA Caixa encerra as apostas às 20
+ h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a altera
+ ções pela Caixa.\nBolões abertos: https://lotoavenida.com.br/boloes/\n
+ Proibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-26-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270127T000000Z
+DTEND:20270127T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3110\nQuina: concurso 72
+ 19\nLotofácil: concurso 3887\nTimemania: concurso 2497\nDia de Sorte: co
+ ncurso 1405\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-27-20@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270127T230000Z
+DTEND:20270127T233000Z
+SUMMARY:Loteria Federal
+DESCRIPTION:Sorteio às 20h.\nLoteria Federal: extração 6135\nA Caixa en
+ cerra as apostas às 19h\, uma hora antes do sorteio. Horários de Brasí
+ lia\, sujeitos a alterações pela Caixa.\nBolões abertos: https://lotoa
+ venida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-27-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270128T000000Z
+DTEND:20270128T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 427\nQuina: concurso 
+ 7220\nLotofácil: concurso 3888\nDupla Sena: concurso 3061\nDia de Sorte:
+  concurso 1406\nLotomania: concurso 3028\nSuper Sete: concurso 951\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-28-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270129T000000Z
+DTEND:20270129T003000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania e Dia de Sorte
+DESCRIPTION:Sorteio às 21h.\nMega-Sena: concurso 3111\nQuina: concurso 72
+ 21\nLotofácil: concurso 3889\nTimemania: concurso 2498\nDia de Sorte: co
+ ncurso 1407\nA Caixa encerra as apostas às 20h\, uma hora antes do sorte
+ io. Horários de Brasília\, sujeitos a alterações pela Caixa.\nBolões
+  abertos: https://lotoavenida.com.br/boloes/\nProibido para menores de 18
+  anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-29-21@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270130T000000Z
+DTEND:20270130T003000Z
+SUMMARY:+Milionária\, Quina\, Lotofácil\, Dupla Sena\, Dia de Sorte\, Lo
+ tomania e Super Sete
+DESCRIPTION:Sorteio às 21h.\n+Milionária: concurso 428\nQuina: concurso 
+ 7222\nLotofácil: concurso 3890\nDupla Sena: concurso 3062\nDia de Sorte:
+  concurso 1408\nLotomania: concurso 3029\nSuper Sete: concurso 952\nA Cai
+ xa encerra as apostas às 20h\, uma hora antes do sorteio. Horários de B
+ rasília\, sujeitos a alterações pela Caixa.\nBolões abertos: https://
+ lotoavenida.com.br/boloes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:sorteio-2027-01-31-11@lotoavenida.com.br
+DTSTAMP:20261229T045700Z
+LAST-MODIFIED:20261229T045700Z
+DTSTART:20270131T140000Z
+DTEND:20270131T143000Z
+SUMMARY:Mega-Sena\, Quina\, Lotofácil\, Timemania\, Dia de Sorte e Loteri
+ a Federal
+DESCRIPTION:Sorteio às 11h.\nMega-Sena: concurso 3112\nQuina: concurso 72
+ 23\nLotofácil: concurso 3891\nTimemania: concurso 2499\nDia de Sorte: co
+ ncurso 1409\nLoteria Federal: extração 6136\nA Caixa encerra as apostas
+  às 10h\, uma hora antes do sorteio. Horários de Brasília\, sujeitos a
+  alterações pela Caixa.\nBolões abertos: https://lotoavenida.com.br/bo
+ loes/\nProibido para menores de 18 anos.
+URL:https://lotoavenida.com.br/boloes/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-1292@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART:20270109T174500Z
+DTEND:20270109T180000Z
+SUMMARY:Loteca 1292: bolão até 14h45\, apostas até 15h
+DESCRIPTION:A compra do bolão da Lotérica da Avenida vai até 14h45. A C
+ aixa encerra as apostas às 15h. Horários de Brasília\, sujeitos a muda
+ nça pela Caixa.\nNo balcão\, a lotérica atende no sábado das 8h às 1
+ 2h.\nVeja o bolão: https://bolaoloteca.com.br/\nProibido para menores de
+  18 anos.
+URL:https://bolaoloteca.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-11@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270111
+DTEND;VALUE=DATE:20270112
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://bolaoloteca.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-18@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://bolaoloteca.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:loteca-apuracao-2027-01-25@lotoavenida.com.br
+DTSTAMP:20261229T044300Z
+LAST-MODIFIED:20261229T044300Z
+DTSTART;VALUE=DATE:20270125
+DTEND;VALUE=DATE:20270126
+SUMMARY:Loteca: apuração prevista
+DESCRIPTION:Dia previsto no cronograma da Caixa\, sujeito a alterações. 
+ O número do concurso e o prazo para apostar entram aqui quando forem con
+ firmados.\nProibido para menores de 18 anos.
+URL:https://bolaoloteca.com.br/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
