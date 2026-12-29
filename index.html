@@ -522,7 +522,8 @@ var CD=(function(){
   function sorteioUTC(y,m,d){var dw=new Date(Date.UTC(y,m-1,d)).getUTCDay();return U(y,m,d,dw===0?11:21);}
   var CRON=[[3089,2026,11,22],[3090,2026,11,24],[3091,2026,11,26],[3092,2026,11,29],[3093,2026,12,1],[3094,2026,12,3],[3095,2026,12,6],[3096,2026,12,8],[3097,2026,12,10],[3098,2026,12,13],[3099,2026,12,15]]
     .map(function(c){var s=sorteioUTC(c[1],c[2],c[3]);return {conc:c[0],sorteio:s,fecha:s-MIN15,nome:"Mega-Sena"};});
-  CRON.push({conc:3100,sorteio:U(2027,1,1,11),fecha:U(2026,12,31,22),nome:"Mega da Virada"});
+  CRON.push({conc:3100,sorteio:U(2027,1,1,11),fecha:U(2027,1,1,9),nome:"Mega da Virada",net:true}); /* bolão pela internet até 9h de 1º/01; aposta simples, até 22h de 31/12 */
+  CRON.push({conc:3101,sorteio:U(2027,1,5,21),fecha:U(2027,1,5,21)-MIN15,nome:"Mega-Sena"}); /* cronograma da Caixa: sem sorteio em 03/01 */
   function regra(now){var b=new Date(now-3*3600000);for(var i=0;i<8;i++){var t=new Date(Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate()+i)),dw=t.getUTCDay();
     if(dw===0||dw===2||dw===4){var s=sorteioUTC(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate());if(s>now)return {sorteio:s,fecha:s-MIN15,nome:"Mega-Sena"};}}return null;}
   function proximo(now){for(var i=0;i<CRON.length;i++)if(CRON[i].sorteio>now)return CRON[i];if(api&&api.sorteio>now)return api;return regra(now);}
@@ -534,7 +535,7 @@ var CD=(function(){
     document.getElementById("cdL").textContent=fechado?"Compra de bolão encerrada. Sorteio em":"Compra de bolão da "+a.nome+" fecha em";
     var s=Math.floor(falta/1000),d=Math.floor(s/86400);document.getElementById("cdD").textContent=d;document.getElementById("cdD").nextElementSibling.textContent=d===1?"dia":"dias";
     document.getElementById("cdH").textContent=z(Math.floor(s%86400/3600));document.getElementById("cdM").textContent=z(Math.floor(s%3600/60));document.getElementById("cdS").textContent=z(s%60);
-    document.getElementById("cdS2").textContent=(a.conc?"Concurso "+a.conc+". ":"")+"Sorteio "+dia(a.sorteio)+", às "+hm(a.sorteio)+". Compra de bolão até "+dia(a.fecha).split(", ")[0]+", "+hm(a.fecha)+".";box.hidden=false;}
+    document.getElementById("cdS2").textContent=(a.conc?"Concurso "+a.conc+". ":"")+"Sorteio "+dia(a.sorteio)+", às "+hm(a.sorteio)+". Compra de bolão "+(a.net?"pela internet ":"")+"até "+dia(a.fecha).split(", ")[0]+", "+hm(a.fecha)+".";box.hidden=false;}
   tick();setInterval(tick,1000);
   return {set:function(s,conc){var p=String(s||"").split("/");if(p.length<3)return;var t=sorteioUTC(+p[2],+p[1],+p[0]);if(t>Date.now()){api={conc:conc,sorteio:t,fecha:t-MIN15,nome:"Mega-Sena"};tick();}},_p:proximo};
 })();
@@ -616,9 +617,9 @@ function vitrine(alvo, opt){
       var menor=ab.slice().sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
       var preco = menor ? (ab.length>1?"cota a partir de ":"cota de ")+nb(menor.valor) : "esgotado";
       lista.push(item(BASE+"#b-"+(menor||b0).id, LN[1], (b0.nome||LN[0])+" "+b0.concurso, b0.premio, rot(b0)+" · "+preco, menor ? fechaEm(b0) : 0)); if(!menor) lista[lista.length-1].className+=" pq eg"; });
-    var V=D.virada; if(V && V.boloes && V.boloes.length && opt.virada!==false){
+    var V=D.virada, VF=Date.UTC(2027,0,1,12); /* 9h de Brasília */ if(agora<VF && V && V.boloes && V.boloes.length && opt.virada!==false){
       var vm=V.boloes.filter(function(b){return b.restam>0;}).sort(function(a,b){return num(a.valor)-num(b.valor);})[0];
-      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor))); if(opt.contador) lista[lista.length-1].className+=" pq"; }
+      if(vm) lista.push(item(BASE+"#virada", "#0E7A3E", "Mega da Virada", V.premio, "Sorteio em 1º/01/2027 · cota a partir de "+nb(vm.valor), VF)); }
     if(!lista.length) return;
     alvo.textContent=""; if(opt.titulo){ var h=document.createElement("p"); h.className="vt"; h.textContent=opt.titulo; alvo.appendChild(h); }
     lista.forEach(function(a){ alvo.appendChild(a); }); alvo.hidden=false;
