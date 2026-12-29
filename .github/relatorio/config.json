@@ -123,7 +123,7 @@
       "url": "https://agendadogoverno.com.br/",
       "texto": "Agenda do Governo",
       "repo": "agendadogoverno",
-      "tipo": "Blog do governo (beta)",
+      "tipo": "Blog do governo",
       "atualiza": {
         "padrao": "Post do dia · [a-zçá]+, (\\d{2})/(\\d{2})/(\\d{4})",
         "ordem": "dmy",

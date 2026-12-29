@@ -90,7 +90,9 @@ jobs:
               ("Gol do Peixe", "https://goldopeixe.com.br/", r"AUTO:DATA:INICIO -->Atualizado em (\d{2})/(\d{2})/(\d{4})", "dmy"),
               ("BetTrack", "https://betrack.com.br/", r'CONFERIDO=\{d:"(\d{4})-(\d{2})-(\d{2})"', "ymd"),
               ("Folhinha do Brasil", "https://folhinhadobrasil.com.br/", r"Datas conferidas em (\d{1,2}) de ([a-zç]+) de (\d{4})", "dMy"),
+              ("Agenda do Governo", "https://agendadogoverno.com.br/", r"Post do dia · [a-zçá]+, (\d{2})/(\d{2})/(\d{4})", "dmy"),
           ]
+          LIMITE = {"Agenda do Governo": 5}  # só sai post com notícia nova: feriado e fim de semana ficam sem
           falhou = False
           for nome, url, padrao, ordem in CASOS:
               try:
@@ -102,7 +104,7 @@ jobs:
                   elif ordem == "ymd": data = datetime.date(int(a), int(b), int(c))
                   else: data = datetime.date(int(c), MESES[b], int(a))
                   dias = (hoje - data).days
-                  if dias > 3:
+                  if dias > LIMITE.get(nome, 3):
                       print(f"ERRO: {nome} sem atualizar há {dias} dias (última: {data:%d/%m}). Confira a tarefa agendada dele."); falhou = True
                   else: print(f"ok: {nome} atualizado em {data:%d/%m}")
               except Exception as e:
