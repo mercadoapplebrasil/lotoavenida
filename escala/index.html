@@ -84,7 +84,8 @@ input:not([type=radio],[type=checkbox]),select{height:48px;width:100%;border:1.5
 .cal .folga{background:var(--sun);color:var(--sunink)}.cal .aus{background:var(--track);color:var(--ink)}
 .cal .hoje{outline:3px solid var(--hot);outline-offset:-1px}
 .cal .an::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:currentColor}
-.duo{display:grid;gap:28px}.nota{margin-top:16px;padding:14px 16px;background:var(--soft);border-radius:10px;max-width:760px}.nota b{display:block}.nota.f{background:var(--sun);color:var(--sunink)}.nota small{font-size:14px}.pes{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}.eq div{height:52px}.eq div b{font-size:15px}.eqs{display:grid;gap:8px 28px;margin-top:8px}.eqs h3{margin-top:18px}
+.duo{display:grid;gap:28px}.nota{margin-top:16px;padding:14px 16px;background:var(--soft);border-radius:10px;max-width:760px}.nota b{display:block}.nota.f{background:var(--sun);color:var(--sunink)}.nota small{font-size:14px}.fer{margin-top:14px}.fer>b{display:block;font-weight:600}.fer div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fer button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:22px;min-height:44px;padding:6px 15px;font-weight:500}.fer button[aria-pressed=true]{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.fer small{display:block;color:var(--mut);margin-top:6px}.pes.fora{color:var(--mut)}
+.pes{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}.eq div{height:52px}.eq div b{font-size:15px}.eqs{display:grid;gap:8px 28px;margin-top:8px}.eqs h3{margin-top:18px}
 .rel{border:1px solid var(--line);border-radius:14px;padding:20px 16px;background:var(--soft)}
 .nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
 .nums b{display:block;font:700 34px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
@@ -179,6 +180,7 @@ dialog::backdrop{background:#0a1228b0}
 <label for="qx">Trabalho com a loja fechada, em minutos<input type="number" id="qx" inputmode="numeric" min="0" max="120"><small>Tempo por dia para abrir ou fechar o caixa. Use para chegar ao máximo de horas.</small></label>
 <label for="qnomes">Nomes (opcional)<input id="qnomes" autocomplete="off" placeholder="Ex.: Ana, Bruno, Carla"><small>Separe por vírgula. Ficam só neste aparelho.</small></label>
 </div>
+<div class="fer" role="group" aria-label="Quem está de férias"><b>Quem está de férias?</b><div id="qfer"></div><small>Toque no nome. A escala é refeita sem a pessoa. Quando ela voltar, toque de novo.</small></div>
 <div id="eqres" aria-live="polite"></div>
 <p class="nota"><b>Sobre lotéricas</b>As 2 folgas por semana valem desde 16/12/2026. Esta escala usa o limite de 42 horas, que é o do aditivo da convenção no estado de São Paulo. A lotérica tem contrato com a Caixa, e a emenda trata desses contratos no artigo 9º, então confirme o limite de horas com o sindicato ou o contador. <small>Fontes: <a href="https://site.seaacbauru.com.br/seaac-garante-regras-para-o-fim-da-escala-6x1-nas-casas-lotericas-e-demais-empresas-representadas-pelo-sincoesp/">SEAAC Bauru e Região</a> e <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Emenda 141</a>.</small></p>
 <div class="acoes"><button class="bt" id="bcopeq">Copiar escala da equipe</button></div>
@@ -256,7 +258,7 @@ const PRE=[
  ['Lotérica, com sábado',()=>({tipo:'sem',dias:[F(),...Array(4).fill(T('08:00','17:30',60)),T('08:00','12:00',0),F()]})],
  ['12x36',()=>({tipo:'12',ini:hoje(),turno:T('07:00','19:00',60)})],
  ['Antiga 6x1, 44 horas',()=>({tipo:'sem',dias:R(T('08:00','16:20',60),[0,1,2,3,4,5])})]];
-const novo=()=>({v:1,exemplo:true,models:[{from:'2000-01-01',...PRE[0][1]()}],ov:{},cfg:{contrato:0,sal:0,ramo:'out',cat:'geral',coletivo:false,banco:false},eq:{a:'08:00',f:'17:30',sa:'08:00',sf:'12:00',n:3,k:1,i:60,d:-1,m:1,x:0,nomes:''}});
+const novo=()=>({v:1,exemplo:true,models:[{from:'2000-01-01',...PRE[0][1]()}],ov:{},cfg:{contrato:0,sal:0,ramo:'out',cat:'geral',coletivo:false,banco:false},eq:{a:'08:00',f:'17:30',sa:'08:00',sf:'12:00',n:3,k:1,i:60,d:-1,m:1,x:0,nomes:'',fer:[]}});
 let S=novo(),fv=Math.max(1,faseEm(N(hoje()))),mes=hoje()<'2027-01-01'?'2027-01':hoje().slice(0,7),alvo=null;
 const mod=n=>{let r=S.models[0];for(const m of S.models)if(N(m.from)<=n)r=m;return r},atual=()=>S.models[S.models.length-1];
 const padrao=n=>{const m=mod(n);return m.tipo==='12'?{...m.turno,t:((n-N(m.ini))%2+2)%2?'folga':'trab'}:m.dias[WD(n)]};
@@ -389,11 +391,12 @@ const CAT=[["geral", "Geral", "Outra atividade com carteira assinada", "g", "out
 const cat=()=>CAT.find(c=>c.id===S.cfg.cat)||CAT[0];
 function catTela(){const c=cat();$('catnota').className='nota '+(c.t==='f'?'f':'');$('catnota').innerHTML=`<b>${c.t==='f'?'A regra nova não vale para este caso':c.t==='e'?'Este trabalho tem regra própria':'Regra geral'}</b>${c.nota} <small>Fonte: <a href="${c.url}">${c.fonte}</a>.</small>`}
 const QI=['a','f','sa','sf','n','k','i','d','m','x','nomes'],hc2=t=>H(MIN(t));
-function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.trim()).filter(Boolean),nome=p=>nm[p]||'Pessoa '+(p+1),L=FASES[fv];
+function eqCalc(){const q=S.eq,nm=q.nomes.split(',').map(x=>x.trim()).filter(Boolean),nomeT=p=>nm[p]||'Pessoa '+(p+1),tot=Math.min(12,Math.max(1,q.n)),fer=(q.fer||[]).filter(p=>p<tot),at=[...Array(tot).keys()].filter(p=>!fer.includes(p)),r=equipe({...q,n:Math.max(1,at.length)},fv),nome=p=>nomeT(at.length?at[p]:p),L=FASES[fv],todos=!at.length;
  let maxH=0,ext=0,minF=9,desc=null,cob={n:99},maiorD=0,minS=1e9,minO=1e9,dl=480;
  r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:true});maxH=Math.max(maxH,x.total);if(x.maior>x.dl&&x.maior>maiorD){maiorD=x.maior;dl=x.dl}if(ds[5].t==='trab')minS=Math.min(minS,x.total);else minO=Math.min(minO,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
   for(let d=0;d<5;d++){const c=pes.filter(ds=>ds[d].t==='trab').length;if(c<cob.n)cob={n:c,d,w}}});
  const c=[];
+ if(todos)c.push(['bad','Todo mundo está de férias','Desmarque alguém para montar a escala.']);else if(fer.length)c.push(['warn',fer.map(nomeT).join(', ')+' de férias','A escala foi refeita com '+pl(at.length,'pessoa','pessoas')+'. Confira se a loja fica coberta e quem pega mais sábados.']);
  c.push(minF>=2?['ok','Todo mundo com 2 folgas por semana','']:['bad','Tem gente com menos de 2 folgas','']);
  c.push(maxH<=L.lim*60&&!ext?['ok','Ninguém passa de '+H(L.lim*60)+' por semana','A semana mais cheia tem '+H(maxH)+'.']:['bad','Tem semana acima do limite','A mais cheia tem '+H(maxH)+'. Diminua o horário ou aumente o almoço.']);
  c.push(cob.n>=q.m?['ok','Sempre '+pl(cob.n,'pessoa','pessoas')+' ou mais de segunda a sexta','']:['bad','Falta gente na '+DL[cob.d].toLowerCase()+(r.W>1?' da semana '+(cob.w+1):''),cob.n?'Ficam só '+pl(cob.n,'pessoa','pessoas')+'. O mínimo que você pediu é '+q.m+'.':'Ninguém está escalado. Precisa de mais uma pessoa, de alguém da família no balcão ou de outro dia de folga.']);
@@ -407,13 +410,15 @@ function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.tri
  if(r.modo==='escalonado')c.push(['warn','Entradas e saídas em horários diferentes','A loja fica aberta mais tempo que um turno. Confira se sempre tem alguém para abrir e para fechar.']);
  c.push(['warn','Confira a convenção coletiva da sua cidade','Ela pode ter regra própria para sábado, intervalo e piso.']);
  c.sort((p,q)=>'bad warn ok'.indexOf(p[0])-'bad warn ok'.indexOf(q[0]));
- return{r,c,nome,L}}
-function eqTela(){const{r,c,nome,L}=eqCalc();
- $('eqres').innerHTML=`<p class="dica">Conta feita pelo limite de ${H(L.lim*60)} por semana. ${S.exemplo&&!S.eqm?'Os números da loja são um exemplo: troque pelos seus.':''}</p>`+lista(c)+'<div class="eqs">'+r.sem.map((pes,w)=>`<div><h3>${r.W>1?'Semana '+(w+1):'Toda semana'}</h3>`+pes.map((ds,p)=>`<div class="pes"><span>${esc_(nome(p))}</span><span>${H(ds.reduce((a,d)=>a+dur(d),0))}, almoço ${H(ds.find(d=>d.t==='trab').i)}</span></div><div class="cal eq">${w+p?'':DS.map(d=>`<span>${d}</span>`).join('')}${ds.map(d=>d.t==='trab'?`<div class="trab"><b>${hc2(d.e)}</b>${hc2(d.s)}</div>`:'<div class="folga"><b>folga</b></div>').join('')}</div>`).join('')+'</div>').join('')+'</div>'}
+ return{r,c,nome,L,fer,nomeT,tot}}
+function eqTela(){const{r,c,nome,L,fer,nomeT,tot}=eqCalc();
+ $('qfer').innerHTML=[...Array(tot).keys()].map(p=>`<button data-f="${p}" aria-pressed="${fer.includes(p)}">${esc_(nomeT(p))}</button>`).join('');
+ $('eqres').innerHTML=`<p class="dica">Conta feita pelo limite de ${H(L.lim*60)} por semana. ${S.exemplo&&!S.eqm?'Os números da loja são um exemplo: troque pelos seus.':''}</p>`+lista(c)+'<div class="eqs">'+r.sem.map((pes,w)=>`<div><h3>${r.W>1?'Semana '+(w+1):'Toda semana'}</h3>`+pes.map((ds,p)=>`<div class="pes"><span>${esc_(nome(p))}</span><span>${H(ds.reduce((a,d)=>a+dur(d),0))}, almoço ${H(ds.find(d=>d.t==='trab').i)}</span></div><div class="cal eq">${w+p?'':DS.map(d=>`<span>${d}</span>`).join('')}${ds.map(d=>d.t==='trab'?`<div class="trab"><b>${hc2(d.e)}</b>${hc2(d.s)}</div>`:'<div class="folga"><b>folga</b></div>').join('')}</div>`).join('')+fer.map(p=>`<div class="pes fora"><span>${esc_(nomeT(p))}</span><span>férias</span></div>`).join('')+'</div>').join('')+'</div>'}
 const esc_=t=>t.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
-function eqTexto(){const{r,c,nome,L}=eqCalc(),q=['ESCALA DA EQUIPE (limite de '+H(L.lim*60)+' por semana)',''];r.sem.forEach((pes,w)=>{q.push(r.W>1?'Semana '+(w+1):'Toda semana');pes.forEach((ds,p)=>{q.push(nome(p)+' ('+H(ds.reduce((a,d)=>a+dur(d),0))+')');ds.forEach((d,k)=>q.push('  '+DS[k]+': '+(d.t==='trab'?d.e+' às '+d.s+(d.i?', almoço '+H(d.i):''):'folga')))});q.push('')});c.filter(x=>x[0]!=='ok').forEach(x=>q.push('Conferir: '+x[1]));q.push('Feito na Calculadora de Escala. É uma sugestão, confira com o contador.');return q.join('\n')}
+function eqTexto(){const{r,c,nome,L,fer,nomeT}=eqCalc(),q=['ESCALA DA EQUIPE (limite de '+H(L.lim*60)+' por semana)',''];r.sem.forEach((pes,w)=>{q.push(r.W>1?'Semana '+(w+1):'Toda semana');pes.forEach((ds,p)=>{q.push(nome(p)+' ('+H(ds.reduce((a,d)=>a+dur(d),0))+')');ds.forEach((d,k)=>q.push('  '+DS[k]+': '+(d.t==='trab'?d.e+' às '+d.s+(d.i?', almoço '+H(d.i):''):'folga')))});q.push('')});c.filter(x=>x[0]!=='ok').forEach(x=>q.push('Conferir: '+x[1]));if(fer.length)q.push('De férias: '+fer.map(nomeT).join(', '));q.push('Feito na Calculadora de Escala. É uma sugestão, confira com o contador.');return q.join('\n')}
 for(const i of QI)$('q'+i).addEventListener('input',()=>{const v=$('q'+i).value;if(i==='nomes')S.eq.nomes=v;else if(/^(a|f|sa|sf)$/.test(i)){if(!v)return;S.eq[i]=v}else{if(v==='')return;S.eq[i]=Math.round(+v)}
  if(MIN(S.eq.f)<=MIN(S.eq.a)||MIN(S.eq.sf)<=MIN(S.eq.sa))return;S.eq.n=Math.min(12,Math.max(1,S.eq.n));S.eq.i=Math.min(120,Math.max(0,S.eq.i));S.eq.x=Math.min(120,Math.max(0,S.eq.x||0));S.eqm=1;salvar()});
+$('qfer').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=+b.dataset.f,f=S.eq.fer||[];S.eq.fer=f.includes(p)?f.filter(x=>x!==p):[...f,p];S.eqm=1;salvar()};
 $('bcopeq').onclick=async()=>{try{await navigator.clipboard.writeText(eqTexto());toast('Escala copiada. Agora é só colar.')}catch{toast('O navegador não deixou copiar.')}};
 function campos(){for(const i of QI)$('q'+i).value=S.eq[i];const c=S.cfg;$('sal').value=c.sal?c.sal.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';$('contrato').value=c.contrato?String(c.contrato).replace('.',','):'';$('ramo').value=cat().id;catTela();$('coletivo').checked=c.coletivo;$('banco').checked=c.banco}
 function tudo(){semana();mesTela();eqTela()}
