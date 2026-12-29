@@ -97,6 +97,15 @@
         "restam": 0,
         "valor": "R$ 28,33",
         "app": "R$ 28,47"
+      },
+      {
+        "id": "virada-15",
+        "nome": "15 dezenas",
+        "formato": "1 jogo de 15 dezenas",
+        "cotas": 50,
+        "restam": 50,
+        "valor": "R$ 810,00",
+        "balcao": true
       }
     ]
   },

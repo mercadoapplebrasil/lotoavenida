@@ -133,6 +133,12 @@ a:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 @media(max-width:520px){.vi{grid-template-columns:1fr}.vp{text-align:left}}
 .bol>div:first-child{grid-column:1/-1;max-width:780px}
 .bol>.btns{grid-column:1/-1}
+.vtp{background:#0E7A3E;color:#fff;border-radius:20px;padding:24px 18px;display:grid;gap:10px}
+.vtp h2{margin:0;color:#fff}.vtp-e{margin:0;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#E4FAEC}
+.vtp-l{display:grid;gap:10px;margin:6px 0}
+@media(min-width:760px){.vtp{padding:32px 28px}.vtp-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vtp .vd b{color:#14213D;font-weight:800}html[data-tema="escuro"] .vtp .vd{color:#C9D2E6}html[data-tema="escuro"] .vtp .vd b{color:#fff}
+.vtp .btn{justify-self:start}
 .ltc{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:center;background:#121212;color:#fff;border-radius:20px;padding:28px 24px;text-decoration:none;border-top:8px solid #C8102E;position:relative;overflow:hidden}
 .ltc:hover{box-shadow:0 0 0 3px #C8102E}.ltc:focus-visible{outline:3px solid #EE7B3D;outline-offset:3px}
 .ltc h2{margin:0 0 10px;color:#fff}.ltc p{margin:0 0 16px;color:#E9E4DC}
@@ -328,6 +334,34 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
 </div></div>
 </div>
 
+<!--virada no topo (29/12/2026, pedido do Vila): bolões abertos da Mega da Virada, lidos do dados.json; some sozinho às 9h de 1º/01-->
+<section class="w" id="vtopo" hidden>
+  <div class="vtp">
+    <p class="vtp-e">Mega da Virada · sorteio em 1º/01, às 11h</p>
+    <h2>Bolões da Virada: R$ 1 bilhão</h2>
+    <div class="vtp-l" id="vtopoL"></div>
+    <a class="btn p" href="/boloes/#virada">Garantir minha cota</a>
+  </div>
+</section>
+<script>
+(function(){ var sec=document.getElementById("vtopo"), L=document.getElementById("vtopoL"), FIM=Date.UTC(2027,0,1,12); /* 9h de Brasília */
+  if(!sec||!window.fetch||Date.now()>=FIM) return;
+  function num(v){ return parseFloat(String(v).replace(/[^\d,]/g,"").replace(",","."))||0; }
+  function sp(c,t){ var e=document.createElement("span"); e.className=c; e.textContent=t; return e; }
+  fetch("/dados.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(D){
+    var V=D.virada, ab=((V&&V.boloes)||[]).filter(function(b){ return b.restam>0; }).sort(function(a,b){ return num(b.valor)-num(a.valor); });
+    if(!ab.length) return;
+    if(V.premio) sec.querySelector("h2").textContent="Bolões da Virada: "+V.premio;
+    ab.forEach(function(b){ var a=document.createElement("a"); a.className="vi"; a.href="/boloes/#b-"+b.id; a.style.setProperty("--c","#0E7A3E");
+      a.appendChild(sp("vn",String(b.nome||"").replace("Bolão ",""))); a.appendChild(sp("vp",String(b.valor).replace("R$ ","R$\u00a0")+" a cota"));
+      var d=sp("vd",b.formato+" · "+b.cotas+" cotas"); if(b.balcao){ d.appendChild(document.createTextNode(" · ")); var k=document.createElement("b"); k.textContent="só na lotérica"; d.appendChild(k); }
+      a.appendChild(d); L.appendChild(a); });
+    sec.hidden=false;
+  }).catch(function(){});
+})();
+</script>
+<!--/virada no topo-->
+
 <section class="w" id="loteca">
   <a class="ltc" href="https://bolaoloteca.com.br/" rel="noopener">
     <div class="ltc-t"><p class="ltc-e">Loteca · Bolão da semana</p><h2>Você gosta de futebol? A Loteca é a sua loteria.</h2>
@@ -368,6 +402,15 @@ html[data-tema="escuro"] #tma{background:rgba(23,32,58,.9);color:#E8ECF5}
     </svg></div>
   </a>
 </section>
+<script>
+/* Loteca em pausa para a Mega da Virada (29/12/2026, pedido do Vila). Fonte do retorno: calendario/loteca.json (concurso 1292, limite 09/01/2027 15h). Volta ao texto normal sozinho depois do sorteio de 1º/01. */
+(function(){ if(Date.now()>=Date.UTC(2027,0,1,14)) return; var s=document.getElementById("loteca"); if(!s) return;
+  function t(q,x){ var e=s.querySelector(q); if(e) e.textContent=x; }
+  t(".ltc-e","Loteca · em pausa"); t("h2","A Loteca faz uma pausa para a Mega da Virada.");
+  t(".ltc-t>p:not(.ltc-e)","É semana de evento especial: até o sorteio de 1º/01, a vez é da Mega da Virada. O nosso bolão da Loteca volta no concurso 1292, com apostas até sábado, 9/01, às 15h.");
+  t(".ltc-btn","Ver o Bolão Loteca"); t(".ltc-bal","Volto em janeiro!");
+})();
+</script>
 <!--calendario (29/12/2026, pedido do Vila): assina o loterias.ics (todas as loterias, com a Loteca), gerado por calendario/gera.py-->
 <style>
 #calendario .cal{background:#fff;color:#14213D;border:1px solid #C9D6F2;border-top:8px solid #C8102E;border-radius:20px;padding:24px}
