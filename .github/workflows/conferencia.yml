@@ -1,0 +1,33 @@
+# Conferência semanal dos sites do Vila: abre todas as páginas num Chrome de verdade, na largura do iPhone 11,
+# e procura link quebrado, arquivo ou imagem que falta, erro de JavaScript e página que rola para o lado.
+# Só lê. Não conta como visita. Sem Claude no meio, não gasta o limite de uso.
+# Erro num dos nossos sites: a execução falha e o GitHub manda e-mail para o dono do repositório.
+# Link quebrado para site de fora (notícia que saiu do ar) só aparece no resumo, como atenção.
+name: Conferência dos sites
+on:
+  schedule:
+    - cron: "7 10 * * 0"   # domingo, 7h07 de Brasília (o GitHub costuma atrasar)
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "Só um site (nome do repositório). Vazio confere todos."
+        required: false
+permissions:
+  contents: read
+jobs:
+  conferencia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: prepara
+        run: npm install --prefix .github/conferencia --no-save --no-package-lock --ignore-scripts playwright@1
+      - name: confere os sites
+        env:
+          SITE: ${{ inputs.site }}
+        run: |
+          if [ -n "$SITE" ]; then node .github/conferencia/conferir.mjs --site "$SITE"
+          else node .github/conferencia/conferir.mjs; fi
