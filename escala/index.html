@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-base="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de Escala</title>
+<meta name="claude:search" content="Calculadora e diário de jornada para o trabalhador brasileiro depois do fim da escala 6x1. A pessoa informa entrada, saída, intervalo e folgas da semana, vê se cabe no limite de 42 ou 40 horas, corrige os dias do mês num calendário e copia um relatório. Visual azul de uniforme com folgas em amarelo. Também: cartão de ponto pessoal, simulador 5x2, folha de horas.">
+<meta name="description" content="Informe seus horários e veja se a sua escala cabe na regra nova: 42 horas, duas folgas por semana e relatório do mês.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://lotoavenida.com.br/escala/">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c3f94">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lotoavenida.com.br/escala/"><meta property="og:title" content="Calculadora de Escala: a sua cabe na regra nova?"><meta property="og:description" content="Coloque seus horários e veja folgas, limite de horas e hora extra. Grátis e sem cadastro."><meta property="og:image" content="https://lotoavenida.com.br/escala/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14203d;--mut:#55607a;--line:#cfd6e4;--band:#1c3f94;--bandink:#fff;--work:#1c3f94;--workink:#fff;--sun:#ffd23f;--sunink:#3a2c00;--track:#eceff6;--soft:#f3f5fa;--hot:#c93a0a;--ok:#1c3f94;--warn:#7d5a00}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1730;--ink:#eef2fb;--mut:#aab6d3;--line:#33426b;--band:#16306f;--work:#7ea2ff;--workink:#0b1533;--track:#1d2a4d;--soft:#162242;--hot:#ff9068;--ok:#9db8ff;--warn:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:21px}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 5px #14203d}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+header{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandink)}
+header .w{display:flex;align-items:center;gap:8px;height:58px}
+header a{display:flex;align-items:center;gap:9px;text-decoration:none;font:700 21px/1 "Barlow Semi Condensed",sans-serif;margin-right:auto;white-space:nowrap}
+#hora{font-size:14px;white-space:nowrap}
+.ico{width:44px;height:44px;border:0;background:none;color:inherit;display:grid;place-items:center;border-radius:8px}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#menu{position:absolute;right:max(8px,calc(50% - 580px));top:58px;width:min(290px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:0 0 12px 12px;box-shadow:0 12px 30px #0004;padding:8px}
+#menu a,#menu button{display:block;width:100%;text-align:left;padding:11px 12px;border:0;background:none;font:500 17px/1.3 Barlow,sans-serif;text-decoration:none;border-radius:8px;white-space:normal}
+#menu :is(a,button):hover{background:var(--soft)}
+.top{background:var(--band);color:var(--bandink);padding-block:24px 96px}
+.top p{margin-top:10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips button{border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:22px;min-height:44px;padding:6px 15px;font-weight:500}
+.chips button[aria-pressed=true]{background:#fff;color:#14203d;border-color:#fff}
+.board{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-top:-72px;display:grid;overflow:hidden}
+.board>div{padding:18px 16px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{flex:1;position:relative;display:grid;place-items:center;text-align:center;min-height:46px;padding:4px 8px;font-weight:500;line-height:1.2;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg label:has(:checked){background:var(--work);color:var(--workink)}
+.seg label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:-4px}
+.eixo,.dia{display:grid;grid-template-columns:42px 1fr 58px;gap:8px;align-items:center}
+.eixo{font-size:13px;color:var(--mut);margin-top:16px}.eixo div{display:flex;justify-content:space-between}
+.dia{width:100%;border:0;border-top:1px solid var(--line);background:none;padding:0;height:50px;text-align:left}
+.dia:hover{background:var(--soft)}
+.dia b{font-weight:600}.dia>:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.faixa{position:relative;height:32px;background:linear-gradient(90deg,transparent calc(25% - .5px),var(--line) 25%,transparent calc(25% + .5px)),linear-gradient(90deg,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px)),linear-gradient(90deg,transparent calc(75% - .5px),var(--line) 75%,transparent calc(75% + .5px)),var(--track);border-radius:5px;overflow:hidden}
+.faixa i{position:absolute;inset-block:0;background:var(--work);color:var(--workink);font-style:normal;font-size:13px;font-weight:600;display:grid;place-items:center;white-space:nowrap;overflow:hidden;border-radius:5px}
+.faixa.folga{background:var(--sun);color:var(--sunink);display:grid;place-items:center;font-size:15px;font-weight:600}
+.faixa.folga i{background:var(--work)}
+.dica{font-size:15px;color:var(--mut);margin-top:10px}
+.res{background:var(--soft)}
+.big{font-size:56px;font-variant-numeric:tabular-nums}
+.big small{font-size:21px;font-weight:600}
+.medida{height:16px;background:var(--track);border-radius:8px;overflow:hidden;margin:10px 0 4px;position:relative;border:1px solid var(--line)}
+.medida i{position:absolute;inset-block:0;left:0;background:var(--work)}.medida i+i{background:var(--hot)}
+.ck{list-style:none;padding:0;margin:14px 0 0}
+.ck li{display:grid;grid-template-columns:26px 1fr;gap:9px;padding:10px 0;border-top:1px solid var(--line);line-height:1.38}
+.ck b{display:block;font-weight:600}.ck span{font-size:16px;color:var(--mut)}
+.ck svg{width:24px;height:24px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke:var(--ok)}
+.ck .bad svg{stroke:var(--hot)}.ck .bad b{color:var(--hot)}.ck .warn svg{stroke:var(--warn)}
+section{padding-block:clamp(36px,6vw,64px) 0}
+.f{display:grid;gap:14px;margin-top:16px}
+.f label:not(.cx),.campo{display:grid;gap:4px;font-weight:500;align-content:start}
+.f small{font-size:14px;color:var(--mut);font-weight:400;line-height:1.35}
+input:not([type=radio],[type=checkbox]),select{height:48px;width:100%;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:0 11px;font-size:17px;-webkit-appearance:none;appearance:none}
+.cx{display:grid;grid-template-columns:28px 1fr;gap:9px;padding:9px 0;cursor:pointer;line-height:1.35}
+.cx input{width:24px;height:24px;margin:0;accent-color:var(--work)}
+.bt{border:0;border-radius:10px;background:var(--work);color:var(--workink);min-height:48px;padding:8px 20px;font-weight:600}
+.bt.s{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mesnav{display:flex;align-items:center;justify-content:space-between;margin-top:16px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.cal span{text-align:center;font-size:14px;color:var(--mut)}
+.cal :is(button,div){border:0;border-radius:7px;background:var(--work);color:var(--workink);height:58px;padding:5px 2px;display:grid;align-content:space-between;justify-items:center;line-height:1;font-size:13px;font-weight:600;position:relative}
+.cal :is(button,div) b{font-size:17px;font-weight:600}
+.cal .folga{background:var(--sun);color:var(--sunink)}.cal .aus{background:var(--track);color:var(--ink)}
+.cal .hoje{outline:3px solid var(--hot);outline-offset:-1px}
+.cal .an::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:currentColor}
+.duo{display:grid;gap:28px}.pes{display:flex;justify-content:space-between;margin-top:12px;font-weight:600}.eq div{height:52px}.eq div b{font-size:15px}.eqs{display:grid;gap:8px 28px;margin-top:8px}.eqs h3{margin-top:18px}
+.rel{border:1px solid var(--line);border-radius:14px;padding:20px 16px;background:var(--soft)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.nums b{display:block;font:700 34px/1 "Barlow Semi Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.nums span{font-size:15px;color:var(--mut)}
+.sem{display:grid;grid-template-columns:92px 1fr 62px;gap:8px;align-items:center;font-size:15px;padding:4px 0;font-variant-numeric:tabular-nums}
+.sem .medida{margin:0}.sem>:last-child{text-align:right;font-weight:600}
+.linha{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:4px}
+.linha li{padding:18px 16px;background:var(--track)}
+.linha li.now{background:var(--sun);color:var(--sunink)}
+.linha .num{font-size:40px;display:block}.linha small{font-size:16px;display:block}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:14px 34px 14px 0;font-weight:600;cursor:pointer;list-style:none;position:relative;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:8px;font-size:26px;font-weight:500}details[open] summary::after{content:"–"}
+details>:not(summary){padding-bottom:16px;margin:0}
+footer{background:var(--band);color:#fff;margin-top:56px;padding-block:32px;font-size:15px}
+footer p+p{margin-top:10px}
+dialog{border:0;border-radius:16px;padding:20px;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink);max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#0a1228b0}
+.tres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:9;width:max-content;max-width:calc(100vw - 32px)}
+[hidden]{display:none!important}
+@media(min-width:760px){.eqs{grid-template-columns:1fr 1fr}.board{grid-template-columns:1.35fr 1fr}.board>div{padding:24px}.duo{grid-template-columns:1fr 1fr;align-items:start}.f{grid-template-columns:repeat(3,1fr)}.linha{grid-template-columns:repeat(3,1fr)}.rel{padding:24px}}
+@media(max-width:400px){header a{font-size:19px;gap:7px}#hora{font-size:13px}}@media(max-width:369px){#hora{display:none}}
+@media print{header,.top,#semana,#acordo,#equipe,#regra,#duvidas,footer,.acoes,.mesnav button,.dica{display:none!important}.duo{display:block}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a href="#inicio"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff"/><g fill="#1c3f94"><rect x="4" y="8" width="3" height="14"/><rect x="8" y="8" width="3" height="14"/><rect x="12" y="8" width="3" height="14"/><rect x="16" y="8" width="3" height="14"/></g><rect x="20" y="8" width="6" height="14" fill="#ffb800"/></svg>Calculadora de Escala</a>
+<span id="hora"></span>
+<button class="ico" id="bmenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<nav id="menu" hidden><a href="#semana">Minha semana</a><a href="#mes">Meu mês e relatório</a><a href="#equipe">Escala da equipe (lotérica)</a><a href="#regra">Datas da regra nova</a><a href="#duvidas">Perguntas e respostas</a><a href="#sobre">Fontes e privacidade</a><button id="bshare" hidden>Compartilhar</button><button id="bupd">Atualizar a página</button><button id="btema">Usar modo escuro</button></nav>
+</div></header>
+<main>
+<div class="top" id="inicio"><div class="w">
+<h1>Sua escala cabe na regra nova?</h1>
+<p>Coloque seus horários. A conta sai na hora, com folgas, limite de horas e hora extra.</p>
+<div class="chips" id="presets" role="group" aria-label="Modelos de escala"></div>
+</div></div>
+<div class="w" id="semana"><div class="board">
+<div>
+<div class="seg" role="radiogroup" aria-label="Regra usada na conta"><label><input type="radio" name="fase" id="fase1" value="1"><span>Agora: 42 horas</span></label><label><input type="radio" name="fase" id="fase2" value="2"><span>Dez/27: 40 horas</span></label></div>
+<div class="eixo"><span></span><div><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div><span></span></div>
+<div id="dias"></div>
+<p class="dica" id="dicadias"></p>
+</div>
+<div class="res" id="res" aria-live="polite"></div>
+</div></div>
+
+<section id="acordo"><div class="w">
+<h2>Ajuste para o seu caso</h2>
+<div class="f">
+<label for="sal">Salário bruto por mês (opcional)<input id="sal" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2.200,00"><small>Serve para calcular o valor da sua hora. Fica só no seu aparelho.</small></label>
+<label for="contrato">Horas por semana no contrato<input id="contrato" inputmode="decimal" autocomplete="off" placeholder="Limite da lei"><small>Preencha só se o seu contrato for menor que o limite, como 30 ou 36 horas.</small></label>
+<label for="ramo">Onde você trabalha<select id="ramo"><option value="out">Outras atividades</option><option value="com">Comércio</option></select><small>Muda a regra da folga no domingo.</small></label>
+</div>
+<div class="f" style="margin-top:8px">
+<label class="cx"><input type="checkbox" id="coletivo"><span>Convenção ou acordo coletivo permite juntar folgas <small>Negociado pelo sindicato.</small></span></label>
+<label class="cx"><input type="checkbox" id="banco"><span>Tenho banco de horas ou compensação <small>Um dia mais longo compensa outro mais curto.</small></span></label>
+</div>
+</div></section>
+
+<section id="mes"><div class="w">
+<h2>Seu mês, dia por dia</h2>
+<p style="margin-top:8px">O mês já vem preenchido com a sua semana. Toque num dia para anotar o que aconteceu de verdade.</p>
+<div class="duo">
+<div>
+<div class="mesnav"><button class="ico" id="mant" aria-label="Mês anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><h3 id="mesnome"></h3><button class="ico" id="mprox" aria-label="Próximo mês"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+<div class="cal" id="cal"></div>
+<p class="dica">Azul é trabalho, amarelo é folga, cinza é ausência. A bolinha marca os dias que você anotou.</p>
+</div>
+<div class="rel"><div id="rel"></div>
+<div class="acoes"><button class="bt" id="bcopia">Copiar relatório</button><button class="bt s" id="bpdf" hidden>Salvar em PDF</button><button class="bt s" id="bapaga">Apagar meus dados</button></div></div>
+</div>
+</div></section>
+
+<section id="equipe"><div class="w">
+<h2>Escala da equipe para lotérica</h2>
+<p style="margin-top:8px">Para o dono ou gerente. Informe o horário da loja e veja um rodízio em que todo mundo tem 2 folgas por semana.</p>
+<div class="f">
+<label for="qa">Abre, de segunda a sexta<input type="time" id="qa"></label>
+<label for="qf">Fecha, de segunda a sexta<input type="time" id="qf"></label>
+<label for="qn">Funcionários<input type="number" id="qn" inputmode="numeric" min="1" max="12"></label>
+<label for="qsa">Abre no sábado<input type="time" id="qsa"></label>
+<label for="qsf">Fecha no sábado<input type="time" id="qsf"></label>
+<label for="qk">Pessoas no sábado<input type="number" id="qk" inputmode="numeric" min="0" max="12"><small>Coloque 0 se a loja não abre no sábado.</small></label>
+<label for="qi">Almoço, em minutos<input type="number" id="qi" inputmode="numeric" min="0" max="120"></label>
+<label for="qd">Folga de quem trabalha no sábado<select id="qd"><option value="-1">Rodízio, cada semana um dia</option><option value="0">Sempre na segunda</option><option value="1">Sempre na terça</option><option value="2">Sempre na quarta</option><option value="3">Sempre na quinta</option><option value="4">Sempre na sexta</option></select></label>
+<label for="qm">Mínimo de pessoas por dia<input type="number" id="qm" inputmode="numeric" min="1" max="12"></label>
+<label for="qnomes">Nomes (opcional)<input id="qnomes" autocomplete="off" placeholder="Ex.: Ana, Bruno, Carla"><small>Separe por vírgula. Ficam só neste aparelho.</small></label>
+</div>
+<div id="eqres" aria-live="polite"></div>
+<div class="acoes"><button class="bt" id="bcopeq">Copiar escala da equipe</button></div>
+</div></section>
+
+<section id="regra"><div class="w">
+<h2>O que já mudou e o que falta mudar</h2>
+<ol class="linha" id="linha"></ol>
+<p style="margin-top:16px">O salário não pode diminuir em nenhuma das fases. Fonte: <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Emenda Constitucional 141/2026</a>.</p>
+</div></section>
+
+<section id="duvidas"><div class="w"><h2 style="margin-bottom:18px">Perguntas e respostas</h2><div id="faq"></div></div></section>
+</main>
+<footer id="sobre"><div class="w">
+<p><b>Fontes oficiais:</b> <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm">Emenda 141/2026</a>, <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13173.htm">Decreto 13.173/2026</a>, <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026.pdf">Portaria MTE 2.041/2026</a>, <a href="https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2">perguntas do Ministério do Trabalho</a> e <a href="https://www.planalto.gov.br/ccivil_03/decreto-lei/del5452.htm">CLT</a>. Conferidas em 29/12/2026.</p>
+<p><b>Privacidade:</b> não tem cadastro. Horários e salário ficam guardados só neste aparelho e somem se você limpar o navegador.</p>
+<p>Este site é independente, não é do governo. A conta é uma estimativa e não substitui o sindicato, o contador ou um advogado. Textos escritos com ajuda de inteligência artificial.</p>
+<p><a href="privacidade/index.html">Privacidade</a> · Site feito pela JC Mídia</p>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt"><form id="fd" method="dialog">
+<h3 id="dt"></h3>
+<div class="seg" id="tipos" style="margin-top:14px"><label><input type="radio" name="tipo" id="t1" value="trab"><span>Trabalho</span></label><label><input type="radio" name="tipo" id="t2" value="folga"><span>Folga</span></label><label id="laus"><input type="radio" name="tipo" id="t3" value="aus"><span>Ausência</span></label></div>
+<p class="dica" id="ausinfo">Use ausência para feriado, férias, atestado ou falta.</p>
+<div id="horas"><div class="tres" style="margin-top:14px"><label class="campo" for="he">Entrada<input type="time" id="he" required></label><label class="campo" for="hs">Saída<input type="time" id="hs" required></label></div>
+<label class="campo" for="hi" style="margin-top:12px">Intervalo, em minutos<input type="number" id="hi" inputmode="numeric" min="0" max="300" required></label>
+<p class="dica" id="dsoma"></p>
+<label class="cx" id="ltodos"><input type="checkbox" id="todos"><span>Usar este horário em todos os dias de trabalho</span></label></div>
+<label class="campo" id="lini" for="ini12" style="margin-top:12px">Um dia em que você trabalha<input type="date" id="ini12"></label>
+<div class="acoes"><button class="bt" value="ok">Salvar</button><button class="bt s" type="button" id="dvolta">Voltar ao padrão</button><button class="bt s" type="button" id="dfecha">Cancelar</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script id="calc">
+/* Contas da jornada, sem depender da tela */
+const DS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],DL=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const N=iso=>{const[a,m,d]=iso.split('-').map(Number);return Date.UTC(a,m-1,d)/864e5},ISO=n=>new Date(n*864e5).toISOString().slice(0,10),WD=n=>(n+3)%7;
+const MIN=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
+const H=m=>{const a=Math.abs(Math.round(m));return Math.floor(a/60)+'h'+(a%60?String(a%60).padStart(2,'0'):'')};
+const bruto=d=>(MIN(d.s)-MIN(d.e)+1440)%1440,dur=d=>d.t==='trab'?Math.max(0,bruto(d)-d.i):0;
+const FASES=[{lim:44,folgas:1,div:220},{lim:42,folgas:2,div:210},{lim:40,folgas:2,div:200}];
+const faseEm=n=>n>=N('2027-12-16')?2:n>=N('2026-12-16')?1:0;
+function limites(f,cfg){const c=cfg.contrato,menor=c>0&&c<FASES[f].lim;return{...FASES[f],lim:menor?c:FASES[f].lim,div:menor?c*5:FASES[f].div,menor}}
+function extras(ds,f,cfg){const L=limites(f,cfg),lim=L.lim*60,mins=ds.map(dur),total=mins.reduce((a,b)=>a+b,0),nt=ds.filter(d=>d.t==='trab').length;
+ const dl=f===1&&nt<=5?504:480;
+ const extra=cfg.banco?Math.max(0,total-lim):mins.reduce((a,m)=>a+Math.max(0,m-dl),0)+Math.max(0,mins.reduce((a,m)=>a+Math.min(m,dl),0)-lim);
+ return{L,total,nt,dl,extra,maior:Math.max(...mins),folgas:ds.filter(d=>d.t==='folga').length,aus:ds.filter(d=>d.t==='aus').length}}
+/* menor sobra de descanso entre dois turnos; ciclo=true liga domingo com segunda */
+function descanso(ds,ciclo){const t=[];const a=ciclo?ds.concat(ds):ds;let pior=null;a.forEach((d,k)=>{if(d.t==='trab')t.push(k)});
+ for(let j=1;j<t.length;j++){const p=a[t[j-1]],q=a[t[j]],dif=t[j]-t[j-1],gap=dif*1440+MIN(q.e)-(MIN(p.e)+bruto(p));let fg=0;for(let k=t[j-1]+1;k<t[j];k++)if(a[k].t==='folga')fg++;
+  const falta=660+fg*1440-gap;if(falta>0&&(!pior||falta>pior.falta))pior={falta,gap,fg}}return pior}
+const noturno=d=>{if(d.t!=='trab')return false;const a=MIN(d.e),b=a+bruto(d);return a<300||b>1320};
+function intervaloRuim(d,col){const m=dur(d);return d.t==='trab'&&((m>360&&d.i<(col?30:60))||(m>240&&m<=360&&d.i<15))}
+function seguidos(ds){let r=0,m=0;for(const d of ds){r=d.t==='trab'?r+1:0;m=Math.max(m,r)}return m}
+const HM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+/* rodízio da equipe: quem trabalha no sábado folga num dia útil e no domingo */
+function equipe(q,f){const cap=f===2?480:504,a=MIN(q.a),b=MIN(q.f),span=b-a,n=Math.max(1,q.n),k=Math.min(Math.max(0,q.k),n),folga={t:'folga',e:q.a,s:q.f,i:q.i};let modo='';
+ const turno=(c,p)=>{if(span-q.i<=c)return{t:'trab',e:q.a,s:q.f,i:q.i};if(span-c<=120){modo='almoco';return{t:'trab',e:q.a,s:q.f,i:span-c}}modo='escalonado';return p%2?{t:'trab',e:HM(b-c-q.i),s:q.f,i:q.i}:{t:'trab',e:q.a,s:HM(a+c+q.i),i:q.i}};
+ const ss=MIN(q.sf)-MIN(q.sa),si=ss>360?Math.max(60,q.i):ss>240?15:0,sab={t:'trab',e:q.sa,s:q.sf,i:si};
+ const g=(x,y)=>y?g(y,x%y):x,W=k?n/g(n,k):1,sem=[];
+ for(let w=0;w<W;w++){const pes=[];for(let p=0;p<n;p++){const j=((p-w*k)%n+n)%n;
+  if(k&&j<k){const off=q.d<0?(w+j)%5:q.d;pes.push([0,1,2,3,4].map(d=>d===off?folga:turno(480,p)).concat([sab,folga]))}
+  else pes.push([0,1,2,3,4].map(()=>turno(cap,p)).concat([folga,folga]))}sem.push(pes)}
+ return{sem,W,k,n,modo,almoco:Math.max(...sem.flat(2).filter(d=>d.t==='trab').map(d=>d.i))}}
+const folgasMes=dias=>Math.ceil(dias*2/7);
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),K='nova-escala-v1',hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+const T=(e,s,i)=>({t:'trab',e,s,i}),F=()=>({t:'folga',e:'08:00',s:'17:24',i:60});
+const R=(d,on)=>DS.map((_,k)=>on.includes(k)?{...d}:{...d,t:'folga'});
+const PRE=[
+ ['5x2, 8h24 por dia',()=>({tipo:'sem',dias:R(T('08:00','17:24',60),[0,1,2,3,4])})],
+ ['Comércio com sábado',()=>({tipo:'sem',dias:R(T('09:36','19:00',60),[0,1,3,4,5])})],
+ ['Lotérica, com sábado',()=>({tipo:'sem',dias:[F(),...Array(4).fill(T('08:00','17:30',90)),T('08:00','12:00',0),F()]})],
+ ['12x36',()=>({tipo:'12',ini:hoje(),turno:T('07:00','19:00',60)})],
+ ['Antiga 6x1, 44 horas',()=>({tipo:'sem',dias:R(T('08:00','16:20',60),[0,1,2,3,4,5])})]];
+const novo=()=>({v:1,exemplo:true,models:[{from:'2000-01-01',...PRE[0][1]()}],ov:{},cfg:{contrato:0,sal:0,ramo:'out',coletivo:false,banco:false},eq:{a:'08:00',f:'17:30',sa:'08:00',sf:'12:00',n:3,k:1,i:60,d:-1,m:1,nomes:''}});
+let S=novo(),fv=Math.max(1,faseEm(N(hoje()))),mes=hoje()<'2027-01-01'?'2027-01':hoje().slice(0,7),alvo=null;
+const mod=n=>{let r=S.models[0];for(const m of S.models)if(N(m.from)<=n)r=m;return r},atual=()=>S.models[S.models.length-1];
+const padrao=n=>{const m=mod(n);return m.tipo==='12'?{...m.turno,t:((n-N(m.ini))%2+2)%2?'folga':'trab'}:m.dias[WD(n)]};
+const dia=n=>S.ov[ISO(n)]||padrao(n);
+/* mudança de escala vale desta segunda em diante; semanas passadas ficam como estavam */
+function editar(novo){const seg=N(hoje())-WD(N(hoje())),a=atual();if(S.exemplo||N(a.from)>=seg)S.models[S.models.length-1]={from:a.from,...novo};else S.models.push({from:ISO(seg),...novo});S.exemplo=false;salvar()}
+function salvar(){try{localStorage.setItem(K,JSON.stringify(S))}catch{}tudo()}
+const IC={ok:'<svg viewBox="0 0 24 24" role="img" aria-label="Certo"><path d="m4 13 5 5L20 6"/></svg>',bad:'<svg viewBox="0 0 24 24" role="img" aria-label="Fora da regra"><path d="M6 6l12 12M18 6 6 18"/></svg>',warn:'<svg viewBox="0 0 24 24" role="img" aria-label="Conferir"><path d="M12 4v10M12 19v.5"/></svg>'};
+const lista=c=>'<ul class="ck">'+c.map(([k,b,t])=>`<li class="${k}">${IC[k]}<div><b>${b}</b>${t?`<span>${t}</span>`:''}</div></li>`).join('')+'</ul>';
+const R$=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),pl=(n,a,b)=>n+' '+(n===1?a:b);
+const medida=(t,l)=>{const m=Math.max(t,l,1);return`<div class="medida"><i style="width:${Math.min(t,l)/m*100}%"></i>${t>l?`<i style="left:${l/m*100}%;width:${(t-l)/m*100}%"></i>`:''}</div>`};
+function chDescanso(ds,ciclo){const p=descanso(ds,ciclo);return p?['bad','Pouco descanso entre um turno e outro',p.fg?`Com folga no meio, o descanso precisa somar as 24h de cada folga mais 11h. Faltam ${H(p.falta)}.`:`São ${H(Math.max(0,p.gap))}. O mínimo é 11 horas.`]:['ok','11 horas de descanso entre turnos','']}
+function chInt(ds){const r=ds.filter(d=>intervaloRuim(d,S.cfg.coletivo));return r.length?['bad','Intervalo curto em '+pl(r.length,'dia','dias'),'Acima de 6 horas de trabalho, o mínimo é 1 hora, ou 30 minutos com negociação coletiva. De 4 a 6 horas, são 15 minutos.']:['ok','Intervalo dentro do mínimo','']}
+function valor(L,min){return S.cfg.sal?S.cfg.sal/L.div*1.5*min/60:0}
+const hc=t=>H(MIN(t));
+function semana(){
+ const m=atual();document.querySelectorAll('[name=fase]').forEach(r=>r.checked=+r.value===fv);
+ $('dicadias').textContent=(S.exemplo?'Este é um exemplo. ':'')+(m.tipo==='12'?'Toque para mudar o turno 12x36.':'Toque num dia para mudar o horário ou marcar folga.');
+ const base=N(hoje())-WD(N(hoje())),ds=m.tipo==='12'?DS.map((_,k)=>({...m.turno,t:((base+k-N(m.ini))%2+2)%2?'folga':'trab'})):m.dias;
+ $('dias').innerHTML=ds.map((d,k)=>{const p=ds[(k+6)%7],sobra=p.t==='trab'?Math.max(0,MIN(p.e)+bruto(p)-1440):0,a=MIN(d.e),b=Math.min(1440,a+bruto(d));
+  return`<button class="dia" data-k="${k}" aria-label="${DL[k]}: ${d.t==='trab'?`das ${d.e} às ${d.s}, ${H(dur(d))}`:'folga'}. Mudar"><b>${DS[k]}</b><span class="faixa ${d.t==='trab'?'':'folga'}">${sobra?`<i style="left:0;width:${sobra/14.4}%"></i>`:''}${d.t==='trab'?`<i style="left:${a/14.4}%;width:${(b-a)/14.4}%">${hc(d.e)}–${hc(d.s)}</i>`:'Folga'}</span><span>${d.t==='trab'?H(dur(d)):''}</span></button>`}).join('');
+ document.querySelectorAll('.faixa i').forEach(i=>{if(i.scrollWidth>i.clientWidth)i.textContent=''});
+ const x=extras(ds,fv,S.cfg),L=x.L;let c=[],tit,min=x.total,ex=x.extra;
+ if(m.tipo==='12'){
+  const med=dur({...m.turno,t:'trab'})*3.5;min=med;ex=Math.max(0,med-L.lim*60);
+  c.push(med>L.lim*60+1?['bad',`Média ${H(med-L.lim*60)} acima do limite`,'A diferença do mês precisa ser compensada ou paga como hora extra, conforme a convenção.']:['ok','Média de horas dentro do limite','']);
+  c.push(chDescanso(ds.concat(ds.map((d)=>({...d,t:d.t==='trab'?'folga':'trab'}))),false),chInt([m.turno]));
+  c.push(['ok','A escala 12x36 continua permitida','No mês, o número de horas muda conforme os plantões. Veja o relatório abaixo.']);
+  tit=med>L.lim*60+1?'Seu 12x36 passa da média':'Seu 12x36 cabe na regra';
+ }else{
+  const ff=x.folgas>=2;
+  c.push(ff?['ok',pl(x.folgas,'folga','folgas')+' na semana','']:[S.cfg.coletivo&&x.folgas?'warn':'bad',x.folgas?'Só 1 folga na semana':'Nenhuma folga na semana',x.folgas?'O normal são 2. Uma só vale com convenção ou acordo coletivo, e a média do mês tem que dar 2.':'A regra é 2 folgas. Precisa haver pelo menos 1 depois de no máximo 6 dias seguidos de trabalho.']);
+  c.push(x.total<=L.lim*60?['ok','Total de horas dentro do limite','']:['bad',H(x.total-L.lim*60)+' acima do limite','']);
+  if(x.maior>x.dl+120)c.push(['bad','Dia longo demais: '+H(x.maior),`Passa do normal (${H(x.dl)}) mais as 2 horas extras que a CLT permite por dia.`]);
+  else if(x.maior>x.dl)c.push(['warn','Tem dia acima de '+H(x.dl),S.cfg.banco?'Confira se o acordo de compensação cobre esse horário.':'O que passa disso conta como hora extra, a menos que exista acordo de compensação.']);
+  c.push(chDescanso(ds,true),chInt(ds));
+  if(ds[6].t==='trab')c.push(['warn','Você trabalha no domingo',S.cfg.ramo==='com'?'No comércio, a folga precisa cair no domingo pelo menos 1 vez a cada 3 semanas.':'Uma das folgas deve ser, de preferência, no domingo: pelo menos 1 vez a cada 4 semanas.']);
+  const passa=x.total>L.lim*60;tit=!ff?(S.cfg.coletivo&&x.folgas?'Falta folga: confira o acordo':x.folgas?'Falta uma folga':'Faltam as folgas'):passa?'Passou do limite':c.some(q=>q[0]==='bad')?'Horas certas, mas confira':'Sua semana cabe na regra';
+ }
+ if(ds.some(noturno))c.push(['warn','Tem trabalho entre 22h e 5h','O adicional e a hora noturna reduzida ainda não entram nesta conta.']);
+ c.sort((a,b)=>'bad warn ok'.indexOf(a[0])-'bad warn ok'.indexOf(b[0]));
+ const vh=S.cfg.sal?S.cfg.sal/L.div:0;
+ $('res').innerHTML=`<h2>${tit}</h2><div class="num big" style="margin-top:14px">${H(min)} <small>${m.tipo==='12'?'por semana, em média':'na semana'}</small></div>${medida(min,L.lim*60)}<p class="dica" style="margin:0">Limite: ${H(L.lim*60)}${L.menor?' (seu contrato)':''}${ex>=1?`. Possível hora extra: <b>${H(ex)}</b>`:''}</p>${vh?`<p style="margin-top:12px">Sua hora vale <b>${R$(vh)}</b>. A extra com 50% vale <b>${R$(vh*1.5)}</b>.</p>`:''}${lista(c)}`;
+ $('presets').innerHTML=PRE.map((p,k)=>{const q=p[1](),same=q.tipo===m.tipo&&(q.tipo==='12'?JSON.stringify(q.turno)===JSON.stringify(m.turno):JSON.stringify(q.dias)===JSON.stringify(m.dias));return`<button data-p="${k}" aria-pressed="${same}">${p[0]}</button>`}).join('');
+}
+const MN=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const dm=n=>ISO(n).slice(8)+'/'+ISO(n).slice(5,7);
+function calcMes(){
+ const[a,m]=mes.split('-').map(Number),ini=N(mes+'-01'),nd=new Date(Date.UTC(a,m,0)).getUTCDate(),fim=ini+nd-1,ds=[];for(let n=ini;n<=fim;n++)ds.push(dia(n));
+ const doze=mod(fim).tipo==='12',sems=[];
+ for(let s=ini-WD(ini);s+6<=fim;s+=7){const w=[];for(let k=0;k<7;k++)w.push(dia(s+k));sems.push({s,...extras(w,faseEm(s),S.cfg),desc:descanso(w,false)})}
+ const total=ds.reduce((q,d)=>q+dur(d),0),folgas=ds.filter(d=>d.t==='folga').length,trab=ds.filter(d=>d.t==='trab').length,aus=nd-folgas-trab,L=limites(faseEm(ini),S.cfg);
+ const teto=L.lim*60*nd/7,extra=doze?Math.max(0,total-teto):sems.reduce((q,s)=>q+s.extra,0),vex=doze?valor(L,extra):sems.reduce((q,s)=>q+valor(s.L,s.extra),0);
+ const lead=[];for(let n=ini-7;n<=fim;n++)lead.push(dia(n));const seg=seguidos(lead),desc=descanso(lead.slice(6),false);
+ const doms=[];for(let n=ini-21;n<=fim;n++)if(WD(n)===6)doms.push(dia(n));const domRun=seguidos(doms),domF=ds.filter((d,k)=>WD(ini+k)===6&&d.t==='folga').length;
+ const c=[],curtas=sems.filter(s=>s.folgas<s.L.folgas&&s.nt>7-s.L.folgas),minF=folgasMes(nd);
+ if(!doze){
+  if(!curtas.length)c.push(['ok','Folgas em dia nas semanas do mês','']);
+  else if(S.cfg.coletivo&&(folgas>=minF||aus))c.push(['warn',pl(curtas.length,'semana','semanas')+' com folga a menos','Só vale se o acordo coletivo permitir. A média do mês pede '+minF+' folgas e você tem '+folgas+'.']);
+  else c.push(['bad',pl(curtas.length,'semana','semanas')+' com folga a menos','Semana de '+curtas.map(s=>dm(s.s)).join(', ')+'. Sem outra folga na mesma semana, o dia trabalhado é pago em dobro.']);
+ }
+ c.push(extra>=1?['bad',H(extra)+' acima do limite','Podem ser hora extra ou compensação, conforme o seu acordo.']:['ok','Horas dentro do limite','']);
+ if(seg>6)c.push(['bad',seg+' dias seguidos de trabalho','O máximo é 6 dias seguidos sem folga.']);
+ c.push(chDescanso(lead.slice(6),false),chInt(ds));
+ const lm=S.cfg.ramo==='com'?2:3;if(domRun>lm)c.push([S.cfg.ramo==='com'?'bad':'warn',domRun+' domingos seguidos de trabalho',S.cfg.ramo==='com'?'No comércio, 1 a cada 3 domingos tem que ser folga.':'O recomendado é folgar 1 a cada 4 domingos.']);
+ if(ds.some(noturno))c.push(['warn','Tem trabalho entre 22h e 5h','O adicional e a hora noturna reduzida não estão na conta.']);
+ c.sort((p,q)=>'bad warn ok'.indexOf(p[0])-'bad warn ok'.indexOf(q[0]));
+ return{a,m,ini,nd,ds,doze,sems,total,folgas,trab,aus,extra,vex,teto,domF,c,an:ds.filter((_,k)=>S.ov[ISO(ini+k)]).length}}
+function mesTela(){
+ const r=calcMes(),hj=hoje();$('mesnome').textContent=MN[r.m-1]+' de '+r.a;$('mant').disabled=mes<='2027-01';$('mant').style.opacity=mes<='2027-01'?.3:1;
+ $('cal').innerHTML=DS.map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat(WD(r.ini))+r.ds.map((d,k)=>{const iso=ISO(r.ini+k);return`<button data-d="${iso}" class="${d.t} ${iso===hj?'hoje':''} ${S.ov[iso]?'an':''}" aria-label="${DL[WD(r.ini+k)]}, dia ${k+1}: ${d.t==='trab'?H(dur(d))+' de trabalho':d.t==='folga'?'folga':'ausência'}"><b>${k+1}</b>${d.t==='trab'?H(dur(d)):d.t==='folga'?'folga':'aus.'}</button>`}).join('');
+ $('rel').innerHTML=`<h3>Relatório de ${MN[r.m-1].toLowerCase()} de ${r.a}</h3><div class="nums"><div><b>${H(r.total)}</b><span>trabalhadas em ${pl(r.trab,'dia','dias')}</span></div><div><b>${r.folgas}</b><span>${r.folgas===1?'folga':'folgas'}, ${r.domF} no domingo</span></div><div><b>${H(r.extra)}</b><span>acima do limite</span></div><div><b>${S.cfg.sal?R$(r.vex):'–'}</b><span>${S.cfg.sal?'estimativa de extra com 50%':'informe o salário para ver o valor'}</span></div></div>`
+ +(r.doze?`<p class="dica">No 12x36 a conta é pela média do mês: até ${H(r.teto)} neste mês.</p>`:'<b>Semana a semana</b>'+r.sems.map(s=>`<div class="sem"><span>${dm(s.s)} a ${dm(s.s+6)}</span>${medida(s.total,s.L.lim*60)}<span>${H(s.total)}</span></div>`).join('')+'<p class="dica">Cada semana entra no mês em que termina.</p>')
+ +(mes==='2027-12'?'<p class="dica">Na semana do dia 16, em que a regra muda, a conta usa o limite antigo.</p>':'')+lista(r.c)+`<p class="dica">${r.an?pl(r.an,'dia anotado','dias anotados')+' por você. O resto':'Nenhum dia anotado ainda. O mês'} segue a sua semana padrão.</p>`;
+}
+function texto(){const r=calcMes(),q=['RELATÓRIO DE JORNADA: '+MN[r.m-1].toLowerCase()+' de '+r.a,'',`Horas trabalhadas: ${H(r.total)} em ${pl(r.trab,'dia','dias')}`,`Folgas: ${r.folgas} (${r.domF} no domingo)`];if(r.aus)q.push('Ausências: '+r.aus);q.push('Horas acima do limite: '+H(r.extra));if(S.cfg.sal)q.push('Estimativa de extra com 50%: '+R$(r.vex));q.push('','Pontos conferidos');r.c.forEach(c=>q.push('- '+(c[0]==='ok'?'Certo: ':'Conferir: ')+c[1]));q.push('','Dia a dia (* anotado por mim)');r.ds.forEach((d,k)=>{const n=r.ini+k;q.push(`${dm(n)} ${DS[WD(n)]}: ${d.t==='trab'?`${d.e} às ${d.s}, intervalo ${d.i} min, ${H(dur(d))}`:d.t==='folga'?'folga':'ausência'}${S.ov[ISO(n)]?' *':''}`)});q.push('','Estimativa feita no site Calculadora de Escala. Não substitui o ponto oficial.');return q.join('\n')}
+let tt;function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)}
+function abrir(a){alvo=a;const m=atual(),d=a.d?dia(N(a.d)):m.tipo==='12'?m.turno:m.dias[a.k],doze=!a.d&&m.tipo==='12';
+ $('dt').textContent=a.d?`${DL[WD(N(a.d))]}, ${dm(N(a.d))}`:doze?'Turno 12x36':DL[a.k];
+ $('tipos').hidden=doze;$('laus').hidden=$('ausinfo').hidden=!a.d;$('ltodos').hidden=!!a.d||doze;$('lini').hidden=!doze;$('ini12').value=doze?m.ini:'';$('dvolta').hidden=!(a.d&&S.ov[a.d]);
+ $('todos').checked=false;document.querySelectorAll('[name=tipo]').forEach(r=>r.checked=r.value===(doze?'trab':d.t));$('he').value=d.e;$('hs').value=d.s;$('hi').value=d.i;forma();$('dlg').showModal()}
+const lido=()=>({t:document.querySelector('[name=tipo]:checked').value,e:$('he').value,s:$('hs').value,i:Math.max(0,Math.round(+$('hi').value||0))});
+function forma(){const d=lido(),t=d.t==='trab';$('horas').hidden=!t;['he','hs','hi'].forEach(i=>$(i).disabled=!t);$('dsoma').textContent=t&&d.e&&d.s?`Dá ${H(dur(d))} de trabalho${MIN(d.s)<=MIN(d.e)?', terminando no dia seguinte':''}.`:''}
+$('fd').addEventListener('input',forma);
+$('fd').addEventListener('submit',ev=>{ev.preventDefault();const d=lido();if(d.t==='trab'&&dur(d)<=0){$('dsoma').textContent='Confira os horários: o intervalo está maior que o turno.';return}
+ if(d.t!=='trab'){d.e||='08:00';d.s||='17:24'}
+ $('dlg').close();
+ if(alvo.d){S.ov[alvo.d]=d;S.exemplo=false;salvar();return}
+ const m=JSON.parse(JSON.stringify(atual()));delete m.from;
+ if(m.tipo==='12'){m.turno=d;m.ini=$('ini12').value||m.ini}else{m.dias[alvo.k]=d;if(d.t==='trab'&&$('todos').checked)m.dias=m.dias.map(q=>q.t==='trab'?{...d}:q)}editar(m)});
+$('dfecha').onclick=()=>$('dlg').close();$('dvolta').onclick=()=>{delete S.ov[alvo.d];$('dlg').close();salvar()};
+$('dias').onclick=e=>{const b=e.target.closest('[data-k]');if(b)abrir({k:+b.dataset.k})};
+$('cal').onclick=e=>{const b=e.target.closest('[data-d]');if(b)abrir({d:b.dataset.d})};
+$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(b)editar(PRE[b.dataset.p][1]())};
+document.querySelectorAll('[name=fase]').forEach(r=>r.onchange=()=>{fv=+r.value;semana();eqTela()});
+const anda=q=>{const[a,m]=mes.split('-').map(Number);const n=new Date(Date.UTC(a,m-1+q,1)).toISOString().slice(0,7);if(n>='2027-01'){mes=n;mesTela()}};$('mant').onclick=()=>anda(-1);$('mprox').onclick=()=>anda(1);
+const num=t=>{t=t.replace(/[^\d.,]/g,'');t=t.includes(',')?t.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t;return parseFloat(t)||0};
+$('sal').oninput=()=>{S.cfg.sal=num($('sal').value);salvar()};$('contrato').oninput=()=>{S.cfg.contrato=Math.min(44,num($('contrato').value));salvar()};
+$('ramo').onchange=()=>{S.cfg.ramo=$('ramo').value;salvar()};for(const i of['coletivo','banco'])$(i).onchange=()=>{S.cfg[i]=$(i).checked;salvar()};
+$('bcopia').onclick=async()=>{const t=texto();try{await navigator.clipboard.writeText(t);toast('Relatório copiado. Agora é só colar.')}catch{toast('O navegador não deixou copiar.')}};
+let arm=0;$('bapaga').onclick=()=>{if(!arm){arm=1;$('bapaga').textContent='Toque de novo para apagar';setTimeout(()=>{arm=0;$('bapaga').textContent='Apagar meus dados'},4000);return}try{localStorage.removeItem(K)}catch{}S=novo();campos();tudo();toast('Dados apagados deste aparelho.')};
+let solto=false;try{solto=window.top===window.self}catch{}
+if(solto){$('bpdf').hidden=false;$('bpdf').onclick=()=>print();if(navigator.share){$('bshare').hidden=false;$('bshare').onclick=()=>navigator.share({title:document.title,url:location.origin+location.pathname}).catch(()=>{})}}
+const mn=v=>{$('menu').hidden=!v;$('bmenu').setAttribute('aria-expanded',v)};$('bmenu').onclick=()=>mn($('menu').hidden);document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('#menu a'))mn(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')mn(false)});
+$('bupd').onclick=()=>location.reload();
+const esc=()=>document.documentElement.dataset.theme==='dark',tn=()=>$('btema').textContent=esc()?'Usar modo claro':'Usar modo escuro';
+try{const t=localStorage.getItem(K+'-tema');if(t)document.documentElement.dataset.theme=t}catch{}const barra=()=>document.querySelector('[name=theme-color]').content=esc()?'#16306f':'#1c3f94';barra();tn();
+$('btema').onclick=()=>{const t=esc()?'light':'dark';document.documentElement.dataset.theme=t;barra();try{localStorage.setItem(K+'-tema',t)}catch{}tn()};
+const rel=()=>$('hora').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date())+' Brasília';rel();setInterval(rel,15e3);
+const fa=faseEm(N(hoje()));$('linha').innerHTML=[['Até 15/12/2026','44 horas','1 folga por semana'],['16/12/2026 a 15/12/2027','42 horas','2 folgas por semana'],['A partir de 16/12/2027','40 horas','2 folgas por semana']].map((l,k)=>`<li class="${k===fa?'now':''}"><small>${l[0]}${k===fa?' (agora)':''}</small><span class="num">${l[1]}</span><small>${l[2]}</small></li>`).join('');
+const MTE='https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/fim-da-escala-6-x-1/escala-5x2',EC='https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm',PT='https://www.gov.br/trabalho-e-emprego/pt-br/assuntos/legislacao/portarias-1/portarias-vigentes-3/Portaria2041de19denovembrode2026.pdf';
+$('faq').innerHTML=[
+['As duas folgas precisam ser sábado e domingo?','Não. Podem ser em outros dias e não precisam ser seguidas. Uma delas deve cair, de preferência, no domingo.',MTE],
+['Posso trabalhar 8h24 por dia sem receber extra?','Sim, até 15/12/2027. São 42 horas divididas em 5 dias iguais, se o acordo ou a convenção não disser outra coisa. Dividir de forma desigual exige negociação coletiva.',MTE],
+['Trabalhei no dia da folga. E agora?','A empresa deve dar outra folga na mesma semana. Se não der, o dia é pago em dobro. Só pode trabalhar na folga quem está em atividade que a lei autoriza.',MTE],
+['Minha empresa pode dar só uma folga numa semana?','Só com convenção ou acordo coletivo. Mesmo assim, são no máximo 6 dias seguidos de trabalho, e a média do mês tem que dar 2 folgas por semana.',MTE],
+['Vale para empregada doméstica, babá e cuidador?','Vale. São as mesmas 2 folgas e o mesmo limite de horas.',MTE],
+['E quem trabalha em 12x36?','A escala continua. Se a média do mês passar do limite, a diferença deve ser compensada ou paga como hora extra, conforme a convenção.',MTE],
+['Já trabalho 40 horas ou menos. Ganho o quê?','Ganha a segunda folga, se ainda não tinha. A jornada não cai na mesma proporção, e o salário continua igual.',EC],
+['Por que minha hora extra ficou mais cara?','Porque o mesmo salário agora é dividido por menos horas: 210 na fase de 42 horas e 200 na de 40. Antes eram 220. Se a sua convenção tiver um divisor melhor, vale o dela.',PT],
+['Microempresa e MEI têm mais prazo?','Por enquanto, não. A emenda permite que uma lei complementar crie medidas de transição, mas o prazo é o mesmo até isso acontecer.',MTE],
+['Quem fica de fora?','Servidor estatutário segue a lei do próprio regime, e estagiário tem regra própria. Quem tem diploma superior e ganha a partir de 2,5 vezes o teto do INSS pode ficar sem controle de horário, mas mantém as 2 folgas.',MTE],
+['Trabalho em telemarketing. O limite é o mesmo?','Não. A sua categoria tem fases próprias: hoje são 36 horas por semana. Coloque 36 no campo de horas do contrato.',MTE],
+['Trabalho aos domingos e sou mulher. Muda algo?','Sim. A folga no domingo deve seguir um revezamento de 15 em 15 dias. O relatório ainda não confere esse ponto.',PT]
+].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]} <a href="${q[2]}">Fonte oficial</a></p></details>`).join('');
+const QI=['a','f','sa','sf','n','k','i','d','m','nomes'],hc2=t=>H(MIN(t));
+function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.trim()).filter(Boolean),nome=p=>nm[p]||'Pessoa '+(p+1),L=FASES[fv];
+ let maxH=0,ext=0,minF=9,desc=null,cob={n:99};
+ r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:false});maxH=Math.max(maxH,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
+  for(let d=0;d<5;d++){const c=pes.filter(ds=>ds[d].t==='trab').length;if(c<cob.n)cob={n:c,d,w}}});
+ const c=[];
+ c.push(minF>=2?['ok','Todo mundo com 2 folgas por semana','']:['bad','Tem gente com menos de 2 folgas','']);
+ c.push(maxH<=L.lim*60&&!ext?['ok','Ninguém passa de '+H(L.lim*60)+' por semana','A semana mais cheia tem '+H(maxH)+'.']:['bad','Tem semana acima do limite','A mais cheia tem '+H(maxH)+'. Diminua o horário ou aumente o almoço.']);
+ c.push(cob.n>=q.m?['ok','Sempre '+pl(cob.n,'pessoa','pessoas')+' ou mais de segunda a sexta','']:['bad','Falta gente na '+DL[cob.d].toLowerCase()+(r.W>1?' da semana '+(cob.w+1):''),cob.n?'Ficam só '+pl(cob.n,'pessoa','pessoas')+'. O mínimo que você pediu é '+q.m+'.':'Ninguém está escalado. Precisa de mais uma pessoa, de alguém da família no balcão ou de outro dia de folga.']);
+ if(desc)c.push(['bad','Pouco descanso entre um turno e outro','O mínimo é 11 horas.']);
+ if(r.k)c.push(['ok',r.W>1?'Cada pessoa trabalha '+(r.k*r.W/r.n)+' sábado a cada '+r.W+' semanas':'Todos trabalham todo sábado','Quem trabalha no sábado folga num dia útil e no domingo.']);
+ if(r.modo==='almoco')c.push(['warn','Almoço de '+H(r.almoco)+' em alguns turnos','Foi o jeito de cobrir do abrir ao fechar sem hora extra. Combine o revezamento do almoço.']);
+ if(r.modo==='escalonado')c.push(['warn','Entradas e saídas em horários diferentes','A loja fica aberta mais tempo que um turno. Confira se sempre tem alguém para abrir e para fechar.']);
+ c.push(['warn','Confira a convenção coletiva da sua cidade','Ela pode ter regra própria para sábado, intervalo e piso.']);
+ c.sort((p,q)=>'bad warn ok'.indexOf(p[0])-'bad warn ok'.indexOf(q[0]));
+ return{r,c,nome,L}}
+function eqTela(){const{r,c,nome,L}=eqCalc();
+ $('eqres').innerHTML=`<p class="dica">Conta feita pelo limite de ${H(L.lim*60)} por semana. ${S.exemplo&&!S.eqm?'Os números da loja são um exemplo: troque pelos seus.':''}</p>`+lista(c)+'<div class="eqs">'+r.sem.map((pes,w)=>`<div><h3>${r.W>1?'Semana '+(w+1):'Toda semana'}</h3>`+pes.map((ds,p)=>`<div class="pes"><span>${esc_(nome(p))}</span><span>${H(ds.reduce((a,d)=>a+dur(d),0))}, almoço ${H(ds.find(d=>d.t==='trab').i)}</span></div><div class="cal eq">${w+p?'':DS.map(d=>`<span>${d}</span>`).join('')}${ds.map(d=>d.t==='trab'?`<div class="trab"><b>${hc2(d.e)}</b>${hc2(d.s)}</div>`:'<div class="folga"><b>folga</b></div>').join('')}</div>`).join('')+'</div>').join('')+'</div>'}
+const esc_=t=>t.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
+function eqTexto(){const{r,c,nome,L}=eqCalc(),q=['ESCALA DA EQUIPE (limite de '+H(L.lim*60)+' por semana)',''];r.sem.forEach((pes,w)=>{q.push(r.W>1?'Semana '+(w+1):'Toda semana');pes.forEach((ds,p)=>{q.push(nome(p)+' ('+H(ds.reduce((a,d)=>a+dur(d),0))+')');ds.forEach((d,k)=>q.push('  '+DS[k]+': '+(d.t==='trab'?d.e+' às '+d.s+(d.i?', almoço '+H(d.i):''):'folga')))});q.push('')});c.filter(x=>x[0]!=='ok').forEach(x=>q.push('Conferir: '+x[1]));q.push('Feito na Calculadora de Escala. É uma sugestão, confira com o contador.');return q.join('\n')}
+for(const i of QI)$('q'+i).addEventListener('input',()=>{const v=$('q'+i).value;if(i==='nomes')S.eq.nomes=v;else if(/^(a|f|sa|sf)$/.test(i)){if(!v)return;S.eq[i]=v}else{if(v==='')return;S.eq[i]=Math.round(+v)}
+ if(MIN(S.eq.f)<=MIN(S.eq.a)||MIN(S.eq.sf)<=MIN(S.eq.sa))return;S.eq.n=Math.min(12,Math.max(1,S.eq.n));S.eq.i=Math.min(120,Math.max(0,S.eq.i));S.eqm=1;salvar()});
+$('bcopeq').onclick=async()=>{try{await navigator.clipboard.writeText(eqTexto());toast('Escala copiada. Agora é só colar.')}catch{toast('O navegador não deixou copiar.')}};
+function campos(){for(const i of QI)$('q'+i).value=S.eq[i];const c=S.cfg;$('sal').value=c.sal?c.sal.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';$('contrato').value=c.contrato?String(c.contrato).replace('.',','):'';$('ramo').value=c.ramo;$('coletivo').checked=c.coletivo;$('banco').checked=c.banco}
+function tudo(){semana();mesTela();eqTela()}
+function liga(d){let g=null;try{g=JSON.parse(localStorage.getItem(K))}catch{}g=g||d?.S;if(g?.v===1)S={...novo(),...g,eq:{...novo().eq,...g.eq}};campos();tudo()}
+liga();const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?.(liga);
+}
+</script>
+</body></html>
