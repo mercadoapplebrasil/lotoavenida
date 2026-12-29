@@ -176,6 +176,7 @@ dialog::backdrop{background:#0a1228b0}
 <label for="qi">Almoço, em minutos<input type="number" id="qi" inputmode="numeric" min="0" max="120"></label>
 <label for="qd">Folga de quem trabalha no sábado<select id="qd"><option value="-1">Rodízio, cada semana um dia</option><option value="0">Sempre na segunda</option><option value="1">Sempre na terça</option><option value="2">Sempre na quarta</option><option value="3">Sempre na quinta</option><option value="4">Sempre na sexta</option></select></label>
 <label for="qm">Mínimo de pessoas por dia<input type="number" id="qm" inputmode="numeric" min="1" max="12"></label>
+<label for="qx">Trabalho com a loja fechada, em minutos<input type="number" id="qx" inputmode="numeric" min="0" max="120"><small>Tempo por dia para abrir ou fechar o caixa. Use para chegar ao máximo de horas.</small></label>
 <label for="qnomes">Nomes (opcional)<input id="qnomes" autocomplete="off" placeholder="Ex.: Ana, Bruno, Carla"><small>Separe por vírgula. Ficam só neste aparelho.</small></label>
 </div>
 <div id="eqres" aria-live="polite"></div>
@@ -234,14 +235,14 @@ function intervaloRuim(d,col){const m=dur(d);return d.t==='trab'&&((m>360&&d.i<(
 function seguidos(ds){let r=0,m=0;for(const d of ds){r=d.t==='trab'?r+1:0;m=Math.max(m,r)}return m}
 const HM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
 /* rodízio da equipe: quem trabalha no sábado folga num dia útil e no domingo */
-function equipe(q,f){const cap=f===2?480:504,a=MIN(q.a),b=MIN(q.f),span=b-a,n=Math.max(1,q.n),k=Math.min(Math.max(0,q.k),n),folga={t:'folga',e:q.a,s:q.f,i:q.i};let modo='';
- const turno=(c,p)=>{if(span-q.i<=c)return{t:'trab',e:q.a,s:q.f,i:q.i};if(span-c<=120){modo='almoco';return{t:'trab',e:q.a,s:q.f,i:span-c}}modo='escalonado';return p%2?{t:'trab',e:HM(b-c-q.i),s:q.f,i:q.i}:{t:'trab',e:q.a,s:HM(a+c+q.i),i:q.i}};
- const ss=MIN(q.sf)-MIN(q.sa),si=ss>360?Math.max(60,q.i):ss>240?15:0,sab={t:'trab',e:q.sa,s:q.sf,i:si};
+function equipe(q,f){const cap=f===2?480:504,a=MIN(q.a),b=MIN(q.f),span=b-a,n=Math.max(1,q.n),k=Math.min(Math.max(0,q.k),n),folga={t:'folga',e:q.a,s:q.f,i:q.i},x=Math.min(120,Math.max(0,q.x||0)),lim=f===2?2400:2520;let modo='';
+ const turno=(c,p)=>{if(span+x-q.i<=c)return{t:'trab',e:q.a,s:HM(b+x),i:q.i};if(span-q.i<=c)return{t:'trab',e:q.a,s:HM(a+c+q.i),i:q.i};if(span-c<=120){modo='almoco';return{t:'trab',e:q.a,s:q.f,i:span-c}}modo='escalonado';return p%2?{t:'trab',e:HM(b-c-q.i),s:q.f,i:q.i}:{t:'trab',e:q.a,s:HM(a+c+q.i),i:q.i}};
+ const ss=MIN(q.sf)-MIN(q.sa),si=ss>360?Math.max(60,q.i):ss>240?15:0,sab={t:'trab',e:q.sa,s:q.sf,i:si},cs=Math.max(0,Math.min(600,Math.floor((lim-(ss-si))/4)));
  const g=(x,y)=>y?g(y,x%y):x,W=k?n/g(n,k):1,sem=[];
  for(let w=0;w<W;w++){const pes=[];for(let p=0;p<n;p++){const j=((p-w*k)%n+n)%n;
-  if(k&&j<k){const off=q.d<0?(w+j)%5:q.d;pes.push([0,1,2,3,4].map(d=>d===off?folga:turno(480,p)).concat([sab,folga]))}
+  if(k&&j<k){const off=q.d<0?(w+j)%5:q.d;pes.push([0,1,2,3,4].map(d=>d===off?folga:turno(cs,p)).concat([sab,folga]))}
   else pes.push([0,1,2,3,4].map(()=>turno(cap,p)).concat([folga,folga]))}sem.push(pes)}
- return{sem,W,k,n,modo,almoco:Math.max(...sem.flat(2).filter(d=>d.t==='trab').map(d=>d.i))}}
+ return{sem,W,k,n,modo,cs,lim,almoco:Math.max(...sem.flat(2).filter(d=>d.t==='trab').map(d=>d.i))}}
 const folgasMes=dias=>Math.ceil(dias*2/7);
 </script>
 <script>
@@ -252,10 +253,10 @@ const R=(d,on)=>DS.map((_,k)=>on.includes(k)?{...d}:{...d,t:'folga'});
 const PRE=[
  ['5x2, 8h24 por dia',()=>({tipo:'sem',dias:R(T('08:00','17:24',60),[0,1,2,3,4])})],
  ['Comércio com sábado',()=>({tipo:'sem',dias:R(T('09:36','19:00',60),[0,1,3,4,5])})],
- ['Lotérica, com sábado',()=>({tipo:'sem',dias:[F(),...Array(4).fill(T('08:00','17:30',90)),T('08:00','12:00',0),F()]})],
+ ['Lotérica, com sábado',()=>({tipo:'sem',dias:[F(),...Array(4).fill(T('08:00','17:30',60)),T('08:00','12:00',0),F()]})],
  ['12x36',()=>({tipo:'12',ini:hoje(),turno:T('07:00','19:00',60)})],
  ['Antiga 6x1, 44 horas',()=>({tipo:'sem',dias:R(T('08:00','16:20',60),[0,1,2,3,4,5])})]];
-const novo=()=>({v:1,exemplo:true,models:[{from:'2000-01-01',...PRE[0][1]()}],ov:{},cfg:{contrato:0,sal:0,ramo:'out',cat:'geral',coletivo:false,banco:false},eq:{a:'08:00',f:'17:30',sa:'08:00',sf:'12:00',n:3,k:1,i:60,d:-1,m:1,nomes:''}});
+const novo=()=>({v:1,exemplo:true,models:[{from:'2000-01-01',...PRE[0][1]()}],ov:{},cfg:{contrato:0,sal:0,ramo:'out',cat:'geral',coletivo:false,banco:false},eq:{a:'08:00',f:'17:30',sa:'08:00',sf:'12:00',n:3,k:1,i:60,d:-1,m:1,x:0,nomes:''}});
 let S=novo(),fv=Math.max(1,faseEm(N(hoje()))),mes=hoje()<'2027-01-01'?'2027-01':hoje().slice(0,7),alvo=null;
 const mod=n=>{let r=S.models[0];for(const m of S.models)if(N(m.from)<=n)r=m;return r},atual=()=>S.models[S.models.length-1];
 const padrao=n=>{const m=mod(n);return m.tipo==='12'?{...m.turno,t:((n-N(m.ini))%2+2)%2?'folga':'trab'}:m.dias[WD(n)]};
@@ -387,17 +388,19 @@ const CAT=[["geral", "Geral", "Outra atividade com carteira assinada", "g", "out
 {const gs=[...new Set(CAT.map(c=>c.g))];$('ramo').innerHTML=gs.map(g=>`<optgroup label="${g}">`+CAT.filter(c=>c.g===g).map(c=>`<option value="${c.id}">${c.n}</option>`).join('')+'</optgroup>').join('')}
 const cat=()=>CAT.find(c=>c.id===S.cfg.cat)||CAT[0];
 function catTela(){const c=cat();$('catnota').className='nota '+(c.t==='f'?'f':'');$('catnota').innerHTML=`<b>${c.t==='f'?'A regra nova não vale para este caso':c.t==='e'?'Este trabalho tem regra própria':'Regra geral'}</b>${c.nota} <small>Fonte: <a href="${c.url}">${c.fonte}</a>.</small>`}
-const QI=['a','f','sa','sf','n','k','i','d','m','nomes'],hc2=t=>H(MIN(t));
+const QI=['a','f','sa','sf','n','k','i','d','m','x','nomes'],hc2=t=>H(MIN(t));
 function eqCalc(){const q=S.eq,r=equipe(q,fv),nm=q.nomes.split(',').map(x=>x.trim()).filter(Boolean),nome=p=>nm[p]||'Pessoa '+(p+1),L=FASES[fv];
- let maxH=0,ext=0,minF=9,desc=null,cob={n:99};
- r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:false});maxH=Math.max(maxH,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
+ let maxH=0,ext=0,minF=9,desc=null,cob={n:99},maiorD=0,minS=1e9,dl=480;
+ r.sem.forEach((pes,w)=>{pes.forEach(ds=>{const x=extras(ds,fv,{contrato:0,banco:true});maxH=Math.max(maxH,x.total);if(x.maior>x.dl&&x.maior>maiorD){maiorD=x.maior;dl=x.dl}if(ds[5].t==='trab')minS=Math.min(minS,x.total);ext+=x.extra;minF=Math.min(minF,x.folgas);desc=desc||descanso(ds,true)});
   for(let d=0;d<5;d++){const c=pes.filter(ds=>ds[d].t==='trab').length;if(c<cob.n)cob={n:c,d,w}}});
  const c=[];
  c.push(minF>=2?['ok','Todo mundo com 2 folgas por semana','']:['bad','Tem gente com menos de 2 folgas','']);
  c.push(maxH<=L.lim*60&&!ext?['ok','Ninguém passa de '+H(L.lim*60)+' por semana','A semana mais cheia tem '+H(maxH)+'.']:['bad','Tem semana acima do limite','A mais cheia tem '+H(maxH)+'. Diminua o horário ou aumente o almoço.']);
  c.push(cob.n>=q.m?['ok','Sempre '+pl(cob.n,'pessoa','pessoas')+' ou mais de segunda a sexta','']:['bad','Falta gente na '+DL[cob.d].toLowerCase()+(r.W>1?' da semana '+(cob.w+1):''),cob.n?'Ficam só '+pl(cob.n,'pessoa','pessoas')+'. O mínimo que você pediu é '+q.m+'.':'Ninguém está escalado. Precisa de mais uma pessoa, de alguém da família no balcão ou de outro dia de folga.']);
  if(desc)c.push(['bad','Pouco descanso entre um turno e outro','O mínimo é 11 horas.']);
- if(r.k)c.push(['ok',r.W>1?'Cada pessoa trabalha '+(r.k*r.W/r.n)+' sábado a cada '+r.W+' semanas':'Todos trabalham todo sábado','Quem trabalha no sábado folga num dia útil e no domingo.']);
+ if(r.k)c.push(['ok',r.W>1?'Cada pessoa trabalha '+(r.k*r.W/r.n)+' sábado a cada '+r.W+' semanas':'Todos trabalham todo sábado','Quem trabalha no sábado folga num dia útil e no domingo, e faz dias mais longos para chegar perto do máximo de horas.']);
+ if(r.k&&minS<r.lim){const fd=Math.ceil((r.lim-minS)/4);c.push(['warn','Quem trabalha no sábado fica com '+H(minS),'É o máximo dentro do horário da loja. Para chegar a '+H(r.lim)+', falta '+H(fd)+' por dia, em 4 dias'+(fd+(q.x||0)<=120&&minS/1+0>=0?': coloque '+(fd+(q.x||0))+' minutos no campo de trabalho com a loja fechada.':'.')])}
+ if(maiorD)c.push(['warn','Tem dia de '+H(maiorD)+' de trabalho','Acima de '+H(dl)+' por dia precisa de acordo de compensação por escrito, e o máximo é 10 horas por dia. Confirme com o contador.']);
  if(r.modo==='almoco')c.push(['warn','Almoço de '+H(r.almoco)+' em alguns turnos','Foi o jeito de cobrir do abrir ao fechar sem hora extra. Combine o revezamento do almoço.']);
  if(r.modo==='escalonado')c.push(['warn','Entradas e saídas em horários diferentes','A loja fica aberta mais tempo que um turno. Confira se sempre tem alguém para abrir e para fechar.']);
  c.push(['warn','Confira a convenção coletiva da sua cidade','Ela pode ter regra própria para sábado, intervalo e piso.']);
@@ -408,7 +411,7 @@ function eqTela(){const{r,c,nome,L}=eqCalc();
 const esc_=t=>t.replace(/[&<>"']/g,m=>'&#'+m.charCodeAt(0)+';');
 function eqTexto(){const{r,c,nome,L}=eqCalc(),q=['ESCALA DA EQUIPE (limite de '+H(L.lim*60)+' por semana)',''];r.sem.forEach((pes,w)=>{q.push(r.W>1?'Semana '+(w+1):'Toda semana');pes.forEach((ds,p)=>{q.push(nome(p)+' ('+H(ds.reduce((a,d)=>a+dur(d),0))+')');ds.forEach((d,k)=>q.push('  '+DS[k]+': '+(d.t==='trab'?d.e+' às '+d.s+(d.i?', almoço '+H(d.i):''):'folga')))});q.push('')});c.filter(x=>x[0]!=='ok').forEach(x=>q.push('Conferir: '+x[1]));q.push('Feito na Calculadora de Escala. É uma sugestão, confira com o contador.');return q.join('\n')}
 for(const i of QI)$('q'+i).addEventListener('input',()=>{const v=$('q'+i).value;if(i==='nomes')S.eq.nomes=v;else if(/^(a|f|sa|sf)$/.test(i)){if(!v)return;S.eq[i]=v}else{if(v==='')return;S.eq[i]=Math.round(+v)}
- if(MIN(S.eq.f)<=MIN(S.eq.a)||MIN(S.eq.sf)<=MIN(S.eq.sa))return;S.eq.n=Math.min(12,Math.max(1,S.eq.n));S.eq.i=Math.min(120,Math.max(0,S.eq.i));S.eqm=1;salvar()});
+ if(MIN(S.eq.f)<=MIN(S.eq.a)||MIN(S.eq.sf)<=MIN(S.eq.sa))return;S.eq.n=Math.min(12,Math.max(1,S.eq.n));S.eq.i=Math.min(120,Math.max(0,S.eq.i));S.eq.x=Math.min(120,Math.max(0,S.eq.x||0));S.eqm=1;salvar()});
 $('bcopeq').onclick=async()=>{try{await navigator.clipboard.writeText(eqTexto());toast('Escala copiada. Agora é só colar.')}catch{toast('O navegador não deixou copiar.')}};
 function campos(){for(const i of QI)$('q'+i).value=S.eq[i];const c=S.cfg;$('sal').value=c.sal?c.sal.toLocaleString('pt-BR',{minimumFractionDigits:2}):'';$('contrato').value=c.contrato?String(c.contrato).replace('.',','):'';$('ramo').value=cat().id;catTela();$('coletivo').checked=c.coletivo;$('banco').checked=c.banco}
 function tudo(){semana();mesTela();eqTela()}
