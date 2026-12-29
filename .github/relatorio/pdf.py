@@ -12,6 +12,10 @@ tarefas.json é a lista das tarefas agendadas do Claude, tirada do list_triggers
       "ultima_status": "SUCCEEDED" | "FAILED" | "ABANDONED" | "", "ultima_quando": "ISO", "ultima_motivo": "..."}]
 Só entram as tarefas cujo nome tem uma das palavras de "tarefas" em config.json.
 
+--visitas visitas.json (opcional): páginas abertas na semana, tiradas do Cloudflare com o visitas.js:
+    {"de": "AAAA-MM-DD", "ate": "AAAA-MM-DD", "amostra": false, "sites": {"dominio.com.br": 85}}
+Sem esse arquivo o relatório sai igual, só sem as visitas.
+
 O PDF sai em A4, com o texto crescendo para ocupar a página inteira (regra do Lucas), listas em vez
 de tabelas e o nome "Lucas". Precisa do Google Chrome (google-chrome) para imprimir o HTML.
 No fim imprime um RESUMO curto em texto, para a mensagem da tarefa.
@@ -130,6 +134,21 @@ def proxima_sexta(d):
     return d + dt.timedelta(days=falta)
 
 
+def le_visitas(arq):
+    """visitas.json conferido, ou None se não veio."""
+    if not arq:
+        return None
+    v = json.load(open(arq, encoding="utf-8"))
+    if not (isinstance(v.get("sites"), dict) and v["sites"] and all(isinstance(n, int) and n >= 0 for n in v["sites"].values())):
+        raise SystemExit("visitas.json fora do formato (veja o começo do pdf.py)")
+    dt.date.fromisoformat(v["de"]), dt.date.fromisoformat(v["ate"])
+    return v
+
+
+def milhar(n):
+    return f"{n:,}".replace(",", ".")
+
+
 # ---------------------------------------------------------------- análise
 
 def analisa(dados, tarefas):
@@ -236,6 +255,7 @@ body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:var(--tx);font-va
 .mini b{font-size:calc(12pt*var(--s));font-weight:800}
 .mini span{font-size:calc(9pt*var(--s));color:var(--ap)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(2.4mm*var(--s))}
+.kpis.k5{grid-template-columns:repeat(5,1fr)}.k5 .kpi b{font-size:calc(16pt*var(--s))}
 .kpi{border:.3mm solid var(--linha);border-radius:calc(2.6mm*var(--s));padding:calc(2.8mm*var(--s)) calc(3mm*var(--s))}
 .kpi i{display:block;font-style:normal;font-size:calc(8pt*var(--s));color:var(--ap);text-transform:uppercase;letter-spacing:.04em;font-weight:600}
 .kpi b{display:block;font-size:calc(18pt*var(--s));font-weight:800;line-height:1.1;margin-top:calc(1mm*var(--s))}
@@ -295,12 +315,12 @@ def pagina(conteudo, rodape_esq, n, total):
             f'<div class="rod"><span>{e(rodape_esq)}</span><span>Página {n} de {total}</span></div></section>')
 
 
-def monta_html(dados, a):
+def monta_html(dados, a, visitas=None):
     agora, desde = a["agora"], a["desde"]
     titulo_data = f"{DIAS[agora.weekday()].capitalize()}, {agora.day} de {MESES[agora.month - 1]} de {agora.year} · {hm(agora)}"
     semana = f"semana de {dm(desde)} a {dm(agora)}"
     prox = proxima_sexta(agora.date())
-    rodape = f"Relatório automático · toda sexta às 1h31 · próximo: {DIAS[4]}, {dmy(prox)} · fontes: teste de cada site, GitHub e Registro.br"
+    rodape = f"Relatório automático · toda sexta às 1h31 · próximo: {DIAS[4]}, {dmy(prox)} · fontes: teste de cada site, GitHub{', Cloudflare' if visitas else ''} e Registro.br"
 
     # ---- página 1: resumo, atenção e sites
     pausados = [s for s in dados["sites"] if s.get("pausa")]
@@ -309,8 +329,16 @@ def monta_html(dados, a):
     pv = a["proximo_venc"]
     k4 = plural(len(a["pendentes"]), "a pagar", "a pagar") if a["pendentes"] else "Em dia"
     k4s = f"próximo vencimento: {pv['dominio'].replace('.com.br', '')} em {dm(dt.date.fromisoformat(pv['expira']))}" if pv else ""
-    kpis = (f'<div class="kpis">'
+    k5 = ""
+    if visitas:
+        nossos = {s["dominio"] for s in dados["sites"]}
+        total = sum(n for d, n in visitas["sites"].items() if d in nossos)
+        periodo = f'de {dm(dt.date.fromisoformat(visitas["de"]))} a {dm(dt.date.fromisoformat(visitas["ate"]))}'
+        k5 = (f'<div class="kpi"><i>Visitas</i><b>{milhar(total)}</b><span>páginas abertas {periodo}'
+              + (" (estimativa)" if visitas.get("amostra") else "") + "</span></div>")
+    kpis = (f'<div class="kpis{" k5" if k5 else ""}">'
             f'<div class="kpi"><i>Sites no ar</i><b>{e(k1)}</b><span>{e(k1s)}</span></div>'
+            f'{k5}'
             f'<div class="kpi"><i>Mudanças publicadas</i><b>{a["commits"]}</b><span>em {plural(a["com_mudanca"], "site", "sites")} na semana</span></div>'
             f'<div class="kpi"><i>Robôs do GitHub</i><b>{a["robos_total"]}</b><span>execuções · {plural(a["robos_falhas"], "falha", "falhas")}</span></div>'
             f'<div class="kpi"><i>Domínios</i><b>{e(k4)}</b><span>{e(k4s)}</span></div></div>')
@@ -340,6 +368,9 @@ def monta_html(dados, a):
         if s.get("segundos") is not None:
             info += f" · abre em {str(s['segundos']).replace('.', ',')} s"
         linhas.append(info)
+        if visitas and not s.get("pausa"):
+            n = visitas["sites"].get(s["dominio"])
+            linhas.append("Sem contador de visitas" if n is None else plural(n, "página aberta", "páginas abertas") + " na semana" if n < 1000 else f"{milhar(n)} páginas abertas na semana")
         if s.get("erro") and not s.get("no_ar"):
             linhas.append(s["erro"])
         cards.append(f'<div class="card"><div class="l1"><b>{e(s["nome"])}</b>{st}</div>'
@@ -459,9 +490,11 @@ def main():
     ap.add_argument("--coletar", action="store_true")
     ap.add_argument("--dados")
     ap.add_argument("--tarefas")
+    ap.add_argument("--visitas")
     ap.add_argument("--saida", required=True)
     args = ap.parse_args()
     pasta = os.path.dirname(os.path.abspath(args.saida))
+    visitas = le_visitas(args.visitas)
     if args.coletar:
         dados = coletar()
         json.dump(dados, open(os.path.join(pasta, "dados.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -472,13 +505,20 @@ def main():
     tarefas = json.load(open(args.tarefas, encoding="utf-8")) if args.tarefas else []
     a = analisa(dados, tarefas)
     arq_html = os.path.join(pasta, "relatorio.html")
-    open(arq_html, "w", encoding="utf-8").write(monta_html(dados, a))
+    open(arq_html, "w", encoding="utf-8").write(monta_html(dados, a, visitas))
     imprime_pdf(arq_html, args.saida)
 
     print("RESUMO")
     print(f"- Sites no ar: {len(a['no_ar'])} de {len(a['ativos'])}")
     print(f"- Mudanças publicadas na semana: {a['commits']} (em {a['com_mudanca']} sites)")
     print(f"- Robôs do GitHub: {a['robos_total']} execuções, {a['robos_falhas']} falhas")
+    if visitas:
+        nossos = {s["dominio"]: s["nome"] for s in dados["sites"]}
+        tops = sorted(((n, nossos[d]) for d, n in visitas["sites"].items() if d in nossos), reverse=True)
+        print(f"- Visitas na semana: {milhar(sum(n for n, _ in tops))} páginas abertas" + (" (estimativa)" if visitas.get("amostra") else "")
+              + "; mais vistos: " + ", ".join(f"{nome} {milhar(n)}" for n, nome in tops[:3]))
+    else:
+        print("- Visitas: não lidas nesta rodada")
     for _, nivel, texto in a["atencao"]:
         if nivel != "cinza":
             print(f"- {texto}")
