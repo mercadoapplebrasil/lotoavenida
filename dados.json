@@ -111,7 +111,7 @@
         "nome": "Bolão 2×8 · 3",
         "formato": "2 jogos de 8 dezenas",
         "cotas": 15,
-        "restam": 3,
+        "restam": 2,
         "valor": "R$ 30,24"
       },
       {
@@ -119,7 +119,7 @@
         "nome": "9 dezenas · 2",
         "formato": "1 jogo de 9 dezenas",
         "cotas": 10,
-        "restam": 3,
+        "restam": 2,
         "valor": "R$ 68,04",
         "app": "R$ 68,12"
       },
