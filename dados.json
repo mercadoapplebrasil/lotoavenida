@@ -67,7 +67,7 @@
         "nome": "Elite 11",
         "formato": "1 jogo de 11 dezenas",
         "cotas": 17,
-        "restam": 3,
+        "restam": 1,
         "valor": "R$ 220,12",
         "app": "R$ 220,27"
       },
@@ -76,7 +76,7 @@
         "nome": "Master 12",
         "formato": "1 jogo de 12 dezenas",
         "cotas": 22,
-        "restam": 6,
+        "restam": 4,
         "valor": "R$ 340,19",
         "app": "R$ 340,40"
       },
@@ -104,6 +104,14 @@
         "formato": "2 jogos de 8 dezenas",
         "cotas": 15,
         "restam": 0,
+        "valor": "R$ 30,24"
+      },
+      {
+        "id": "virada-2x8-3",
+        "nome": "Bolão 2×8 · 3",
+        "formato": "2 jogos de 8 dezenas",
+        "cotas": 15,
+        "restam": 10,
         "valor": "R$ 30,24"
       },
       {
