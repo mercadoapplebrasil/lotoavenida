@@ -67,7 +67,7 @@
         "nome": "Elite 11",
         "formato": "1 jogo de 11 dezenas",
         "cotas": 17,
-        "restam": 1,
+        "restam": 0,
         "valor": "R$ 220,12",
         "app": "R$ 220,27"
       },
@@ -111,7 +111,7 @@
         "nome": "Bolão 2×8 · 3",
         "formato": "2 jogos de 8 dezenas",
         "cotas": 15,
-        "restam": 4,
+        "restam": 5,
         "valor": "R$ 30,24"
       },
       {
@@ -119,7 +119,7 @@
         "nome": "9 dezenas · 2",
         "formato": "1 jogo de 9 dezenas",
         "cotas": 10,
-        "restam": 5,
+        "restam": 4,
         "valor": "R$ 68,04",
         "app": "R$ 68,12"
       },
